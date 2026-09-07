@@ -1,4 +1,11 @@
-export const NEWS_TOPICS = ["LPR", "VMS", "Edge", "Policy", "Other"] as const;
+export const NEWS_TOPICS = [
+  "LPR",
+  "VMS",
+  "Edge",
+  "Policy",
+  "Lab",
+  "Other",
+] as const;
 
 export type NewsTopic = (typeof NEWS_TOPICS)[number];
 
@@ -6,7 +13,9 @@ export const NEWS_TOPIC_FILTERS = ["All", ...NEWS_TOPICS] as const;
 
 export type NewsTopicFilter = (typeof NEWS_TOPIC_FILTERS)[number];
 
-/** First match wins. Replace this function when a stored tag exists. */
+const TOPIC_TAG_RE = /^topic:(lpr|vms|edge|policy|lab|other)$/i;
+
+/** First match wins. Stored `topic:*` entity tags beat the heuristic. */
 const TOPIC_TERMS: { topic: Exclude<NewsTopic, "Other">; terms: string[] }[] = [
   {
     topic: "LPR",
@@ -53,6 +62,12 @@ const TOPIC_TERMS: { topic: Exclude<NewsTopic, "Other">; terms: string[] }[] = [
       "ambarella",
       "silicon",
       "soc",
+      "hailo",
+      "orin",
+      "npu",
+      "on-device",
+      "on device",
+      "embedded",
     ],
   },
   {
@@ -74,6 +89,46 @@ const TOPIC_TERMS: { topic: Exclude<NewsTopic, "Other">; terms: string[] }[] = [
   },
 ];
 
+/** Papers / model drops — beat LPR/VMS/Edge. */
+const LAB_PRIMARY_TERMS = [
+  "yolo26",
+  "yolo-e",
+  "yoloe",
+  "yolov8",
+  "yolov9",
+  "yolov11",
+  "yolo11",
+  "internvideo",
+  "internvideo3",
+  "csi-vad",
+  "tapvid",
+  "tapvid-mv",
+  "world labs",
+  "worldlabs",
+  "gaussian splat",
+  "gaussian splatting",
+  "spatial intelligence",
+  "video anomaly",
+  "nms-free",
+  "ultralytics",
+  "qwen3-vl",
+  "qwen-vl",
+];
+
+/** Weaker lab signals — lose to a shipping LPR/VMS/Edge SKU. */
+const LAB_SECONDARY_TERMS = [
+  "vlm",
+  "vlms",
+  "vision-language",
+  "vision language",
+  "agentic video",
+];
+
+const LAB_PATTERNS: RegExp[] = [/\byolov?\d/i, /\barxiv\b/i];
+
+const SHIPPING_SKU_RE =
+  /\b(now shipping|kit shipping|available to order|dealer program|launches|deploys|hit anz)\b/i;
+
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -87,10 +142,50 @@ function haystackHasTerm(haystack: string, term: string): boolean {
   return pattern.test(haystack);
 }
 
+function looksLikeArxivDomain(...parts: (string | null | undefined)[]): boolean {
+  return parts.some((part) => {
+    if (!part) return false;
+    const value = part.trim().toLowerCase();
+    return (
+      value === "arxiv.org" ||
+      value.endsWith(".arxiv.org") ||
+      value.includes("arxiv.org/")
+    );
+  });
+}
+
+export function newsTopicFromEntities(
+  entities: (string | null | undefined)[] | null | undefined,
+): NewsTopic | null {
+  if (!entities) return null;
+  for (const raw of entities) {
+    if (typeof raw !== "string") continue;
+    const match = TOPIC_TAG_RE.exec(raw.trim());
+    if (!match) continue;
+    switch (match[1].toLowerCase()) {
+      case "lpr":
+        return "LPR";
+      case "vms":
+        return "VMS";
+      case "edge":
+        return "Edge";
+      case "policy":
+        return "Policy";
+      case "lab":
+        return "Lab";
+      case "other":
+        return "Other";
+      default:
+        break;
+    }
+  }
+  return null;
+}
+
 /**
- * Buyer-topic heuristic on headline + domain. First match in
- * LPR → VMS → Edge → Policy wins. Do not pass Key point / Why-it-matters;
- * those belong on the brief permalink.
+ * Buyer-topic heuristic on headline + domain. Stored topic:* tags win.
+ * Lab (papers / models / VLMs / VAD / spatial) beats LPR/VMS/Edge/Policy
+ * unless a SKU is shipping. Do not pass Key point / Why-it-matters.
  */
 export function parseNewsTopicParam(
   value: string | null | undefined,
@@ -107,6 +202,8 @@ export function parseNewsTopicParam(
       return "Edge";
     case "policy":
       return "Policy";
+    case "lab":
+      return "Lab";
     case "other":
       return "Other";
     default:
@@ -119,7 +216,12 @@ export function newsTopicQueryValue(topic: NewsTopicFilter): string | null {
   return topic.toLowerCase();
 }
 
-export function classifyNewsTopic(...parts: (string | null | undefined)[]): NewsTopic {
+export function classifyNewsTopic(
+  ...parts: (string | null | undefined)[]
+): NewsTopic {
+  const stored = newsTopicFromEntities(parts);
+  if (stored) return stored;
+
   const haystack = parts
     .filter((part): part is string => typeof part === "string" && part.trim().length > 0)
     .join(" ")
@@ -127,10 +229,31 @@ export function classifyNewsTopic(...parts: (string | null | undefined)[]): News
 
   if (!haystack.trim()) return "Other";
 
+  const shippingSku = SHIPPING_SKU_RE.test(haystack);
+  const labPrimary =
+    looksLikeArxivDomain(...parts) ||
+    LAB_PRIMARY_TERMS.some((term) => haystackHasTerm(haystack, term)) ||
+    LAB_PATTERNS.some((pattern) => pattern.test(haystack));
+  const labSecondary = LAB_SECONDARY_TERMS.some((term) =>
+    haystackHasTerm(haystack, term),
+  );
+
+  if (labPrimary && !shippingSku) return "Lab";
+
+  if (
+    haystackHasTerm(haystack, "sb 1013") ||
+    haystackHasTerm(haystack, "sb 274")
+  ) {
+    return "Policy";
+  }
+
   for (const { topic, terms } of TOPIC_TERMS) {
     if (terms.some((term) => haystackHasTerm(haystack, term))) {
       return topic;
     }
   }
+
+  if ((labPrimary || labSecondary) && !shippingSku) return "Lab";
+  if (labPrimary || labSecondary) return "Lab";
   return "Other";
 }

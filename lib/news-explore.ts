@@ -14,7 +14,18 @@ import {
   normalizeBriefItems,
   type IvsBriefRow,
 } from "./briefs";
-import { classifyNewsTopic, type NewsTopic } from "./news-topics";
+import {
+  classifyNewsHorizon,
+  newsHorizonFromEntities,
+  parseStoredHorizon,
+  resolveNewsHorizon,
+  type NewsHorizon,
+} from "./news-horizons";
+import {
+  classifyNewsTopic,
+  newsTopicFromEntities,
+  type NewsTopic,
+} from "./news-topics";
 
 export type NewsExploreItem = {
   id: string;
@@ -26,6 +37,7 @@ export type NewsExploreItem = {
   dateIso: string;
   dateLabel: string;
   topic: NewsTopic;
+  horizon: NewsHorizon;
   briefedBadge: string | null;
   briefed: boolean;
   /** Search-only; not rendered on the card. */
@@ -47,6 +59,38 @@ function itemSearchText(
     .toLowerCase();
 }
 
+function itemEntities(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((entry): entry is string => typeof entry === "string");
+}
+
+function resolveItemTopic(
+  title: string,
+  domain: string,
+  extra: (string | null | undefined)[],
+): NewsTopic {
+  const stored = newsTopicFromEntities(extra);
+  if (stored) return stored;
+  return classifyNewsTopic(title, domain, ...extra);
+}
+
+function resolveItemHorizon(
+  title: string,
+  domain: string,
+  extra: (string | null | undefined)[],
+  storedHorizon?: string | null,
+): NewsHorizon {
+  const fromColumn = parseStoredHorizon(storedHorizon);
+  if (fromColumn) return fromColumn;
+  const fromEntities = newsHorizonFromEntities(extra);
+  if (fromEntities) return fromEntities;
+  const fromItem = parseStoredHorizon(
+    extra.find((part) => parseStoredHorizon(part) !== null) ?? null,
+  );
+  if (fromItem) return fromItem;
+  return classifyNewsHorizon(title, domain, ...extra);
+}
+
 export function buildNewsExploreItems(
   briefs: IvsBriefRow[],
   articles: Article[],
@@ -54,6 +98,14 @@ export function buildNewsExploreItems(
   const sortedBriefs = [...briefs].sort((a, b) =>
     b.brief_date.localeCompare(a.brief_date),
   );
+  const articlesByCanonical = new Map<string, Article>();
+  for (const article of articles) {
+    const key = canonicalNewsUrl(article.url) || article.url;
+    if (key && !articlesByCanonical.has(key)) {
+      articlesByCanonical.set(key, article);
+    }
+  }
+
   const seen = new Set<string>();
   const items: NewsExploreItem[] = [];
 
@@ -74,7 +126,20 @@ export function buildNewsExploreItems(
         (typeof item.summary === "string" && item.summary) ||
         (typeof item.key_point === "string" && item.key_point) ||
         "";
-      const topic = classifyNewsTopic(title, domain);
+      const matched = articlesByCanonical.get(canonicalUrl);
+      const extra = [
+        ...itemEntities(item.entities),
+        typeof item.topic === "string" ? `topic:${item.topic}` : null,
+        typeof item.horizon === "string" ? `horizon:${item.horizon}` : null,
+        ...(matched?.entities ?? []),
+      ];
+      const topic = resolveItemTopic(title, domain, extra);
+      const horizon = resolveItemHorizon(
+        title,
+        domain,
+        extra,
+        matched?.horizon ?? (typeof item.horizon === "string" ? item.horizon : null),
+      );
       items.push({
         id: `brief:${canonicalUrl}`,
         title,
@@ -84,6 +149,7 @@ export function buildNewsExploreItems(
         dateIso: briefDateIso(brief.brief_date),
         dateLabel: formatBriefDate(brief.brief_date),
         topic,
+        horizon,
         briefedBadge: formatBriefedBadge(brief.brief_date),
         briefed: true,
         searchText: itemSearchText(title, domain, [storedSummary]),
@@ -100,7 +166,14 @@ export function buildNewsExploreItems(
     const domain = newsHostname(article.url) || "source";
     const dateLabel = formatArticlePublishedDate(article.published_at);
     if (!dateLabel) continue;
-    const topic = classifyNewsTopic(article.title, domain);
+    const extra = article.entities ?? [];
+    const topic = resolveItemTopic(article.title, domain, extra);
+    const horizon = resolveNewsHorizon({
+      stored: article.horizon,
+      entities: extra,
+      title: article.title,
+      domain,
+    });
     items.push({
       id: article.id,
       title: article.title,
@@ -110,11 +183,12 @@ export function buildNewsExploreItems(
       dateIso: article.published_at,
       dateLabel,
       topic,
+      horizon,
       briefedBadge: null,
       briefed: false,
       searchText: itemSearchText(article.title, domain, [
         article.summary,
-        ...(article.entities ?? []),
+        ...extra,
       ]),
     });
   }
@@ -137,10 +211,26 @@ export function countNewsTopics(
     VMS: 0,
     Edge: 0,
     Policy: 0,
+    Lab: 0,
     Other: 0,
   };
   for (const item of items) {
     counts[item.topic] += 1;
+  }
+  return counts;
+}
+
+export function countNewsHorizons(
+  items: NewsExploreItem[],
+): Record<"All" | "Now" | "On deck", number> {
+  const counts: Record<"All" | "Now" | "On deck", number> = {
+    All: items.length,
+    Now: 0,
+    "On deck": 0,
+  };
+  for (const item of items) {
+    if (item.horizon === "on_deck") counts["On deck"] += 1;
+    else counts.Now += 1;
   }
   return counts;
 }

@@ -7,6 +7,7 @@ Apply SQL files in `migrations/` in the Supabase SQL editor (oldest first), incl
 - `20260524120000_create_providers.sql`
 - `20260809164900_create_ivs_briefs.sql`
 - `20260823120000_create_page_events.sql` (page views, dwell, outbound)
+- `20260907120000_add_ivs_articles_horizon.sql` (Now / On deck; needs DATABASE_URL or SQL editor)
 
 Or:
 

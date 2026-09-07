@@ -12,15 +12,18 @@ export interface Article {
   score_compelling: number;
   created_at: string;
   source?: string | null;
+  horizon?: string | null;
+  is_hidden?: boolean | null;
 }
 
 export const ARTICLE_SELECT_FIELDS =
-  "id,title,summary,url,image,published_at,entities,category,score_relevance,score_technical,score_compelling,created_at,source";
+  "id,title,summary,url,image,published_at,entities,category,score_relevance,score_technical,score_compelling,created_at,source,horizon,is_hidden";
 
 export const ARTICLE_FEED_LIMIT = 80;
 export const ARTICLE_MAX_AGE_DAYS = 60;
 export const HIDDEN_ARTICLE_SOURCE = "hidden";
 export const FORASOFT_VISIBLE_CAP = 2;
+const HIDDEN_NEWS_HOSTS = new Set(["thetechytrends.com"]);
 
 const JUNK_TITLE_EXACT = new Set([
   "introduction",
@@ -156,7 +159,9 @@ export function filterNewsArticles(articles: Article[]): Article[] {
   const dated: Article[] = [];
 
   for (const article of articles) {
+    if (article.is_hidden === true) continue;
     if ((article.source ?? "").toLowerCase() === HIDDEN_ARTICLE_SOURCE) continue;
+    if (HIDDEN_NEWS_HOSTS.has(newsHostname(article.url))) continue;
     if (!isDisplayableNewsTitle(article.title)) continue;
     const stamp = publishedStamp(article);
     if (Number.isNaN(stamp)) continue;

@@ -21,6 +21,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 SOURCE_DEFAULT = "grok_build_tavily"
 BRIEF_ARTICLE_SOURCE = "brief"
@@ -144,6 +145,8 @@ def parse_items(markdown: str) -> list[dict[str, Any]]:
             or ""
         )
         item_date = table_field(block, "Date")
+        topic = normalize_topic(table_field(block, "Topic"))
+        horizon = normalize_horizon(table_field(block, "Horizon"))
 
         item: dict[str, Any] = {
             "title": title,
@@ -155,6 +158,13 @@ def parse_items(markdown: str) -> list[dict[str, Any]]:
         }
         if item_date:
             item["date"] = strip_md(item_date)
+        if topic:
+            item["topic"] = topic
+        if horizon:
+            item["horizon"] = horizon
+        entities = entity_tags(topic)
+        if entities:
+            item["entities"] = entities
         items.append({k: v for k, v in item.items() if v not in (None, "")})
     return items
 
@@ -221,6 +231,79 @@ def _news_quality():
     return news_quality
 
 
+def normalize_topic(value: str | None) -> str | None:
+    if not value:
+        return None
+    token = strip_md(value).split()[0].lower().replace("-", "_")
+    mapping = {
+        "lpr": "lpr",
+        "vms": "vms",
+        "edge": "edge",
+        "policy": "policy",
+        "lab": "lab",
+        "other": "other",
+    }
+    return mapping.get(token)
+
+
+def normalize_horizon(value: str | None) -> str | None:
+    if not value:
+        return None
+    token = strip_md(value).lower().replace("-", " ").replace("_", " ").strip()
+    token = re.sub(r"\s+", " ", token)
+    if token in {"now"}:
+        return "now"
+    if token in {"on deck", "ondeck"}:
+        return "on_deck"
+    return None
+
+
+def entity_tags(topic: str | None) -> list[str]:
+    if not topic:
+        return []
+    return [f"topic:{topic}"]
+
+
+def merge_entity_tags(existing: Any, topic: str | None) -> list[str]:
+    """Keep topic:* tags. Never write horizon:* — that lives on the column."""
+    kept: list[str] = []
+    seen: set[str] = set()
+    if isinstance(existing, list):
+        for raw in existing:
+            if not isinstance(raw, str):
+                continue
+            token = raw.strip()
+            if not token:
+                continue
+            lowered = token.lower()
+            if lowered.startswith("horizon:"):
+                continue
+            if lowered.startswith("topic:"):
+                continue
+            if lowered in seen:
+                continue
+            seen.add(lowered)
+            kept.append(token)
+    for tag in entity_tags(topic):
+        if tag.lower() not in seen:
+            kept.append(tag)
+            seen.add(tag.lower())
+    return kept
+
+
+def is_ipvm_url(url: str | None) -> bool:
+    if not url:
+        return False
+    try:
+        host = urlparse(url).hostname or ""
+    except Exception:
+        return False
+    host = host.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    return host == "ipvm.com" or host.endswith(".ipvm.com")
+
+
 def item_published_at_iso(item: dict[str, Any], brief_date: str) -> str:
     raw = str(item.get("date") or "")
     match = DATE_IN_TEXT_RE.search(raw)
@@ -270,7 +353,10 @@ def load_articles_by_canonical(
         rest_json(
             supabase_url=supabase_url,
             service_role_key=service_role_key,
-            path_qs="ivs_articles?select=id,url,title,published_at,source,image&limit=2000",
+            path_qs=(
+                "ivs_articles?select=id,url,title,published_at,source,image,"
+                "entities,horizon,is_hidden&limit=2000"
+            ),
             prefer="count=exact",
         )
         or []
@@ -285,7 +371,7 @@ def load_articles_by_canonical(
 
 def _drop_unknown_columns(detail: str, payload: dict[str, Any]) -> dict[str, Any]:
     cleaned = dict(payload)
-    for column in ("featured_in_brief_date", "is_hidden"):
+    for column in ("featured_in_brief_date", "is_hidden", "horizon", "topic"):
         if column in detail and column in cleaned:
             cleaned.pop(column, None)
     return cleaned
@@ -360,18 +446,36 @@ def upsert_brief_source_articles(
             continue
         stats["items"] += 1
         canonical = nq.canonicalize_article_url(raw_url) or raw_url.strip()
+        if is_ipvm_url(canonical):
+            stats["skipped"] += 1
+            print(
+                f"  SKIP ipvm.com url: {canonical[:80]}",
+                file=sys.stderr,
+            )
+            continue
         key = nq.canonical_url_key(canonical)
         headline = str(item.get("title") or "").strip()
         published_at = item_published_at_iso(item, brief_date)
+        topic = normalize_topic(str(item.get("topic") or "") or None)
+        explicit_horizon = normalize_horizon(str(item.get("horizon") or "") or None)
+        horizon = explicit_horizon or "now"
         row = existing.get(key)
         hidden = nq.is_hidden_row(row) if row else False
         has_title = bool(str((row or {}).get("title") or "").strip()) if row else False
         has_date = bool((row or {}).get("published_at")) if row else False
         visible_complete = bool(row) and not hidden and has_title and has_date
+        entities = merge_entity_tags(
+            (row or {}).get("entities") if row else item.get("entities"),
+            topic,
+        )
 
         payload: dict[str, Any] = {
             "featured_in_brief_date": brief_date,
         }
+        if explicit_horizon:
+            payload["horizon"] = explicit_horizon
+        if entities:
+            payload["entities"] = entities
         if hidden:
             payload["source"] = BRIEF_ARTICLE_SOURCE
             payload["is_hidden"] = False
@@ -387,9 +491,11 @@ def upsert_brief_source_articles(
                     "score_relevance": 0,
                     "score_technical": 0,
                     "score_compelling": 0,
-                    "entities": [],
+                    "entities": entities,
                     "takeaways": [],
                     "image": None,
+                    "horizon": horizon,
+                    "is_hidden": False,
                 }
             )
         elif not visible_complete:
@@ -400,6 +506,7 @@ def upsert_brief_source_articles(
                 payload["published_at"] = published_at
             if hidden:
                 payload["source"] = BRIEF_ARTICLE_SOURCE
+                payload["is_hidden"] = False
             if not row.get("url"):
                 payload["url"] = canonical
 
@@ -444,6 +551,86 @@ def parse_publish_flag(value: str) -> bool:
     raise argparse.ArgumentTypeError("--publish expects true/false")
 
 
+def item_canonical_key(item: dict[str, Any], nq: Any) -> str:
+    raw_url = item.get("url")
+    if not isinstance(raw_url, str) or not raw_url.strip():
+        return ""
+    canonical = nq.canonicalize_article_url(raw_url) or raw_url.strip()
+    return nq.canonical_url_key(canonical)
+
+
+def fetch_brief_by_date(
+    *,
+    supabase_url: str,
+    service_role_key: str,
+    brief_date: str,
+) -> dict[str, Any] | None:
+    rows = (
+        rest_json(
+            supabase_url=supabase_url,
+            service_role_key=service_role_key,
+            path_qs=(
+                "ivs_briefs?select=id,brief_date,title,published,items,signal_level"
+                f"&brief_date=eq.{brief_date}&limit=1"
+            ),
+        )
+        or []
+    )
+    if not isinstance(rows, list) or not rows:
+        return None
+    row = rows[0]
+    return row if isinstance(row, dict) else None
+
+
+def merge_brief_items(
+    existing_items: Any,
+    incoming: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], int]:
+    nq = _news_quality()
+    merged: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    if isinstance(existing_items, list):
+        for item in existing_items:
+            if not isinstance(item, dict):
+                continue
+            merged.append(item)
+            key = item_canonical_key(item, nq)
+            if key:
+                seen.add(key)
+    added = 0
+    for item in incoming:
+        key = item_canonical_key(item, nq)
+        if key and key in seen:
+            continue
+        if key:
+            seen.add(key)
+        merged.append(item)
+        added += 1
+    return merged, added
+
+
+def patch_brief_items(
+    *,
+    supabase_url: str,
+    service_role_key: str,
+    brief_id: str,
+    items: list[dict[str, Any]],
+) -> dict[str, Any]:
+    rows = rest_json(
+        supabase_url=supabase_url,
+        service_role_key=service_role_key,
+        path_qs=f"ivs_briefs?id=eq.{brief_id}",
+        method="PATCH",
+        body={"items": items},
+        prefer="return=representation",
+    )
+    if isinstance(rows, list) and rows:
+        return rows[0]
+    if isinstance(rows, dict):
+        return rows
+    raise RuntimeError("Brief item merge returned no row.")
+
+
 def upsert_brief(
     *,
     supabase_url: str,
@@ -486,6 +673,16 @@ def main() -> int:
         default=True,
         help="published flag (default: true)",
     )
+    parser.add_argument(
+        "--articles-only",
+        action="store_true",
+        help="Upsert ivs_articles only; do not write ivs_briefs",
+    )
+    parser.add_argument(
+        "--replace-brief",
+        action="store_true",
+        help="Replace an existing published brief for that date (default: merge items)",
+    )
     args = parser.parse_args()
 
     repo_root = Path(__file__).resolve().parent.parent
@@ -511,25 +708,73 @@ def main() -> int:
     try:
         markdown = path.read_text(encoding="utf-8")
         parsed = parse_brief(path, markdown)
-        row = {
-            **parsed,
-            "published": bool(args.publish),
-        }
-        result = upsert_brief(
+        brief_date = str(parsed["brief_date"])
+        existing = fetch_brief_by_date(
             supabase_url=supabase_url,
             service_role_key=service_key,
-            row=row,
+            brief_date=brief_date,
         )
+        result: dict[str, Any] = dict(existing or {})
+        merged_items = parsed["items"]
+        mode = "insert"
+
+        if args.articles_only:
+            mode = "articles-only"
+            print("SUCCESS: Articles-only ingest (brief row unchanged)")
+        elif existing and existing.get("published") and not args.replace_brief:
+            from datetime import datetime, timedelta, timezone
+
+            cutoff = datetime.now(timezone.utc) - timedelta(days=60)
+
+            def _outside_window(item: dict[str, Any]) -> bool:
+                iso = item_published_at_iso(item, brief_date)
+                try:
+                    stamp = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+                except ValueError:
+                    return False
+                return stamp < cutoff
+
+            stale = [item for item in parsed["items"] if _outside_window(item)]
+            merged_items, added = merge_brief_items(
+                existing.get("items"),
+                stale,
+            )
+            if added:
+                result = patch_brief_items(
+                    supabase_url=supabase_url,
+                    service_role_key=service_key,
+                    brief_id=str(existing["id"]),
+                    items=merged_items,
+                )
+                mode = "merged"
+            else:
+                mode = "kept"
+            print(
+                "SUCCESS: Existing published brief kept; "
+                f"{'merged' if added else 'no new'} items"
+            )
+        else:
+            row = {
+                **parsed,
+                "published": bool(args.publish),
+            }
+            result = upsert_brief(
+                supabase_url=supabase_url,
+                service_role_key=service_key,
+                row=row,
+            )
+            merged_items = parsed["items"]
+            mode = "upserted"
+            print("SUCCESS: Upserted ivs_briefs row")
     except Exception as exc:
         print(f"ERROR: Failed to ingest {path.name}: {exc}", file=sys.stderr)
         return 1
 
-    print("SUCCESS: Upserted ivs_briefs row")
     print(f"  file:         {path}")
     print(f"  brief_date:   {result.get('brief_date') or parsed['brief_date']}")
     print(f"  title:        {result.get('title') or parsed['title']}")
     print(f"  signal_level: {result.get('signal_level') or parsed.get('signal_level')}")
-    print(f"  items:        {len(parsed['items'])}")
+    print(f"  items:        {len(merged_items)} ({mode})")
     print(f"  published:    {result.get('published', args.publish)}")
     print(f"  id:           {result.get('id', '(unknown)')}")
 

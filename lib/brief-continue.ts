@@ -16,6 +16,7 @@ const EXPLORE_TOPIC_ORDER: Exclude<NewsTopic, "Other">[] = [
   "VMS",
   "Edge",
   "Policy",
+  "Lab",
 ];
 
 const NEWS_TO_DIRECTORY: Partial<
@@ -58,7 +59,13 @@ export function topicsPresentInBrief(
     const title = typeof item.title === "string" ? item.title : "";
     const url = briefItemSourceUrl(item);
     const domain = url ? newsHostname(url) : "";
-    const topic = classifyNewsTopic(title, domain);
+    const extra = [
+      ...(Array.isArray(item.entities)
+        ? item.entities.filter((entry): entry is string => typeof entry === "string")
+        : []),
+      typeof item.topic === "string" ? `topic:${item.topic}` : null,
+    ];
+    const topic = classifyNewsTopic(title, domain, ...extra);
     if (topic !== "Other") present.add(topic);
   }
   return EXPLORE_TOPIC_ORDER.filter((topic) => present.has(topic));

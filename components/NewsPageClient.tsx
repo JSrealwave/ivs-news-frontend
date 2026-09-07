@@ -8,17 +8,37 @@ import NewsExploreCard from "./NewsExploreCard";
 import { PageContainer } from "./PageContainer";
 import type { NewsExploreItem } from "../lib/news-explore";
 import {
+  NEWS_HORIZON_FILTERS,
+  newsHorizonQueryValue,
+  type NewsHorizonFilter,
+} from "../lib/news-horizons";
+import {
   NEWS_TOPIC_FILTERS,
   newsTopicQueryValue,
   type NewsTopicFilter,
 } from "../lib/news-topics";
 
+function newsExploreHref(
+  topic: NewsTopicFilter,
+  horizon: NewsHorizonFilter,
+): string {
+  const params = new URLSearchParams();
+  const topicValue = newsTopicQueryValue(topic);
+  const horizonValue = newsHorizonQueryValue(horizon);
+  if (topicValue) params.set("topic", topicValue);
+  if (horizonValue) params.set("horizon", horizonValue);
+  const query = params.toString();
+  return query ? `/news?${query}` : "/news";
+}
+
 export default function NewsPageClient({
   items,
   topic,
+  horizon,
 }: {
   items: NewsExploreItem[];
   topic: NewsTopicFilter;
+  horizon: NewsHorizonFilter;
 }) {
   const [query, setQuery] = useState("");
   const [briefedOnly, setBriefedOnly] = useState(false);
@@ -28,10 +48,12 @@ export default function NewsPageClient({
     return items.filter((item) => {
       if (briefedOnly && !item.briefed) return false;
       if (topic !== "All" && item.topic !== topic) return false;
+      if (horizon === "Now" && item.horizon !== "now") return false;
+      if (horizon === "On deck" && item.horizon !== "on_deck") return false;
       if (!needle) return true;
       return item.searchText.includes(needle) || item.title.toLowerCase().includes(needle);
     });
-  }, [briefedOnly, items, query, topic]);
+  }, [briefedOnly, horizon, items, query, topic]);
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-200">
@@ -71,14 +93,36 @@ export default function NewsPageClient({
           >
             {NEWS_TOPIC_FILTERS.map((filter) => {
               const selected = topic === filter;
-              const href =
-                filter === "All"
-                  ? "/news"
-                  : `/news?topic=${newsTopicQueryValue(filter)}`;
               return (
                 <Link
                   key={filter}
-                  href={href}
+                  href={newsExploreHref(filter, horizon)}
+                  scroll={false}
+                  aria-current={selected ? "page" : undefined}
+                  className={[
+                    "rounded-full px-3 py-1.5 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400",
+                    selected
+                      ? "bg-white text-zinc-950"
+                      : "border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-600 hover:text-white",
+                  ].join(" ")}
+                >
+                  {filter}
+                </Link>
+              );
+            })}
+          </div>
+
+          <div
+            role="group"
+            aria-label="Horizon"
+            className="flex flex-wrap gap-2"
+          >
+            {NEWS_HORIZON_FILTERS.map((filter) => {
+              const selected = horizon === filter;
+              return (
+                <Link
+                  key={filter}
+                  href={newsExploreHref(topic, filter)}
                   scroll={false}
                   aria-current={selected ? "page" : undefined}
                   className={[
@@ -111,7 +155,7 @@ export default function NewsPageClient({
 
         {visible.length === 0 ? (
           <p className="border-t border-zinc-800 py-12 text-sm text-zinc-400">
-            No items match this search and topic.
+            No items match this search, topic, and horizon.
           </p>
         ) : (
           <div className="border-t border-zinc-800 pt-4">

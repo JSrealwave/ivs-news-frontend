@@ -1,6 +1,6 @@
 # IVS News - Next Steps
 
-**Date:** 2026-08-23
+**Date:** 2026-09-07
 **Product:** Daily habit for AI / edge video — free current-awareness for integrators, MSPs, consultants, and technical buyers.
 **Repos:** `ivs_news` (pipeline) · `ivs-news-frontend` (site). Same plan lives in both.
 
@@ -29,6 +29,7 @@ Work is mostly in **this repo**. Pipeline stays weekday briefs.
 - [x] Beehiiv on `subscribe.ivsnews.com`; From/Reply-To `editor@`; `hello@` forwards
 - [ ] Wire Beehiiv weekday send of the latest brief (still manual in Beehiiv until automated)
 - [ ] Cadence: weekday briefs even if some days are 4 items; missed weeks kill the model
+- [x] Weekday brief mix (Pass 4): target **8–10 items**. When candidates exist, **≤60% LPR/Policy** city stories, **≥1 Edge**, **≥1 Lab**. Do not ship another 6/6 Flock brief if Lab/Edge rows were ingested that day. Homepage still renders the ingested brief — no Home redesign.
 
 ### 2. News feed must not fight the brief
 - [x] Show last 60 days only

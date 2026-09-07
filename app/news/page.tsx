@@ -10,6 +10,7 @@ import {
   type Article,
 } from "../../lib/articles";
 import { buildNewsExploreItems } from "../../lib/news-explore";
+import { parseNewsHorizonParam } from "../../lib/news-horizons";
 import { parseNewsTopicParam } from "../../lib/news-topics";
 import { getPublishedBriefs } from "../../lib/briefs";
 import { getSupabaseServerClient } from "../../lib/supabase/server";
@@ -29,6 +30,7 @@ async function getVisibleArticles(): Promise<Article[]> {
     .from("ivs_articles")
     .select(ARTICLE_SELECT_FIELDS)
     .not("published_at", "is", null)
+    .or("is_hidden.eq.false,is_hidden.is.null")
     .neq("source", HIDDEN_ARTICLE_SOURCE)
     .gte("published_at", newsFeedCutoffIso())
     .order("published_at", { ascending: false, nullsFirst: false })
@@ -41,7 +43,7 @@ async function getVisibleArticles(): Promise<Article[]> {
 export default async function NewsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ topic?: string | string[] }>;
+  searchParams: Promise<{ topic?: string | string[]; horizon?: string | string[] }>;
 }) {
   const [articles, published, params] = await Promise.all([
     getVisibleArticles(),
@@ -50,9 +52,16 @@ export default async function NewsPage({
   ]);
 
   const topicParam = Array.isArray(params.topic) ? params.topic[0] : params.topic;
+  const horizonParam = Array.isArray(params.horizon)
+    ? params.horizon[0]
+    : params.horizon;
   const items = buildNewsExploreItems(published.briefs, articles);
 
   return (
-    <NewsPageClient items={items} topic={parseNewsTopicParam(topicParam)} />
+    <NewsPageClient
+      items={items}
+      topic={parseNewsTopicParam(topicParam)}
+      horizon={parseNewsHorizonParam(horizonParam)}
+    />
   );
 }

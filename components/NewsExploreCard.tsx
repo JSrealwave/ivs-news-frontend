@@ -7,6 +7,7 @@ const TOPIC_CHIP_CLASS: Record<NewsExploreItem["topic"], string> = {
   VMS: "border-violet-700/80 bg-violet-950/80 text-violet-200",
   Edge: "border-emerald-700/80 bg-emerald-950/80 text-emerald-200",
   Policy: "border-amber-700/80 bg-amber-950/80 text-amber-200",
+  Lab: "border-rose-700/80 bg-rose-950/80 text-rose-200",
   Other: "border-zinc-700 bg-zinc-900 text-zinc-300",
 };
 
@@ -45,6 +46,11 @@ export default function NewsExploreCard({ item }: { item: NewsExploreItem }) {
           >
             {item.topic}
           </span>
+          {item.horizon === "on_deck" ? (
+            <span className="rounded-full border border-zinc-700 bg-zinc-950 px-2.5 py-0.5 text-xs text-zinc-400">
+              On deck
+            </span>
+          ) : null}
           {item.briefedBadge ? (
             <span className="rounded-full border border-zinc-700 bg-zinc-900 px-2.5 py-0.5 text-xs text-zinc-300">
               {item.briefedBadge}

@@ -134,7 +134,7 @@ def main() -> int:
     _cr, rows = rest(
         supabase_url,
         service_key,
-        "ivs_articles?select=id,title,url,published_at,source,image&order=published_at.desc.nullslast",
+        "ivs_articles?select=id,title,url,published_at,source,image,is_hidden&order=published_at.desc.nullslast",
     )
     if not isinstance(rows, list):
         print("ERROR: unexpected article payload")
@@ -163,7 +163,7 @@ def main() -> int:
     canonical_first: dict[str, str] = {}
 
     for row in rows:
-        if (row.get("source") or "").lower() == HIDDEN_SOURCE:
+        if (row.get("source") or "").lower() == HIDDEN_SOURCE or row.get("is_hidden") is True:
             already_hidden += 1
             continue
         reason = should_hide(row, fora_keep_ids)
@@ -187,7 +187,7 @@ def main() -> int:
         supabase_url,
         service_key,
         unique_hide,
-        {"source": HIDDEN_SOURCE},
+        {"source": HIDDEN_SOURCE, "is_hidden": True},
     )
 
     # Null junk thumbnails on remaining visible rows (do not delete the row).
