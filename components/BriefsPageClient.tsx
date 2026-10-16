@@ -12,9 +12,13 @@ import {
   normalizeBriefItems,
   parseAssessmentMd,
   splitNumberedAssessmentPoints,
+  stripBriefMarkdown,
   type IvsBriefRow,
 } from "../lib/briefs";
 import { buildBriefContinue } from "../lib/brief-continue";
+import { briefPageUrl, briefShareText } from "../lib/brief-share";
+import BriefShare from "./BriefShare";
+import { BriefText } from "./BriefText";
 import { PageContainer } from "./PageContainer";
 
 export type BriefSidebarItem = {
@@ -131,6 +135,12 @@ function BriefDetail({
                 {signal}
               </span>
             )}
+            <div className="ml-auto">
+              <BriefShare
+                text={briefShareText(brief)}
+                url={briefPageUrl(brief.brief_date)}
+              />
+            </div>
           </div>
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
             {brief.title}
@@ -188,8 +198,8 @@ function BriefDetail({
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-3">
-                          <h3 className="text-lg font-semibold tracking-tight text-white sm:text-xl">
-                            {title}
+                          <h3 className="text-lg font-medium tracking-tight text-zinc-100 sm:text-xl">
+                            <BriefText text={title} />
                           </h3>
                           {url && (
                             <a
@@ -198,7 +208,7 @@ function BriefDetail({
                               rel="noopener noreferrer"
                               data-ivs-entity="brief"
                               data-ivs-id={brief.id}
-                              aria-label={`Open source for ${title}`}
+                              aria-label={`Open source for ${stripBriefMarkdown(title)}`}
                               className="shrink-0 rounded-lg border border-zinc-700 bg-zinc-950 p-2 text-zinc-300 transition hover:border-zinc-500 hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
                             >
                               <ExternalLink
@@ -215,7 +225,7 @@ function BriefDetail({
                               Key point
                             </p>
                             <p className="mt-1.5 text-base leading-relaxed text-zinc-300">
-                              {keyPoint}
+                              <BriefText text={keyPoint} />
                             </p>
                           </div>
                         )}
@@ -226,7 +236,7 @@ function BriefDetail({
                               Why it matters
                             </p>
                             <p className="mt-1.5 text-base leading-relaxed text-zinc-300">
-                              {why}
+                              <BriefText text={why} />
                             </p>
                           </div>
                         )}

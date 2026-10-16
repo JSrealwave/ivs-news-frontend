@@ -7,6 +7,8 @@ import {
   getBriefByDate,
   getPublishedBriefs,
 } from "../../../lib/briefs";
+import { briefMetaDescription } from "../../../lib/brief-share";
+import { SITE_NAME, SITE_URL } from "../../../lib/site";
 
 export const revalidate = 3600;
 
@@ -30,17 +32,29 @@ export async function generateMetadata({
   }
 
   const pageTitle = `${formatBriefDate(date)} brief`;
-  const url = `/briefs/${date}`;
+  const fullTitle = `${pageTitle} | ${SITE_NAME}`;
+  const description = briefMetaDescription(brief);
+  const url = `${SITE_URL}/briefs/${date}`;
+  const image = `/briefs/${date}/opengraph-image`;
+  const imageAlt = `IVS / Edge AI Research Brief — ${formatBriefDate(date)}`;
 
   return {
     title: pageTitle,
-    description: brief.title,
-    alternates: { canonical: url },
+    description,
+    alternates: { canonical: `/briefs/${date}` },
     openGraph: {
-      title: `${pageTitle} | IVS News`,
-      description: brief.title,
+      title: fullTitle,
+      description,
       url,
+      siteName: SITE_NAME,
       type: "article",
+      images: [{ url: image, width: 1200, height: 630, alt: imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: [image],
     },
   };
 }

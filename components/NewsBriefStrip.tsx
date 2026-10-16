@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { BriefText } from "./BriefText";
 import {
   briefSignalPillClass,
   formatBriefDate,
@@ -71,7 +72,9 @@ export default function NewsBriefStrip({ brief }: { brief: IvsBriefRow }) {
                 <span className="w-5 shrink-0 pt-0.5 font-mono text-xs text-zinc-500">
                   {index + 1}
                 </span>
-                <span className="min-w-0">{title}</span>
+                <span className="min-w-0">
+                  <BriefText text={title} />
+                </span>
               </li>
             ))}
           </ol>

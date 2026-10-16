@@ -1,4 +1,9 @@
-import { getPublishedBriefs, briefItemKeyPoint, normalizeBriefItems } from "../../lib/briefs";
+import {
+  briefItemKeyPoint,
+  getPublishedBriefs,
+  normalizeBriefItems,
+  stripBriefMarkdown,
+} from "../../lib/briefs";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../../lib/site";
 
 export const revalidate = 3600;
@@ -25,7 +30,8 @@ export async function GET() {
             (typeof item.title === "string" && item.title.trim()) ||
             `Signal ${index + 1}`;
           const keyPoint = briefItemKeyPoint(item);
-          return keyPoint ? `${title}: ${keyPoint}` : title;
+          const line = keyPoint ? `${title}: ${keyPoint}` : title;
+          return stripBriefMarkdown(line);
         })
         .slice(0, 6)
         .join(" ");

@@ -1,14 +1,19 @@
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 
+import BriefShare from "./BriefShare";
+import { BriefText } from "./BriefText";
 import BriefWhyItMatters from "./BriefWhyItMatters";
 import {
   briefItemKeyPoint,
   briefSignalPillClass,
   formatBriefDate,
   normalizeBriefItems,
+  stripBriefMarkdown,
   type IvsBriefRow,
 } from "../lib/briefs";
+import { briefShareText } from "../lib/brief-share";
+import { SITE_URL } from "../lib/site";
 
 export default function TodaysBrief({ brief }: { brief: IvsBriefRow }) {
   const items = normalizeBriefItems(brief.items).filter((item) => {
@@ -54,6 +59,7 @@ export default function TodaysBrief({ brief }: { brief: IvsBriefRow }) {
                 {signal}
               </span>
             )}
+            <BriefShare text={briefShareText(brief)} url={SITE_URL} />
           </div>
         </div>
 
@@ -77,8 +83,8 @@ export default function TodaysBrief({ brief }: { brief: IvsBriefRow }) {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-3">
-                        <p className="text-base font-semibold text-zinc-100 sm:text-lg">
-                          {title}
+                        <p className="text-base font-medium text-zinc-100 sm:text-lg">
+                          <BriefText text={title} />
                         </p>
                         {url && (
                           <a
@@ -87,7 +93,7 @@ export default function TodaysBrief({ brief }: { brief: IvsBriefRow }) {
                             rel="noopener noreferrer"
                             data-ivs-entity="brief"
                             data-ivs-id={brief.id}
-                            aria-label={`Open source for ${title}`}
+                            aria-label={`Open source for ${stripBriefMarkdown(title)}`}
                             className="shrink-0 rounded-lg border border-zinc-700 bg-zinc-950 p-2 text-zinc-300 transition hover:border-zinc-500 hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
                           >
                             <ExternalLink className="size-4" aria-hidden />
@@ -96,7 +102,7 @@ export default function TodaysBrief({ brief }: { brief: IvsBriefRow }) {
                       </div>
                       {keyPoint && (
                         <p className="mt-1.5 text-sm leading-relaxed text-zinc-300 sm:text-base">
-                          {keyPoint}
+                          <BriefText text={keyPoint} />
                         </p>
                       )}
                     </div>
