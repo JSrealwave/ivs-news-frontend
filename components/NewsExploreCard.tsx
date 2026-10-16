@@ -1,6 +1,7 @@
 import { ExternalLink } from "lucide-react";
 
 import type { NewsExploreItem } from "../lib/news-explore";
+import { BriefText } from "./BriefText";
 
 const TOPIC_CHIP_CLASS: Record<NewsExploreItem["topic"], string> = {
   LPR: "border-sky-700/80 bg-sky-950/80 text-sky-200",
@@ -22,10 +23,12 @@ export default function NewsExploreCard({ item }: { item: NewsExploreItem }) {
             rel="noopener noreferrer"
             data-ivs-entity="article"
             data-ivs-id={item.id}
-            className="text-base font-semibold text-zinc-100 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:text-lg"
+            className="text-base font-medium text-zinc-100 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:text-lg"
           >
             <span className="inline-flex items-start gap-2">
-              <span>{item.title}</span>
+              <span>
+                <BriefText text={item.title} />
+              </span>
               <ExternalLink
                 className="mt-1 size-3.5 shrink-0 text-zinc-500"
                 aria-hidden
