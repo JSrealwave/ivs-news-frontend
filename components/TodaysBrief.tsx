@@ -70,6 +70,10 @@ export default function TodaysBrief({ brief }: { brief: IvsBriefRow }) {
                 (typeof item.title === "string" && item.title.trim()) ||
                 `Signal ${index + 1}`;
               const keyPoint = briefItemKeyPoint(item);
+              const why =
+                typeof item.why_it_matters === "string"
+                  ? item.why_it_matters.trim()
+                  : "";
               const url =
                 typeof item.url === "string" && item.url.trim()
                   ? item.url.trim()
@@ -104,6 +108,16 @@ export default function TodaysBrief({ brief }: { brief: IvsBriefRow }) {
                         <p className="mt-1.5 text-sm leading-relaxed text-zinc-300 sm:text-base">
                           <BriefText text={keyPoint} />
                         </p>
+                      )}
+                      {why && (
+                        <div className="mt-3">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                            Why it matters
+                          </p>
+                          <p className="mt-1.5 text-base leading-relaxed text-zinc-300">
+                            <BriefText text={why} />
+                          </p>
+                        </div>
                       )}
                     </div>
                   </div>

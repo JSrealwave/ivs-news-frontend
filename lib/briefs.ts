@@ -141,6 +141,66 @@ export async function getPublishedBriefs(options?: {
   };
 }
 
+export type BriefSitemapEntry = {
+  brief_date: string;
+  updated_at: string | null;
+};
+
+/**
+ * Every published brief date, newest first.
+ * Pages through PostgREST so a default row cap cannot drop the tail of the archive.
+ * Selects only the columns the sitemap needs.
+ */
+export async function listPublishedBriefSitemapEntries(): Promise<{
+  briefs: BriefSitemapEntry[];
+  error: string | null;
+}> {
+  const supabase = getSupabaseServerClient();
+  if (!supabase) {
+    return {
+      briefs: [],
+      error:
+        "Supabase is not configured. Add SUPABASE_URL/SUPABASE_ANON_KEY or NEXT_PUBLIC_SUPABASE_URL/NEXT_PUBLIC_SUPABASE_ANON_KEY.",
+    };
+  }
+
+  const pageSize = 1000;
+  const briefs: BriefSitemapEntry[] = [];
+  const seen = new Set<string>();
+  let from = 0;
+
+  for (;;) {
+    const { data, error, count } = await supabase
+      .from("ivs_briefs")
+      .select("brief_date,updated_at", { count: "exact" })
+      .eq("published", true)
+      .order("brief_date", { ascending: false })
+      .range(from, from + pageSize - 1);
+
+    if (error) {
+      return { briefs, error: error.message };
+    }
+
+    const rows = (data ?? []) as BriefSitemapEntry[];
+    const seenBefore = seen.size;
+    for (const row of rows) {
+      if (!row?.brief_date || seen.has(row.brief_date)) continue;
+      seen.add(row.brief_date);
+      briefs.push(row);
+    }
+
+    // Stop if this page added nothing. A server that repeats the same rows
+    // (or ignores the range) must not spin.
+    if (rows.length === 0 || seen.size === seenBefore) break;
+    const total = typeof count === "number" ? count : null;
+    from += rows.length;
+    if (total != null && seen.size >= total) break;
+    if (total == null && rows.length < pageSize) break;
+  }
+
+  return { briefs, error: null };
+}
+
 export type GetBriefByDateResult = {
   brief: IvsBriefRow | null;
   error: string | null;

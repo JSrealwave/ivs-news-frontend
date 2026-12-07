@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 
 import DirectoryPageClient from "../../components/DirectoryPageClient";
+import JsonLd from "../../components/JsonLd";
 import directoryFallback from "../../data/directory-providers.json";
 import type { DirectoryData, DirectoryProvider } from "../../lib/directory";
 import { preferLocalProviderLogoUrl } from "../../lib/local-provider-logos";
 import { getDirectoryProviders } from "../../lib/providers";
+import { pageMetadata } from "../../lib/seo";
+import { directoryItemListJsonLd } from "../../lib/structured-data";
 
 function enrichProviderLogo(provider: DirectoryProvider): DirectoryProvider {
   return {
@@ -17,11 +20,12 @@ function enrichProviderLogo(provider: DirectoryProvider): DirectoryProvider {
   };
 }
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Directory",
   description:
     "Browse video analytics, VMS, facial recognition, LPR, and edge AI providers in the intelligent video surveillance ecosystem.",
-};
+  path: "/directory",
+});
 
 export const revalidate = 3600;
 
@@ -43,11 +47,16 @@ export default async function DirectoryPage() {
       : null;
 
   return (
-    <DirectoryPageClient
-      providers={providers}
-      updatedAt={updatedAt}
-      loadError={loadError}
-      dataSource={useStatic ? "static" : "supabase"}
-    />
+    <>
+      {providers.length > 0 ? (
+        <JsonLd data={directoryItemListJsonLd(providers)} />
+      ) : null}
+      <DirectoryPageClient
+        providers={providers}
+        updatedAt={updatedAt}
+        loadError={loadError}
+        dataSource={useStatic ? "static" : "supabase"}
+      />
+    </>
   );
 }

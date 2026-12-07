@@ -13,12 +13,14 @@ import { buildNewsExploreItems } from "../../lib/news-explore";
 import { parseNewsHorizonParam } from "../../lib/news-horizons";
 import { parseNewsTopicParam } from "../../lib/news-topics";
 import { getPublishedBriefs } from "../../lib/briefs";
+import { pageMetadata } from "../../lib/seo";
 import { getSupabaseServerClient } from "../../lib/supabase/server";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "News",
   description: "Explore IVS coverage by topic. Last 60 days.",
-};
+  path: "/news",
+});
 
 export const revalidate = 60;
 

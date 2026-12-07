@@ -50,15 +50,85 @@ export function briefHighlights(
   return title ? [clip(title, 180)] : [];
 }
 
-/** One-line description for metadata and link previews. */
-export function briefMetaDescription(brief: IvsBriefRow): string {
+const GENERIC_BRIEF_TITLE = /^ivs\s*\/\s*edge ai research brief$/i;
+
+export function isGenericBriefTitle(title: string): boolean {
+  return GENERIC_BRIEF_TITLE.test(title.trim());
+}
+
+/** Lead item headlines, in brief order, with markdown stripped. */
+export function briefLeadHeadlines(brief: IvsBriefRow, limit = 2): string[] {
+  const headlines: string[] = [];
+  for (const item of normalizeBriefItems(brief.items)) {
+    const raw = typeof item.title === "string" ? item.title.trim() : "";
+    if (!raw) continue;
+    const clean = stripBriefMarkdown(raw);
+    if (!clean || isGenericBriefTitle(clean)) continue;
+    headlines.push(clean);
+    if (headlines.length >= limit) break;
+  }
+  return headlines;
+}
+
+/**
+ * Distinctive document title: the brief date plus the lead headline(s).
+ * The stored row title is the same series name on every brief, so it is not used.
+ */
+export function briefDocumentTitle(brief: IvsBriefRow, maxLen = 140): string {
+  const date = formatBriefDate(brief.brief_date);
+  const headlines = briefLeadHeadlines(brief, 2);
+  const stored = brief.title?.trim() ?? "";
+  const primary =
+    headlines[0] ?? (stored && !isGenericBriefTitle(stored) ? stored : "");
+  if (!primary) return `${date} brief`;
+
+  const withFirst = `${date}: ${primary}`;
+  const second = headlines[1];
+  if (!second) return clip(withFirst, maxLen);
+  const withSecond = `${withFirst}; ${second}`;
+  if (withSecond.length <= maxLen) return withSecond;
+  return clip(withFirst, maxLen);
+}
+
+/** Archive line under the date. One lead headline; the column truncates it. */
+export function briefArchiveLabel(brief: IvsBriefRow): string {
+  const headline = briefLeadHeadlines(brief, 1)[0];
+  if (headline) return headline;
+  const stored = brief.title?.trim() ?? "";
+  if (stored && !isGenericBriefTitle(stored)) return stored;
+  return "Weekday brief";
+}
+
+function firstTakeaway(brief: IvsBriefRow, headline?: string): string {
+  for (const item of normalizeBriefItems(brief.items)) {
+    const why =
+      typeof item.why_it_matters === "string" ? item.why_it_matters.trim() : "";
+    if (!why) continue;
+    const clean = stripBriefMarkdown(why);
+    if (!clean) continue;
+    if (headline && clean.toLowerCase() === headline.toLowerCase()) continue;
+    return clean;
+  }
+
+  const highlight = briefHighlights(brief, 1, 180)[0];
+  if (!highlight) return "";
+  if (headline && highlight.toLowerCase() === headline.toLowerCase()) return "";
+  return highlight;
+}
+
+/** One-line description for metadata, link previews, and RSS. */
+export function briefMetaDescription(brief: IvsBriefRow, maxLen = 200): string {
+  const date = formatBriefDate(brief.brief_date);
+  const headline = briefLeadHeadlines(brief, 1)[0];
   const signal = brief.signal_level?.trim();
-  const highlight = briefHighlights(brief, 1)[0];
-  const parts = [signal ? `Signal: ${signal}` : null, highlight].filter(
-    (part): part is string => Boolean(part),
-  );
-  if (parts.length === 0) return clip(brief.title || "IVS / Edge AI Research Brief", 200);
-  return clip(parts.join(" — "), 200);
+  const takeaway = firstTakeaway(brief, headline);
+  const parts = [
+    date,
+    signal ? `Signal: ${signal}` : null,
+    takeaway || headline || null,
+  ].filter((part): part is string => Boolean(part));
+  if (parts.length === 0) return clip(`${date} brief`, maxLen);
+  return clip(parts.join(". "), maxLen);
 }
 
 /** Pre-filled X post. The URL is passed separately to the intent endpoint. */
@@ -74,7 +144,7 @@ export function briefShareText(brief: IvsBriefRow): string {
     lines.pop();
   }
 
-  let text = lines.join("\n");
+  const text = lines.join("\n");
   if (text.length <= 240) return text;
   return `${text.slice(0, 239).trimEnd()}…`;
 }

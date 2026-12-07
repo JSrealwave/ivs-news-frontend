@@ -320,13 +320,16 @@ export default function BriefsPageClient({
 
         {briefs.length > 0 && (
           <div className="flex flex-col gap-8 lg:flex-row lg:gap-10">
-            <aside className="lg:w-64 lg:shrink-0" aria-label="Brief archive">
+            <aside
+              className="w-full min-w-0 overflow-hidden lg:w-64 lg:shrink-0"
+              aria-label="Brief archive"
+            >
               <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-500">
                 Archive
               </h2>
               <nav
                 aria-label="Prior briefs"
-                className="flex flex-wrap gap-2 lg:flex-col lg:gap-1"
+                className="flex w-full min-w-0 flex-wrap gap-2 lg:flex-col lg:gap-1"
               >
                 {briefs.map((brief) => {
                   const selected = brief.brief_date === selectedDate;
@@ -336,7 +339,7 @@ export default function BriefsPageClient({
                       href={`/briefs/${brief.brief_date}`}
                       aria-current={selected ? "page" : undefined}
                       className={[
-                        "rounded-lg px-3 py-2 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400",
+                        "block w-full min-w-0 max-w-full overflow-hidden rounded-lg px-3 py-2 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400",
                         selected
                           ? "bg-white text-zinc-950"
                           : "text-zinc-300 hover:bg-zinc-800 hover:text-white",
@@ -350,7 +353,10 @@ export default function BriefsPageClient({
                       >
                         {formatBriefDateShort(brief.brief_date)}
                       </span>
-                      <span className="mt-0.5 block truncate text-sm font-medium">
+                      <span
+                        className="mt-0.5 block truncate text-sm font-medium"
+                        title={brief.title}
+                      >
                         {brief.title}
                       </span>
                     </Link>
