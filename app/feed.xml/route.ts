@@ -1,9 +1,5 @@
-import {
-  briefItemKeyPoint,
-  getPublishedBriefs,
-  normalizeBriefItems,
-  stripBriefMarkdown,
-} from "../../lib/briefs";
+import { briefDocumentTitle, briefMetaDescription } from "../../lib/brief-share";
+import { getPublishedBriefs } from "../../lib/briefs";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../../lib/site";
 
 export const revalidate = 3600;
@@ -24,23 +20,11 @@ export async function GET() {
   const rssItems = items
     .map((brief) => {
       const url = `${SITE_URL}/briefs/${brief.brief_date}`;
-      const points = normalizeBriefItems(brief.items)
-        .map((item, index) => {
-          const title =
-            (typeof item.title === "string" && item.title.trim()) ||
-            `Signal ${index + 1}`;
-          const keyPoint = briefItemKeyPoint(item);
-          const line = keyPoint ? `${title}: ${keyPoint}` : title;
-          return stripBriefMarkdown(line);
-        })
-        .slice(0, 6)
-        .join(" ");
-
-      const description = points || brief.title;
+      const description = briefMetaDescription(brief);
       const pubDate = new Date(`${brief.brief_date}T16:00:00Z`).toUTCString();
 
       return `    <item>
-      <title>${escapeXml(brief.title)}</title>
+      <title>${escapeXml(briefDocumentTitle(brief))}</title>
       <link>${escapeXml(url)}</link>
       <guid isPermaLink="true">${escapeXml(url)}</guid>
       <pubDate>${pubDate}</pubDate>

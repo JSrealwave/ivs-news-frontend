@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PageContainer } from "../../components/PageContainer";
+import { pageMetadata } from "../../lib/seo";
 import {
   CONTACT_EMAIL,
   SITE_DESCRIPTION,
@@ -9,10 +10,11 @@ import {
   SUBSCRIBE_URL,
 } from "../../lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description: SITE_DESCRIPTION,
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

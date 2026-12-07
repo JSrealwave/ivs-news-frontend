@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import BriefsPageClient from "../../../components/BriefsPageClient";
+import JsonLd from "../../../components/JsonLd";
 import {
-  formatBriefDate,
-  getBriefByDate,
-  getPublishedBriefs,
-} from "../../../lib/briefs";
-import { briefMetaDescription } from "../../../lib/brief-share";
-import { SITE_NAME, SITE_URL } from "../../../lib/site";
+  briefArchiveLabel,
+  briefDocumentTitle,
+  briefMetaDescription,
+} from "../../../lib/brief-share";
+import { getBriefByDate, getPublishedBriefs } from "../../../lib/briefs";
+import { pageMetadata } from "../../../lib/seo";
+import { briefNewsArticleJsonLd } from "../../../lib/structured-data";
 
 export const revalidate = 3600;
 
@@ -23,40 +25,30 @@ export async function generateMetadata({
 }: BriefPageProps): Promise<Metadata> {
   const { date } = await params;
   if (!DATE_RE.test(date)) {
-    return { title: "Brief not found | IVS News" };
+    return { title: "Brief not found" };
   }
 
   const { brief } = await getBriefByDate(date);
   if (!brief) {
-    return { title: "Brief not found | IVS News" };
+    return { title: "Brief not found" };
   }
 
-  const pageTitle = `${formatBriefDate(date)} brief`;
-  const fullTitle = `${pageTitle} | ${SITE_NAME}`;
+  const pageTitle = briefDocumentTitle(brief);
   const description = briefMetaDescription(brief);
-  const url = `${SITE_URL}/briefs/${date}`;
   const image = `/briefs/${date}/opengraph-image`;
-  const imageAlt = `IVS / Edge AI Research Brief — ${formatBriefDate(date)}`;
 
-  return {
+  return pageMetadata({
     title: pageTitle,
     description,
-    alternates: { canonical: `/briefs/${date}` },
-    openGraph: {
-      title: fullTitle,
-      description,
-      url,
-      siteName: SITE_NAME,
-      type: "article",
-      images: [{ url: image, width: 1200, height: 630, alt: imageAlt }],
+    path: `/briefs/${date}`,
+    openGraphType: "article",
+    image: {
+      url: image,
+      width: 1200,
+      height: 630,
+      alt: pageTitle,
     },
-    twitter: {
-      card: "summary_large_image",
-      title: fullTitle,
-      description,
-      images: [image],
-    },
-  };
+  });
 }
 
 export default async function BriefDetailPage({ params }: BriefPageProps) {
@@ -75,16 +67,19 @@ export default async function BriefDetailPage({ params }: BriefPageProps) {
   }
 
   return (
-    <BriefsPageClient
-      briefs={briefs.map((row) => ({
-        id: row.id,
-        brief_date: row.brief_date,
-        title: row.title,
-        signal_level: row.signal_level,
-      }))}
-      selectedBrief={brief}
-      loadError={error}
-      showContinue
-    />
+    <>
+      <JsonLd data={briefNewsArticleJsonLd(brief)} />
+      <BriefsPageClient
+        briefs={briefs.map((row) => ({
+          id: row.id,
+          brief_date: row.brief_date,
+          title: briefArchiveLabel(row),
+          signal_level: row.signal_level,
+        }))}
+        selectedBrief={brief}
+        loadError={error}
+        showContinue
+      />
+    </>
   );
 }
