@@ -27,8 +27,9 @@ SOURCE_DEFAULT = "grok_build_tavily"
 BRIEF_ARTICLE_SOURCE = "brief"
 DATE_IN_TEXT_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
 
+# Older briefs use "## 1. Title". The Dec 2026 Grok bot uses "### 1. Title".
 HEADING_ITEM_RE = re.compile(
-    r"^##\s+(\d+)\.\s+(.+?)\s*$",
+    r"^#{2,3}\s+(\d+)\.\s+(.+?)\s*$",
     re.MULTILINE,
 )
 FETCHED_RE = re.compile(
@@ -109,6 +110,71 @@ def parse_signal_level(markdown: str) -> str | None:
     return raw[:80]
 
 
+def _prose_block(section: str, label: str) -> str | None:
+    """Pull a **Trends** / **Gaps** bullet block that sits under the assessment table."""
+    match = re.search(
+        rf"^\*\*{re.escape(label)}\*\*\s*\n(.*?)(?=^\*\*[A-Za-z]|\n---|\Z)",
+        section,
+        re.MULTILINE | re.DOTALL,
+    )
+    if not match:
+        return None
+    lines: list[str] = []
+    for line in match.group(1).splitlines():
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if stripped.startswith("- "):
+            stripped = stripped[2:].strip()
+        lines.append(stripped.replace("|", "/"))
+    text = " ".join(lines).strip()
+    return text or None
+
+
+def _table_label_has(section: str, needle: str) -> bool:
+    needle = needle.lower()
+    for line in section.splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("|"):
+            continue
+        label = stripped.strip("|").split("|", 1)[0].lower()
+        if needle in label:
+            return True
+    return False
+
+
+def ensure_assessment_table_rows(section: str) -> str:
+    """Copy prose Trends/Gaps into table rows the live brief page already renders.
+
+    Older briefs already put those in the table. The newer bot writes them as
+    **Trends** / **Gaps** lists under the table, which the site ignores.
+    """
+    has_trend_row = _table_label_has(section, "trend")
+    has_gap_row = _table_label_has(section, "gap")
+    extra: list[str] = []
+    if not has_trend_row:
+        trends = _prose_block(section, "Trends")
+        if trends:
+            extra.append(f"| **Notable trends** | {trends} |")
+    if not has_gap_row:
+        gaps = _prose_block(section, "Gaps")
+        if gaps:
+            extra.append(f"| **Gaps this window** | {gaps} |")
+    if not extra:
+        return section
+    insert_at = re.search(r"^\*\*(?:Trends|Gaps)\*\*", section, re.MULTILINE)
+    block = "\n".join(extra) + "\n"
+    if insert_at:
+        return (
+            section[: insert_at.start()].rstrip()
+            + "\n"
+            + block
+            + "\n"
+            + section[insert_at.start() :]
+        )
+    return section.rstrip() + "\n" + block
+
+
 def parse_assessment(markdown: str) -> str | None:
     match = re.search(
         r"^##\s+Overall assessment\s*$",
@@ -118,7 +184,9 @@ def parse_assessment(markdown: str) -> str | None:
     if not match:
         return None
     section = markdown[match.end() :].strip()
+    section = re.split(r"\n##\s+", section, maxsplit=1)[0].strip()
     section = re.split(r"\n\*\*Method note:\*\*", section, maxsplit=1)[0].strip()
+    section = ensure_assessment_table_rows(section)
     return section or None
 
 
@@ -141,6 +209,7 @@ def parse_items(markdown: str) -> list[dict[str, Any]]:
         key_point = table_field(block, "Key point") or ""
         why = (
             table_field(block, "Why it matters for IVS")
+            or table_field(block, "Why it matters for an integrator/MSP")
             or table_field(block, "Why it matters")
             or ""
         )
