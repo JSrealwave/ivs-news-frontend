@@ -44,7 +44,23 @@
     "vcatechnology.com": "/logos/vca.jpeg",
     "iproov.com": "/logos/iproov.png",
     "clearview.ai": "/logos/clearview.png",
-    "groq.com": "/logos/groq.jpeg"
+    "groq.com": "/logos/groq.jpeg",
+    "stereolabs.com": "/logos/stereolabs.png",
+    "axelera.ai": "/logos/axelera-ai.png",
+    "gorilla-technology.com": "/logos/gorilla-technology.png",
+    "octave.com": "/logos/octave-coda-spatial.png",
+    "innoviz.tech": "/logos/innoviz-technologies.png",
+    "ouster.com": "/logos/ouster.png",
+    "rekor.ai": "/logos/rekor-systems.png",
+    "flocksafety.com": "/logos/flock-safety.png",
+    "hanwhavision.com": "/logos/hanwha-vision.png",
+    "i-pro.com": "/logos/i-pro.png",
+    "spot.ai": "/logos/spot-ai.png",
+    "coram.ai": "/logos/coram-ai.png",
+    "deepx.ai": "/logos/deepx.png",
+    "nvidia.com": "/logos/nvidia-metropolis-jetson.png",
+    "quanergy.com": "/logos/quanergy.png",
+    "developer.nvidia.com": "/logos/nvidia-metropolis-jetson.png"
   },
   "byName": {
     "briefcam": "/logos/briefcam.png",
@@ -91,6 +107,21 @@
     "vca technology": "/logos/vca.jpeg",
     "iproov": "/logos/iproov.png",
     "clearview ai": "/logos/clearview.png",
-    "groq": "/logos/groq.jpeg"
+    "groq": "/logos/groq.jpeg",
+    "stereolabs": "/logos/stereolabs.png",
+    "axelera ai": "/logos/axelera-ai.png",
+    "gorilla technology": "/logos/gorilla-technology.png",
+    "octave (coda spatial)": "/logos/octave-coda-spatial.png",
+    "innoviz technologies": "/logos/innoviz-technologies.png",
+    "ouster": "/logos/ouster.png",
+    "rekor systems": "/logos/rekor-systems.png",
+    "flock safety": "/logos/flock-safety.png",
+    "hanwha vision": "/logos/hanwha-vision.png",
+    "i-pro": "/logos/i-pro.png",
+    "spot ai": "/logos/spot-ai.png",
+    "coram ai": "/logos/coram-ai.png",
+    "deepx": "/logos/deepx.png",
+    "nvidia (metropolis / jetson)": "/logos/nvidia-metropolis-jetson.png",
+    "quanergy": "/logos/quanergy.png"
   }
 }
