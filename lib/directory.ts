@@ -21,16 +21,55 @@ export const DIRECTORY_CATEGORIES = [
   "Object Recognition",
   "VMS",
   "Edge AI Hardware",
+  "3D / LiDAR Sensing",
 ] as const;
 
 export type DirectoryCategoryFilter = (typeof DIRECTORY_CATEGORIES)[number];
+
+/**
+ * Map a free-text category token onto a directory filter label.
+ * LiDAR aliases: "lidar", "3d sensing", "lidar/3d", and the canonical label.
+ * Seed and fallback scripts apply the same LiDAR rule before upsert or JSON build.
+ */
+export function normalizeDirectoryCategory(raw: string): string | null {
+  const value = raw.trim();
+  if (!value) return null;
+  if (/vms|video management/i.test(value)) return "VMS";
+  if (/facial/i.test(value)) return "Facial Recognition";
+  if (/lpr|ocr/i.test(value)) return "LPR/OCR";
+  if (/edge ai/i.test(value)) return "Edge AI Hardware";
+  if (/\blidar\b|3d sensing|lidar\s*\/\s*3d/i.test(value)) {
+    return "3D / LiDAR Sensing";
+  }
+  if (
+    /object recognition|video analytics|behavior analytics|anomaly detection/i.test(
+      value,
+    )
+  ) {
+    return "Object Recognition";
+  }
+  return value;
+}
+
+export function normalizeDirectoryCategories(
+  categories: readonly string[] | null | undefined,
+): string[] {
+  if (!categories) return [];
+  return [
+    ...new Set(
+      categories
+        .map((category) => normalizeDirectoryCategory(category))
+        .filter((category): category is string => Boolean(category)),
+    ),
+  ];
+}
 
 export function providerMatchesCategory(
   provider: DirectoryProvider,
   filter: DirectoryCategoryFilter
 ): boolean {
   if (filter === "All") return true;
-  return provider.categories.includes(filter);
+  return normalizeDirectoryCategories(provider.categories).includes(filter);
 }
 
 export function providerMatchesSearch(

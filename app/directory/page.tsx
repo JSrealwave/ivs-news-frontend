@@ -3,7 +3,11 @@ import type { Metadata } from "next";
 import DirectoryPageClient from "../../components/DirectoryPageClient";
 import JsonLd from "../../components/JsonLd";
 import directoryFallback from "../../data/directory-providers.json";
-import type { DirectoryData, DirectoryProvider } from "../../lib/directory";
+import {
+  normalizeDirectoryCategories,
+  type DirectoryData,
+  type DirectoryProvider,
+} from "../../lib/directory";
 import { preferLocalProviderLogoUrl } from "../../lib/local-provider-logos";
 import { getDirectoryProviders } from "../../lib/providers";
 import { pageMetadata } from "../../lib/seo";
@@ -12,6 +16,7 @@ import { directoryItemListJsonLd } from "../../lib/structured-data";
 function enrichProviderLogo(provider: DirectoryProvider): DirectoryProvider {
   return {
     ...provider,
+    categories: normalizeDirectoryCategories(provider.categories),
     logoUrl: preferLocalProviderLogoUrl(
       provider.logoUrl,
       provider.name,
@@ -23,7 +28,7 @@ function enrichProviderLogo(provider: DirectoryProvider): DirectoryProvider {
 export const metadata: Metadata = pageMetadata({
   title: "Directory",
   description:
-    "Browse video analytics, VMS, facial recognition, LPR, and edge AI providers in the intelligent video surveillance ecosystem.",
+    "Browse video analytics, VMS, facial recognition, LPR, edge AI, and 3D / LiDAR providers in the intelligent video surveillance ecosystem.",
   path: "/directory",
 });
 

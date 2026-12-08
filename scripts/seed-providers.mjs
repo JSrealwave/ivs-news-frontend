@@ -26,6 +26,10 @@ function normalizeCategory(raw) {
   if (/facial/i.test(value)) return "Facial Recognition";
   if (/lpr|ocr/i.test(value)) return "LPR/OCR";
   if (/edge ai/i.test(value)) return "Edge AI Hardware";
+  // Keep in sync with normalizeDirectoryCategory in lib/directory.ts.
+  if (/\blidar\b|3d sensing|lidar\s*\/\s*3d/i.test(value)) {
+    return "3D / LiDAR Sensing";
+  }
   if (
     /object recognition|video analytics|behavior analytics|anomaly detection/i.test(
       value

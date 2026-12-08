@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-05-25",
+  "updatedAt": "2026-12-08",
   "providers": [
     {
       "id": "briefcam",
@@ -459,6 +459,168 @@
       "description": "High-speed inference chips optimized for real-time video analytics and large model deployment at the edge.",
       "website": "https://groq.com",
       "logoUrl": "/logos/groq.jpeg"
+    },
+    {
+      "id": "stereolabs",
+      "name": "Stereolabs",
+      "categories": [
+        "3D / LiDAR Sensing",
+        "Edge AI Hardware",
+        "Object Recognition"
+      ],
+      "description": "Stereo depth cameras (ZED family) and the ZED SDK for spatial perception: neural depth, object detection, body tracking and SLAM. ZED Box edge computers run multi-camera GMSL2 setups on NVIDIA Jetson. An Ouster company.",
+      "website": "https://www.stereolabs.com",
+      "logoUrl": null
+    },
+    {
+      "id": "axelera-ai",
+      "name": "Axelera AI",
+      "categories": [
+        "Edge AI Hardware"
+      ],
+      "description": "Netherlands-based maker of AI inference accelerators (Metis and Europa AIPUs) for running vision models at the edge and on premises. Europa is rated at 629 TOPS.",
+      "website": "https://axelera.ai",
+      "logoUrl": null
+    },
+    {
+      "id": "gorilla-technology",
+      "name": "Gorilla Technology",
+      "categories": [
+        "Object Recognition",
+        "Facial Recognition",
+        "VMS"
+      ],
+      "description": "Edge AI video analytics for smart cities and public safety. Its IVAR AI video analytics recorder and EVMS edge video management system add people, face, vehicle and object analytics to existing CCTV.",
+      "website": "https://www.gorilla-technology.com",
+      "logoUrl": null
+    },
+    {
+      "id": "octave-coda-spatial",
+      "name": "Octave (Coda Spatial)",
+      "categories": [
+        "3D / LiDAR Sensing",
+        "Object Recognition"
+      ],
+      "description": "Coda Spatial (formerly HxGN dC3 LidarVision) combines 3D LiDAR object detection with a digital twin for volumetric area and perimeter security.",
+      "website": "https://www.octave.com/products/public-safety-physical-security/coda/coda-spatial",
+      "logoUrl": null
+    },
+    {
+      "id": "innoviz-technologies",
+      "name": "Innoviz Technologies",
+      "categories": [
+        "3D / LiDAR Sensing",
+        "Object Recognition"
+      ],
+      "description": "High-resolution LiDAR maker. InnovizSMART supports perimeter and border security with real-time detection and classification of people and vehicles, and is integrated with Octave Coda Spatial.",
+      "website": "https://innoviz.tech",
+      "logoUrl": null
+    },
+    {
+      "id": "ouster",
+      "name": "Ouster",
+      "categories": [
+        "3D / LiDAR Sensing",
+        "Object Recognition"
+      ],
+      "description": "Digital lidar sensors plus Gemini AI perception software for detecting and tracking people and vehicles in physical security, perimeter intrusion and smart-space deployments.",
+      "website": "https://ouster.com",
+      "logoUrl": null
+    },
+    {
+      "id": "rekor-systems",
+      "name": "Rekor Systems",
+      "categories": [
+        "LPR/OCR"
+      ],
+      "description": "AI-driven license plate and vehicle recognition. Rekor Scout software and Rekor Edge Pro systems serve law enforcement, transportation and commercial sites.",
+      "website": "https://www.rekor.ai",
+      "logoUrl": null
+    },
+    {
+      "id": "flock-safety",
+      "name": "Flock Safety",
+      "categories": [
+        "LPR/OCR"
+      ],
+      "description": "License plate reader cameras and vehicle intelligence software for law enforcement, HOAs and businesses, with a product line that includes video cameras, trailers and drones.",
+      "website": "https://www.flocksafety.com",
+      "logoUrl": null
+    },
+    {
+      "id": "hanwha-vision",
+      "name": "Hanwha Vision",
+      "categories": [
+        "Edge AI Hardware",
+        "Object Recognition"
+      ],
+      "description": "Maker of Wisenet security cameras built on its own AI system-on-chip, with on-camera object detection and classification (Wisenet 9 SoC, P and X Series AI cameras).",
+      "website": "https://www.hanwhavision.com",
+      "logoUrl": null
+    },
+    {
+      "id": "i-pro",
+      "name": "i-PRO",
+      "categories": [
+        "Edge AI Hardware",
+        "Object Recognition"
+      ],
+      "description": "Professional security and public-safety camera maker (formerly Panasonic security) with edge AI cameras, including Ambarella CV72-based models that offer natural-language detection and alerts.",
+      "website": "https://i-pro.com",
+      "logoUrl": null
+    },
+    {
+      "id": "spot-ai",
+      "name": "Spot AI",
+      "categories": [
+        "VMS",
+        "Object Recognition"
+      ],
+      "description": "Cloud-managed video platform that works with existing or Spot AI cameras. It adds AI agents, search and alerts for security, safety and operations.",
+      "website": "https://www.spot.ai",
+      "logoUrl": null
+    },
+    {
+      "id": "coram-ai",
+      "name": "Coram AI",
+      "categories": [
+        "VMS",
+        "Object Recognition"
+      ],
+      "description": "Video security that runs AI on an on-site appliance with customers' existing cameras. It offers cloud management, natural-language video search and video alarms.",
+      "website": "https://www.coram.ai",
+      "logoUrl": null
+    },
+    {
+      "id": "deepx",
+      "name": "DEEPX",
+      "categories": [
+        "Edge AI Hardware"
+      ],
+      "description": "Korean edge AI semiconductor company. Its DX-M1 NPU (M.2 accelerator module) runs vision and language models on embedded systems, including Raspberry Pi.",
+      "website": "https://deepx.ai",
+      "logoUrl": null
+    },
+    {
+      "id": "nvidia-metropolis-jetson",
+      "name": "NVIDIA (Metropolis / Jetson)",
+      "categories": [
+        "Edge AI Hardware"
+      ],
+      "description": "Jetson edge AI modules and the Metropolis platform and microservices, widely used to build and deploy vision AI and video analytics applications.",
+      "website": "https://developer.nvidia.com/metropolis-microservices",
+      "logoUrl": null
+    },
+    {
+      "id": "quanergy",
+      "name": "Quanergy",
+      "categories": [
+        "3D / LiDAR Sensing",
+        "Object Recognition"
+      ],
+      "description": "Quanergy's Q-TRACK combines purpose-built 3D LiDAR sensors with QORTEX perception software to detect, track and classify people and vehicles in real time. Q-TRACK LR provides perimeter intrusion detection for fences, yards, campuses and open sites.",
+      "website": "https://quanergy.com",
+      "logoUrl": null
     }
   ]
 }

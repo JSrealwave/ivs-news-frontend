@@ -9,6 +9,7 @@ const categoryColors: Record<string, string> = {
   "Object Recognition": "bg-sky-500/15 text-sky-300 ring-sky-500/30",
   VMS: "bg-emerald-500/15 text-emerald-300 ring-emerald-500/30",
   "Edge AI Hardware": "bg-orange-500/15 text-orange-300 ring-orange-500/30",
+  "3D / LiDAR Sensing": "bg-teal-500/15 text-teal-300 ring-teal-500/30",
 };
 
 function categoryClass(category: string) {
