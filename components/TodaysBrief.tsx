@@ -6,12 +6,19 @@ import { BriefText } from "./BriefText";
 import BriefWhyItMatters from "./BriefWhyItMatters";
 import {
   briefItemKeyPoint,
+  briefItemPrimaryUrl,
+  briefItemSiliconNote,
   briefSignalPillClass,
   formatBriefDate,
   normalizeBriefItems,
   stripBriefMarkdown,
   type IvsBriefRow,
 } from "../lib/briefs";
+import {
+  BriefItemMeta,
+  BriefItemSourceList,
+  BriefSiliconNote,
+} from "./BriefItemMeta";
 import { briefShareText } from "../lib/brief-share";
 import { SITE_URL } from "../lib/site";
 
@@ -74,10 +81,8 @@ export default function TodaysBrief({ brief }: { brief: IvsBriefRow }) {
                 typeof item.why_it_matters === "string"
                   ? item.why_it_matters.trim()
                   : "";
-              const url =
-                typeof item.url === "string" && item.url.trim()
-                  ? item.url.trim()
-                  : null;
+              const silicon = briefItemSiliconNote(item);
+              const url = briefItemPrimaryUrl(item);
 
               return (
                 <li key={`${title}-${index}`} className="py-4 first:pt-5">
@@ -104,21 +109,28 @@ export default function TodaysBrief({ brief }: { brief: IvsBriefRow }) {
                           </a>
                         )}
                       </div>
+                      <BriefItemMeta item={item} />
                       {keyPoint && (
                         <p className="mt-1.5 text-sm leading-relaxed text-zinc-300 sm:text-base">
                           <BriefText text={keyPoint} />
                         </p>
                       )}
-                      {why && (
+                      {(why || silicon) && (
                         <div className="mt-3">
-                          <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                            Why it matters
-                          </p>
-                          <p className="mt-1.5 text-base leading-relaxed text-zinc-300">
-                            <BriefText text={why} />
-                          </p>
+                          {why ? (
+                            <>
+                              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                                Why it matters
+                              </p>
+                              <p className="mt-1.5 text-base leading-relaxed text-zinc-300">
+                                <BriefText text={why} />
+                              </p>
+                            </>
+                          ) : null}
+                          <BriefSiliconNote item={item} />
                         </div>
                       )}
+                      <BriefItemSourceList item={item} briefId={brief.id} />
                     </div>
                   </div>
                 </li>

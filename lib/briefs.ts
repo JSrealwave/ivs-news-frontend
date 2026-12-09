@@ -1,4 +1,11 @@
+import { parseStoredHorizon, type NewsHorizon } from "./news-horizons";
+import { parseStoredTopic, type NewsTopic } from "./news-topics";
 import { getSupabaseServerClient } from "./supabase/server";
+
+export type IvsBriefSource = {
+  label: string;
+  url: string;
+};
 
 /** One item inside an IVS brief `items` jsonb array. */
 export type IvsBriefItem = {
@@ -6,8 +13,13 @@ export type IvsBriefItem = {
   summary?: string;
   key_point?: string;
   why_it_matters?: string;
+  silicon_note?: string;
   url?: string;
   source?: string;
+  sources?: IvsBriefSource[];
+  date?: string;
+  topic?: string;
+  horizon?: string;
   entities?: string[];
   signal_level?: string;
   [key: string]: unknown;
@@ -385,4 +397,83 @@ export function briefItemSourceLabel(item: IvsBriefItem): string | null {
     return stripBriefMarkdown(item.source);
   }
   return null;
+}
+
+const ITEM_ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+export function briefItemDateLabel(item: IvsBriefItem): {
+  label: string;
+  dateTime: string | null;
+} | null {
+  const raw = typeof item.date === "string" ? item.date.trim() : "";
+  if (!raw) return null;
+  if (ITEM_ISO_DATE_RE.test(raw)) {
+    return { label: formatBriefDate(raw), dateTime: raw };
+  }
+  return { label: raw, dateTime: null };
+}
+
+export function briefItemTopic(item: IvsBriefItem): NewsTopic | null {
+  return parseStoredTopic(typeof item.topic === "string" ? item.topic : null);
+}
+
+export function briefItemHorizon(item: IvsBriefItem): NewsHorizon | null {
+  return parseStoredHorizon(
+    typeof item.horizon === "string" ? item.horizon : null,
+  );
+}
+
+export function briefItemSiliconNote(item: IvsBriefItem): string | null {
+  const note =
+    typeof item.silicon_note === "string" ? item.silicon_note.trim() : "";
+  return note || null;
+}
+
+function isIpvmUrl(url: string): boolean {
+  try {
+    let host = new URL(url).hostname.toLowerCase();
+    if (host.startsWith("www.")) host = host.slice(4);
+    return host === "ipvm.com" || host.endsWith(".ipvm.com");
+  } catch {
+    return false;
+  }
+}
+
+/** Clickable sources. `sources` wins; older items fall back to the single `url`. */
+export function briefItemLinks(item: IvsBriefItem): IvsBriefSource[] {
+  if (Array.isArray(item.sources)) {
+    const links: IvsBriefSource[] = [];
+    for (const entry of item.sources) {
+      if (entry == null || typeof entry !== "object" || Array.isArray(entry)) {
+        continue;
+      }
+      const record = entry as { label?: unknown; url?: unknown };
+      const url = typeof record.url === "string" ? record.url.trim() : "";
+      if (!url || isIpvmUrl(url)) continue;
+      const label =
+        typeof record.label === "string" && record.label.trim()
+          ? stripBriefMarkdown(record.label)
+          : "View source";
+      links.push({ label: label || "View source", url });
+    }
+    return links;
+  }
+
+  const url = typeof item.url === "string" ? item.url.trim() : "";
+  if (!url || isIpvmUrl(url)) return [];
+  return [{ label: briefItemSourceLabel(item) || "View source", url }];
+}
+
+export function briefItemPrimaryUrl(item: IvsBriefItem): string | null {
+  return briefItemLinks(item)[0]?.url ?? null;
+}
+
+/** Source text with no link, for older items that stored a label and no URL. */
+export function briefItemUnlinkedSource(item: IvsBriefItem): string | null {
+  if (Array.isArray(item.sources) || briefItemLinks(item).length > 0) {
+    return null;
+  }
+  const url = typeof item.url === "string" ? item.url.trim() : "";
+  if (url && isIpvmUrl(url)) return null;
+  return briefItemSourceLabel(item);
 }

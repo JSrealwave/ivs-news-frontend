@@ -187,6 +187,29 @@ export function newsTopicFromEntities(
  * Lab (papers / models / VLMs / VAD / spatial) beats LPR/VMS/Edge/Policy
  * unless a SKU is shipping. Do not pass Key point / Why-it-matters.
  */
+/** Stored brief/article topic. Unrecognized values are not a chip. */
+export function parseStoredTopic(
+  value: string | null | undefined,
+): NewsTopic | null {
+  if (!value) return null;
+  switch (value.trim().toLowerCase()) {
+    case "lpr":
+      return "LPR";
+    case "vms":
+      return "VMS";
+    case "edge":
+      return "Edge";
+    case "policy":
+      return "Policy";
+    case "lab":
+      return "Lab";
+    case "other":
+      return "Other";
+    default:
+      return null;
+  }
+}
+
 export function parseNewsTopicParam(
   value: string | null | undefined,
 ): NewsTopicFilter {

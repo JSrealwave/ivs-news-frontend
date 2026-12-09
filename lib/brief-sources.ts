@@ -3,6 +3,7 @@ import {
   newsHostname,
 } from "./articles";
 import {
+  briefItemPrimaryUrl,
   formatBriefDate,
   normalizeBriefItems,
   type IvsBriefItem,
@@ -36,10 +37,7 @@ export function formatBriefedBadge(briefDate: string): string {
 }
 
 export function briefItemSourceUrl(item: IvsBriefItem): string | null {
-  if (typeof item.url === "string" && item.url.trim()) {
-    return item.url.trim();
-  }
-  return null;
+  return briefItemPrimaryUrl(item);
 }
 
 export function collectBriefedSources(briefs: IvsBriefRow[]): {
