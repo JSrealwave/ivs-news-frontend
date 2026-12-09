@@ -23,14 +23,14 @@
     },
     {
       "id": "ironyun",
-      "name": "IronYun",
+      "name": "Vaidio (formerly IronYun)",
       "categories": [
         "LPR/OCR",
         "Object Recognition"
       ],
-      "description": "Offers AI video analytics platform specializing in license plate recognition (LPR), object detection, and behavior analysis for surveillance.",
-      "website": "https://www.ironyun.com",
-      "logoUrl": "/logos/ironyun.png"
+      "description": "AI video analytics platform that turns existing camera feeds into searchable data, with object-based detection, license plate recognition, real-time alerts, and forensic search. It deploys in the cloud, at the edge, on premises, or as a hybrid for security, smart cities, transportation, and operations.",
+      "website": "https://vaidio.ai",
+      "logoUrl": "/logos/vaidio.png"
     },
     {
       "id": "platesmart-technologies",
@@ -730,18 +730,6 @@
       "description": "UK video analytics developer, part of Eviden, whose VISuite product family covers intrusion and perimeter detection, crowd management, facial recognition, LPR, forensic search and tag-and-track for airports, cities, transport and critical infrastructure control rooms.",
       "website": "https://www.ipsotek.com",
       "logoUrl": "/logos/ipsotek.png"
-    },
-    {
-      "id": "senstar",
-      "name": "Senstar",
-      "categories": [
-        "VMS",
-        "Object Recognition",
-        "LPR/OCR"
-      ],
-      "description": "Perimeter security manufacturer whose Senstar Symphony platform combines an open VMS with built-in analytics (AI object tracking, ALPR), access control and a sensor-fusion engine linking video with fence, buried and 3D LiDAR intrusion sensors.",
-      "website": "https://senstar.com",
-      "logoUrl": "/logos/senstar.png"
     },
     {
       "id": "irisity",

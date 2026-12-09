@@ -2,7 +2,7 @@
   "byHost": {
     "briefcam.com": "/logos/briefcam.png",
     "oosto.com": "/logos/oosto.jpeg",
-    "ironyun.com": "/logos/ironyun.png",
+    "ironyun.com": "/logos/vaidio.png",
     "platesmart.com": "/logos/platesmart.png",
     "milestonesys.com": "/logos/milestone.png",
     "genetec.com": "/logos/genetec.jpeg",
@@ -70,15 +70,14 @@
     "marchnetworks.com": "/logos/march-networks.png",
     "wobot.ai": "/logos/wobot-ai.png",
     "ipsotek.com": "/logos/ipsotek.png",
-    "senstar.com": "/logos/senstar.png",
     "irisity.com": "/logos/irisity.png",
     "sighthound.com": "/logos/sighthound.png",
-    "paravision.ai": "/logos/paravision.png"
+    "paravision.ai": "/logos/paravision.png",
+    "vaidio.ai": "/logos/vaidio.png"
   },
   "byName": {
     "briefcam": "/logos/briefcam.png",
     "oosto (formerly anyvision)": "/logos/oosto.jpeg",
-    "ironyun": "/logos/ironyun.png",
     "platesmart technologies": "/logos/platesmart.png",
     "milestone systems": "/logos/milestone.png",
     "genetec inc.": "/logos/genetec.jpeg",
@@ -145,9 +144,9 @@
     "march networks": "/logos/march-networks.png",
     "wobot.ai": "/logos/wobot-ai.png",
     "ipsotek (an eviden business)": "/logos/ipsotek.png",
-    "senstar": "/logos/senstar.png",
     "irisity": "/logos/irisity.png",
     "sighthound": "/logos/sighthound.png",
-    "paravision": "/logos/paravision.png"
+    "paravision": "/logos/paravision.png",
+    "vaidio (formerly ironyun)": "/logos/vaidio.png"
   }
 }
