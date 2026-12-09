@@ -6,6 +6,14 @@
  *   SUPABASE_URL
  *   SUPABASE_SERVICE_ROLE_KEY
  *
+ * Optional `renames` run before the upsert. Each entry updates the row whose
+ * `name` is `from` to the new name and fields, so a renamed provider does not
+ * remain beside a newly inserted row. The step is idempotent:
+ *   - only the old name exists: update that row
+ *   - only the new name exists: refresh that row
+ *   - both exist: refresh the new row, then delete the old row
+ *   - neither exists: insert the new row
+ *
  * Usage:
  *   node scripts/seed-providers.mjs
  *   node scripts/seed-providers.mjs /path/to/providers.json
@@ -93,17 +101,109 @@ if (!Array.isArray(sourceProviders)) {
   process.exit(1);
 }
 
-const rows = sourceProviders.map((provider) => ({
-  name: provider.name,
-  category: parseCategories(provider.category),
-  description: provider.description ?? null,
-  website: provider.website ?? null,
-  logo_url: provider.logo_url ?? provider.logoUrl ?? null,
-  thumbnail_url: provider.thumbnail_url ?? provider.thumbnailUrl ?? null,
-  status: provider.status ?? "active",
-}));
+function providerRow(provider) {
+  const categorySource = Array.isArray(provider.category)
+    ? provider.category.join(", ")
+    : Array.isArray(provider.categories)
+      ? provider.categories.join(", ")
+      : provider.category;
+  return {
+    name: provider.name,
+    category: parseCategories(categorySource),
+    description: provider.description ?? null,
+    website: provider.website ?? null,
+    logo_url: provider.logo_url ?? provider.logoUrl ?? null,
+    thumbnail_url: provider.thumbnail_url ?? provider.thumbnailUrl ?? null,
+    status: provider.status ?? "active",
+  };
+}
+
+const rows = sourceProviders.map(providerRow);
 
 const supabase = createClient(supabaseUrl, serviceRoleKey);
+
+async function applyRenames(renames) {
+  if (!Array.isArray(renames) || renames.length === 0) return;
+
+  for (const rename of renames) {
+    const from = typeof rename.from === "string" ? rename.from.trim() : "";
+    const row = providerRow(rename);
+    const to = row.name?.trim();
+    if (!from || !to || from === to) {
+      console.error("Each rename needs a from name and a different name.");
+      process.exit(1);
+    }
+
+    const { data: matches, error: readError } = await supabase
+      .from("providers")
+      .select("id,name")
+      .in("name", [from, to]);
+
+    if (readError) {
+      console.error("Rename lookup failed:", readError.message);
+      process.exit(1);
+    }
+
+    const oldRow = (matches ?? []).find((match) => match.name === from);
+    const newRow = (matches ?? []).find((match) => match.name === to);
+
+    if (oldRow && !newRow) {
+      const { error } = await supabase
+        .from("providers")
+        .update(row)
+        .eq("id", oldRow.id);
+      if (error) {
+        console.error(`Rename ${from} -> ${to} failed:`, error.message);
+        process.exit(1);
+      }
+      console.log(`Renamed ${from} -> ${to}`);
+      continue;
+    }
+
+    if (!oldRow && newRow) {
+      const { error } = await supabase
+        .from("providers")
+        .update(row)
+        .eq("id", newRow.id);
+      if (error) {
+        console.error(`Update ${to} failed:`, error.message);
+        process.exit(1);
+      }
+      console.log(`Updated ${to} (already renamed)`);
+      continue;
+    }
+
+    if (oldRow && newRow) {
+      const { error: updateError } = await supabase
+        .from("providers")
+        .update(row)
+        .eq("id", newRow.id);
+      if (updateError) {
+        console.error(`Update ${to} failed:`, updateError.message);
+        process.exit(1);
+      }
+      const { error: deleteError } = await supabase
+        .from("providers")
+        .delete()
+        .eq("id", oldRow.id);
+      if (deleteError) {
+        console.error(`Could not remove stale ${from} row:`, deleteError.message);
+        process.exit(1);
+      }
+      console.log(`Removed stale ${from}; kept ${to}`);
+      continue;
+    }
+
+    const { error } = await supabase.from("providers").insert(row);
+    if (error) {
+      console.error(`Insert ${to} failed:`, error.message);
+      process.exit(1);
+    }
+    console.log(`Inserted ${to}; no ${from} row to rename`);
+  }
+}
+
+await applyRenames(payload.renames);
 
 const { data, error } = await supabase
   .from("providers")

@@ -22,6 +22,7 @@ const ivsNewsPath = join(root, "../ivs_news/providers.json");
 /** Provider id → logo filename (when id slug does not match the file). */
 const LOGO_FILE_BY_ID = {
   "oosto-formerly-anyvision": "oosto.jpeg",
+  ironyun: "vaidio.png",
   "platesmart-technologies": "platesmart.png",
   "milestone-systems": "milestone.png",
   "genetec-inc": "genetec.jpeg",
