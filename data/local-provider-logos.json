@@ -60,7 +60,20 @@
     "deepx.ai": "/logos/deepx.png",
     "nvidia.com": "/logos/nvidia-metropolis-jetson.png",
     "quanergy.com": "/logos/quanergy.png",
-    "developer.nvidia.com": "/logos/nvidia-metropolis-jetson.png"
+    "developer.nvidia.com": "/logos/nvidia-metropolis-jetson.png",
+    "volt.ai": "/logos/volt-ai.png",
+    "axon.com": "/logos/axon.png",
+    "iqsight.com": "/logos/iqsight.png",
+    "hakimo.ai": "/logos/hakimo.png",
+    "deepsentinel.com": "/logos/deep-sentinel.png",
+    "cloudastructure.com": "/logos/cloudastructure.png",
+    "marchnetworks.com": "/logos/march-networks.png",
+    "wobot.ai": "/logos/wobot-ai.png",
+    "ipsotek.com": "/logos/ipsotek.png",
+    "senstar.com": "/logos/senstar.png",
+    "irisity.com": "/logos/irisity.png",
+    "sighthound.com": "/logos/sighthound.png",
+    "paravision.ai": "/logos/paravision.png"
   },
   "byName": {
     "briefcam": "/logos/briefcam.png",
@@ -122,6 +135,19 @@
     "coram ai": "/logos/coram-ai.png",
     "deepx": "/logos/deepx.png",
     "nvidia (metropolis / jetson)": "/logos/nvidia-metropolis-jetson.png",
-    "quanergy": "/logos/quanergy.png"
+    "quanergy": "/logos/quanergy.png",
+    "volt (volt.ai)": "/logos/volt-ai.png",
+    "axon": "/logos/axon.png",
+    "iqsight (formerly bosch video systems)": "/logos/iqsight.png",
+    "hakimo": "/logos/hakimo.png",
+    "deep sentinel": "/logos/deep-sentinel.png",
+    "cloudastructure": "/logos/cloudastructure.png",
+    "march networks": "/logos/march-networks.png",
+    "wobot.ai": "/logos/wobot-ai.png",
+    "ipsotek (an eviden business)": "/logos/ipsotek.png",
+    "senstar": "/logos/senstar.png",
+    "irisity": "/logos/irisity.png",
+    "sighthound": "/logos/sighthound.png",
+    "paravision": "/logos/paravision.png"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "providers": [
     {
       "id": "briefcam",
@@ -621,6 +621,159 @@
       "description": "Quanergy's Q-TRACK combines purpose-built 3D LiDAR sensors with QORTEX perception software to detect, track and classify people and vehicles in real time. Q-TRACK LR provides perimeter intrusion detection for fences, yards, campuses and open sites.",
       "website": "https://quanergy.com",
       "logoUrl": "/logos/quanergy.png"
+    },
+    {
+      "id": "lumana",
+      "name": "Lumana",
+      "categories": [
+        "VMS",
+        "Object Recognition"
+      ],
+      "description": "Hybrid-cloud video security platform that adds AI detection, alerting and search to existing cameras. Its Core appliance runs analytics on-site and can replace or work alongside an NVR, with cloud management, investigation tools and a proprietary video model (VIA-1).",
+      "website": "https://www.lumana.ai",
+      "logoUrl": null
+    },
+    {
+      "id": "volt-ai",
+      "name": "VOLT (Volt.ai)",
+      "categories": [
+        "Object Recognition"
+      ],
+      "description": "AI video analytics for K-12 schools, campuses and public safety that runs on existing IP cameras to flag falls, possible fights and unauthorized presence. A VOLT reviewer checks detections by default before staff are notified; the company states it does not use facial recognition.",
+      "website": "https://volt.ai",
+      "logoUrl": "/logos/volt-ai.png"
+    },
+    {
+      "id": "axon",
+      "name": "Axon",
+      "categories": [
+        "LPR/OCR",
+        "Object Recognition"
+      ],
+      "description": "Public safety technology company whose vehicle intelligence line includes Fleet 3 in-car ALPR, the fixed Axon Outpost camera (ALPR, vehicle attribute recognition, livestreaming) and Axon Lightpost streetlight cameras, unified with third-party feeds in Axon Fusus.",
+      "website": "https://www.axon.com",
+      "logoUrl": "/logos/axon.png"
+    },
+    {
+      "id": "iqsight",
+      "name": "IQSIGHT (formerly Bosch Video Systems)",
+      "categories": [
+        "Object Recognition",
+        "LPR/OCR",
+        "Edge AI Hardware"
+      ],
+      "description": "Video security manufacturer, formerly Bosch Video Systems, offering cameras with edge analytics and IVA Pro / IVA Lite software for perimeter, traffic and license-plate detection, plus object classification and attribute search delivered through partner VMS such as Genetec and Milestone.",
+      "website": "https://www.iqsight.com/en",
+      "logoUrl": "/logos/iqsight.png"
+    },
+    {
+      "id": "hakimo",
+      "name": "Hakimo",
+      "categories": [
+        "Object Recognition",
+        "Facial Recognition"
+      ],
+      "description": "AI remote-monitoring platform that analyzes feeds from existing ONVIF cameras and NVRs to detect intrusions and trigger automated talk-downs, with human operators verifying and escalating events. Also offers forensic search, facial recognition and mobile surveillance units.",
+      "website": "https://www.hakimo.ai",
+      "logoUrl": "/logos/hakimo.png"
+    },
+    {
+      "id": "deep-sentinel",
+      "name": "Deep Sentinel",
+      "categories": [
+        "Object Recognition"
+      ],
+      "description": "Residential and commercial security service pairing cameras and a local AI hub that detects potential threats with live remote guards who intervene via two-way audio and sirens. Supports its own wireless/PoE cameras and select ONVIF-compatible third-party PoE cameras.",
+      "website": "https://www.deepsentinel.com",
+      "logoUrl": "/logos/deep-sentinel.png"
+    },
+    {
+      "id": "cloudastructure",
+      "name": "Cloudastructure",
+      "categories": [
+        "Object Recognition",
+        "VMS"
+      ],
+      "description": "Cloud-based AI video surveillance and remote guarding provider that works with existing cameras, combining analytics-driven alerts with live monitoring and intervention. Also supplies cameras, audio hardware and mobile surveillance trailers for multifamily, construction and logistics sites.",
+      "website": "https://www.cloudastructure.com",
+      "logoUrl": "/logos/cloudastructure.png"
+    },
+    {
+      "id": "march-networks",
+      "name": "March Networks",
+      "categories": [
+        "VMS",
+        "Object Recognition"
+      ],
+      "description": "Enterprise video surveillance vendor offering Command VMS (cloud or on-premise), cameras and recorders, AI Smart Search, and Searchlight business-intelligence software that links video with POS, ATM and other transaction data. Serves banking, retail, restaurant and transit customers.",
+      "website": "https://www.marchnetworks.com",
+      "logoUrl": "/logos/march-networks.png"
+    },
+    {
+      "id": "wobot-ai",
+      "name": "Wobot.ai",
+      "categories": [
+        "Object Recognition"
+      ],
+      "description": "Video intelligence platform that applies AI models to existing camera feeds to track operational metrics such as speed of service, drive-thru performance, hygiene and PPE compliance, footfall and staffing. Targets QSR, retail, hospitality, manufacturing and food processing.",
+      "website": "https://wobot.ai",
+      "logoUrl": "/logos/wobot-ai.png"
+    },
+    {
+      "id": "ipsotek",
+      "name": "Ipsotek (an Eviden business)",
+      "categories": [
+        "Object Recognition",
+        "Facial Recognition",
+        "LPR/OCR"
+      ],
+      "description": "UK video analytics developer, part of Eviden, whose VISuite product family covers intrusion and perimeter detection, crowd management, facial recognition, LPR, forensic search and tag-and-track for airports, cities, transport and critical infrastructure control rooms.",
+      "website": "https://www.ipsotek.com",
+      "logoUrl": "/logos/ipsotek.png"
+    },
+    {
+      "id": "senstar",
+      "name": "Senstar",
+      "categories": [
+        "VMS",
+        "Object Recognition",
+        "LPR/OCR"
+      ],
+      "description": "Perimeter security manufacturer whose Senstar Symphony platform combines an open VMS with built-in analytics (AI object tracking, ALPR), access control and a sensor-fusion engine linking video with fence, buried and 3D LiDAR intrusion sensors.",
+      "website": "https://senstar.com",
+      "logoUrl": "/logos/senstar.png"
+    },
+    {
+      "id": "irisity",
+      "name": "Irisity",
+      "categories": [
+        "Object Recognition"
+      ],
+      "description": "Camera-agnostic AI video analytics developer whose IRIS+ open platform runs real-time intrusion and threat detection on existing cameras, with integrations into VMS such as Genetec and Milestone and use by central monitoring stations, infrastructure and safe-city projects.",
+      "website": "https://irisity.com",
+      "logoUrl": "/logos/irisity.png"
+    },
+    {
+      "id": "sighthound",
+      "name": "Sighthound",
+      "categories": [
+        "LPR/OCR",
+        "Object Recognition",
+        "Edge AI Hardware"
+      ],
+      "description": "Computer vision company offering Sighthound Retriever ALPR with vehicle make, model, color and generation recognition, Sighthound Redactor automated video redaction of faces and plates, and US-made edge AI compute hardware for law enforcement, parking and retail.",
+      "website": "https://www.sighthound.com",
+      "logoUrl": "/logos/sighthound.png"
+    },
+    {
+      "id": "paravision",
+      "name": "Paravision",
+      "categories": [
+        "Facial Recognition"
+      ],
+      "description": "Identity AI developer offering face recognition, liveness and deepfake detection, age estimation and ISO/ICAO image-quality software for integration into physical security, access control, border and travel, events and digital identity systems.",
+      "website": "https://www.paravision.ai",
+      "logoUrl": "/logos/paravision.png"
     }
   ]
 }
