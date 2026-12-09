@@ -8,6 +8,11 @@ Env (shell, .env.local, .env, or ../ivs_news/.env — same pattern as seed-provi
 Usage:
   python scripts/ingest_brief.py --file ~/IVS-research-gb/2026-08-07-gb.md
   python scripts/ingest_brief.py --file ~/IVS-research-gb/2026-08-07-gb.md --publish false
+  python scripts/ingest_brief.py --file ~/IVS-research-gb/2026-08-07-gb.md --dry-run
+
+Re-ingest is an upsert on brief_date when it writes. A row that is already
+published is left in place unless --replace-brief is set; that path only
+appends incoming items older than 60 days whose URL is not already stored.
 """
 
 from __future__ import annotations
@@ -41,6 +46,12 @@ MD_LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)]+)\)")
 SIGNAL_CELL_RE = re.compile(
     r"\|\s*\*\*Signal level\*\*\s*\|\s*(.+?)\s*\|",
     re.IGNORECASE,
+)
+# "## Internal — not for publication", any dash variant, or any other
+# "## Internal..." heading. Case-insensitive. This is the public boundary.
+INTERNAL_BOUNDARY_RE = re.compile(
+    r"^[ \t]*##[ \t]+Internal\b[^\n]*",
+    re.IGNORECASE | re.MULTILINE,
 )
 
 
@@ -77,9 +88,51 @@ def strip_md(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def first_url(text: str) -> str | None:
-    match = MD_LINK_RE.search(text)
-    return match.group(2) if match else None
+def publication_markdown(markdown: str) -> str:
+    """Drop the internal-notes block so it cannot be stored or parsed.
+
+    The anon key can read `ivs_briefs.markdown`, and the site renders `items`
+    and `assessment_md` rather than that column. Cutting here keeps the
+    internal section out of every stored field, including markdown.
+    """
+    match = INTERNAL_BOUNDARY_RE.search(markdown)
+    if not match:
+        return markdown
+    return markdown[: match.start()].rstrip() + "\n"
+
+
+def is_ipvm_url(url: str | None) -> bool:
+    if not url:
+        return False
+    try:
+        host = urlparse(url).hostname or ""
+    except Exception:
+        return False
+    host = host.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    return host == "ipvm.com" or host.endswith(".ipvm.com")
+
+
+def without_ipvm_links(text: str) -> str:
+    def replace(match: re.Match[str]) -> str:
+        if is_ipvm_url(match.group(2)):
+            return ""
+        return match.group(0)
+
+    return MD_LINK_RE.sub(replace, text)
+
+
+def parse_sources(source_raw: str) -> list[dict[str, str]]:
+    """Every markdown link in the Source cell, with ipvm.com links removed."""
+    sources: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for label, url in MD_LINK_RE.findall(source_raw):
+        if is_ipvm_url(url) or url in seen:
+            continue
+        seen.add(url)
+        sources.append({"label": strip_md(label) or url, "url": url})
+    return sources
 
 
 def table_field(block: str, label: str) -> str | None:
@@ -94,6 +147,7 @@ def table_field(block: str, label: str) -> str | None:
 
 
 def parse_signal_level(markdown: str) -> str | None:
+    markdown = publication_markdown(markdown)
     match = SIGNAL_CELL_RE.search(markdown)
     if not match:
         return None
@@ -113,7 +167,7 @@ def parse_signal_level(markdown: str) -> str | None:
 def _prose_block(section: str, label: str) -> str | None:
     """Pull a **Trends** / **Gaps** bullet block that sits under the assessment table."""
     match = re.search(
-        rf"^\*\*{re.escape(label)}\*\*\s*\n(.*?)(?=^\*\*[A-Za-z]|\n---|\Z)",
+        rf"^\*\*{re.escape(label)}\*\*\s*\n(.*?)(?=^\*\*[A-Za-z]|\n---|\n#{2,3}\s|\Z)",
         section,
         re.MULTILINE | re.DOTALL,
     )
@@ -176,6 +230,7 @@ def ensure_assessment_table_rows(section: str) -> str:
 
 
 def parse_assessment(markdown: str) -> str | None:
+    markdown = publication_markdown(markdown)
     match = re.search(
         r"^##\s+Overall assessment\s*$",
         markdown,
@@ -184,13 +239,20 @@ def parse_assessment(markdown: str) -> str | None:
     if not match:
         return None
     section = markdown[match.end() :].strip()
-    section = re.split(r"\n##\s+", section, maxsplit=1)[0].strip()
+    # ## next section, or a ### N. item. Numbered ### headings are items,
+    # not assessment prose, including on older briefs.
+    section = re.split(
+        r"\n(?:##\s+|###\s+\d+\.\s+)",
+        section,
+        maxsplit=1,
+    )[0].strip()
     section = re.split(r"\n\*\*Method note:\*\*", section, maxsplit=1)[0].strip()
     section = ensure_assessment_table_rows(section)
     return section or None
 
 
 def parse_items(markdown: str) -> list[dict[str, Any]]:
+    markdown = publication_markdown(markdown)
     matches = list(HEADING_ITEM_RE.finditer(markdown))
     items: list[dict[str, Any]] = []
     for idx, match in enumerate(matches):
@@ -206,6 +268,7 @@ def parse_items(markdown: str) -> list[dict[str, Any]]:
 
         title = match.group(2).strip()
         source_raw = table_field(block, "Source") or ""
+        sources = parse_sources(source_raw)
         key_point = table_field(block, "Key point") or ""
         why = (
             table_field(block, "Why it matters for IVS")
@@ -213,6 +276,7 @@ def parse_items(markdown: str) -> list[dict[str, Any]]:
             or table_field(block, "Why it matters")
             or ""
         )
+        silicon = table_field(block, "Silicon note")
         item_date = table_field(block, "Date")
         topic = normalize_topic(table_field(block, "Topic"))
         horizon = normalize_horizon(table_field(block, "Horizon"))
@@ -222,9 +286,26 @@ def parse_items(markdown: str) -> list[dict[str, Any]]:
             "summary": strip_md(key_point) if key_point else "",
             "key_point": strip_md(key_point) if key_point else "",
             "why_it_matters": strip_md(why) if why else "",
-            "url": first_url(source_raw),
-            "source": strip_md(source_raw) if source_raw else None,
         }
+        if sources:
+            item["sources"] = sources
+            item["url"] = sources[0]["url"]
+            item["source"] = "; ".join(
+                source["label"] for source in sources if source["label"]
+            )
+        else:
+            visible_source = strip_md(without_ipvm_links(source_raw))
+            visible_source = re.sub(
+                r"^(?:[;·]\s*)+|(?:[;·]\s*)+$",
+                "",
+                visible_source,
+            ).strip()
+            if visible_source:
+                item["source"] = visible_source
+        if silicon:
+            note = strip_md(silicon)
+            if note:
+                item["silicon_note"] = note
         if item_date:
             item["date"] = strip_md(item_date)
         if topic:
@@ -255,7 +336,8 @@ def extract_entity_names(items: list[dict[str, Any]], limit: int = 24) -> list[s
 
 
 def parse_brief(path: Path, markdown: str) -> dict[str, Any]:
-    fetched = FETCHED_RE.search(markdown)
+    public = publication_markdown(markdown)
+    fetched = FETCHED_RE.search(public)
     file_date = FILENAME_DATE_RE.search(path.name)
     brief_date = (
         fetched.group(1)
@@ -267,22 +349,22 @@ def parse_brief(path: Path, markdown: str) -> dict[str, Any]:
             "Could not determine brief_date from **Fetched:** line or filename."
         )
 
-    title_match = re.search(r"^#\s+(.+?)\s*$", markdown, re.MULTILINE)
+    title_match = re.search(r"^#\s+(.+?)\s*$", public, re.MULTILINE)
     title = (
         strip_md(title_match.group(1))
         if title_match
         else f"IVS Research Brief — {brief_date}"
     )
 
-    items = parse_items(markdown)
-    assessment = parse_assessment(markdown)
-    signal_level = parse_signal_level(markdown)
+    items = parse_items(public)
+    assessment = parse_assessment(public)
+    signal_level = parse_signal_level(public)
 
     return {
         "brief_date": brief_date,
         "title": title,
         "source": SOURCE_DEFAULT,
-        "markdown": markdown,
+        "markdown": public,
         "signal_level": signal_level,
         "assessment_md": assessment,
         "items": items,
@@ -358,19 +440,6 @@ def merge_entity_tags(existing: Any, topic: str | None) -> list[str]:
             kept.append(tag)
             seen.add(tag.lower())
     return kept
-
-
-def is_ipvm_url(url: str | None) -> bool:
-    if not url:
-        return False
-    try:
-        host = urlparse(url).hostname or ""
-    except Exception:
-        return False
-    host = host.lower()
-    if host.startswith("www."):
-        host = host[4:]
-    return host == "ipvm.com" or host.endswith(".ipvm.com")
 
 
 def item_published_at_iso(item: dict[str, Any], brief_date: str) -> str:
@@ -731,6 +800,30 @@ def upsert_brief(
         raise RuntimeError(f"Supabase HTTP {exc.code}: {detail}") from exc
 
 
+def print_dry_run(parsed: dict[str, Any]) -> None:
+    items = parsed.get("items") if isinstance(parsed.get("items"), list) else []
+    print("dry-run: no database reads or writes")
+    print(f"  brief_date:   {parsed.get('brief_date')}")
+    print(f"  title:        {parsed.get('title')}")
+    print(f"  signal_level: {parsed.get('signal_level')}")
+    print(f"  items:        {len(items)}")
+    for index, item in enumerate(items, start=1):
+        if not isinstance(item, dict):
+            continue
+        sources = item.get("sources") if isinstance(item.get("sources"), list) else []
+        print(
+            f"  {index}. topic={item.get('topic') or '-'} "
+            f"horizon={item.get('horizon') or '-'} "
+            f"sources={len(sources)} "
+            f"silicon={'yes' if item.get('silicon_note') else 'no'} "
+            f"date={item.get('date') or '-'}"
+        )
+        for source in sources:
+            if not isinstance(source, dict):
+                continue
+            print(f"     - {source.get('label')}: {source.get('url')}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Ingest Grok Build brief into ivs_briefs"
@@ -750,9 +843,33 @@ def main() -> int:
     parser.add_argument(
         "--replace-brief",
         action="store_true",
-        help="Replace an existing published brief for that date (default: merge items)",
+        help=(
+            "Overwrite an existing published brief for that date. "
+            "Without this flag a published row is kept, and only incoming "
+            "items older than 60 days with a new URL are appended. "
+            "The write itself is an upsert on brief_date."
+        ),
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Parse and print the brief. Do not read or write Supabase.",
     )
     args = parser.parse_args()
+
+    path = Path(args.file).expanduser().resolve()
+    if not path.is_file():
+        print(f"ERROR: File not found: {path}", file=sys.stderr)
+        return 1
+
+    if args.dry_run:
+        try:
+            parsed = parse_brief(path, path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            print(f"ERROR: Failed to parse {path.name}: {exc}", file=sys.stderr)
+            return 1
+        print_dry_run(parsed)
+        return 0
 
     repo_root = Path(__file__).resolve().parent.parent
     bootstrap_env(repo_root)
@@ -767,11 +884,6 @@ def main() -> int:
             "Set them in the environment, .env.local, .env, or ../ivs_news/.env.",
             file=sys.stderr,
         )
-        return 1
-
-    path = Path(args.file).expanduser().resolve()
-    if not path.is_file():
-        print(f"ERROR: File not found: {path}", file=sys.stderr)
         return 1
 
     try:

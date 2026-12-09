@@ -6,7 +6,8 @@ import Link from "next/link";
 import BriefContinueRow from "./BriefContinueRow";
 import {
   briefItemKeyPoint,
-  briefItemSourceLabel,
+  briefItemPrimaryUrl,
+  briefItemSiliconNote,
   briefSignalPillClass,
   formatBriefDate,
   normalizeBriefItems,
@@ -15,6 +16,11 @@ import {
   stripBriefMarkdown,
   type IvsBriefRow,
 } from "../lib/briefs";
+import {
+  BriefItemMeta,
+  BriefItemSourceList,
+  BriefSiliconNote,
+} from "./BriefItemMeta";
 import { buildBriefContinue } from "../lib/brief-continue";
 import { briefPageUrl, briefShareText } from "../lib/brief-share";
 import BriefShare from "./BriefShare";
@@ -184,11 +190,8 @@ function BriefDetail({
                   typeof item.why_it_matters === "string"
                     ? item.why_it_matters.trim()
                     : "";
-                const url =
-                  typeof item.url === "string" && item.url.trim()
-                    ? item.url.trim()
-                    : null;
-                const sourceLabel = briefItemSourceLabel(item);
+                const silicon = briefItemSiliconNote(item);
+                const url = briefItemPrimaryUrl(item);
 
                 return (
                   <li key={`${title}-${index}`} className="py-5 first:pt-5">
@@ -219,6 +222,8 @@ function BriefDetail({
                           )}
                         </div>
 
+                        <BriefItemMeta item={item} />
+
                         {keyPoint && (
                           <div className="mt-3">
                             <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
@@ -230,46 +235,23 @@ function BriefDetail({
                           </div>
                         )}
 
-                        {why && (
+                        {(why || silicon) && (
                           <div className="mt-3">
-                            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                              Why it matters
-                            </p>
-                            <p className="mt-1.5 text-base leading-relaxed text-zinc-300">
-                              <BriefText text={why} />
-                            </p>
+                            {why ? (
+                              <>
+                                <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                                  Why it matters
+                                </p>
+                                <p className="mt-1.5 text-base leading-relaxed text-zinc-300">
+                                  <BriefText text={why} />
+                                </p>
+                              </>
+                            ) : null}
+                            <BriefSiliconNote item={item} />
                           </div>
                         )}
 
-                        {(url || sourceLabel) && (
-                          <div className="mt-4">
-                            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                              Source
-                            </p>
-                            {url ? (
-                              <a
-                                href={url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                data-ivs-entity="brief"
-                                data-ivs-id={brief.id}
-                                className="mt-2 inline-flex max-w-full items-center gap-2 text-sm font-medium text-zinc-300 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
-                              >
-                                <ExternalLink
-                                  className="size-4 shrink-0"
-                                  aria-hidden
-                                />
-                                <span className="truncate">
-                                  {sourceLabel ?? "View source"}
-                                </span>
-                              </a>
-                            ) : (
-                              <p className="mt-2 text-sm text-zinc-400">
-                                {sourceLabel}
-                              </p>
-                            )}
-                          </div>
-                        )}
+                        <BriefItemSourceList item={item} briefId={brief.id} />
                       </div>
                     </div>
                   </li>
