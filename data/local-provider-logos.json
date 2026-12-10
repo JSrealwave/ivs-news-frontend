@@ -73,7 +73,18 @@
     "irisity.com": "/logos/irisity.png",
     "sighthound.com": "/logos/sighthound.png",
     "paravision.ai": "/logos/paravision.png",
-    "vaidio.ai": "/logos/vaidio.png"
+    "vaidio.ai": "/logos/vaidio.png",
+    "blickfeld.com": "/logos/blickfeld.png",
+    "opsys-tech.com": "/logos/opsys.png",
+    "rbtec.com": "/logos/rbtec.png",
+    "zeroeyes.com": "/logos/zeroeyes.png",
+    "omnilert.com": "/logos/omnilert.png",
+    "scylla.ai": "/logos/scylla.png",
+    "openeye.net": "/logos/openeye.png",
+    "hayden.ai": "/logos/hayden-ai.png",
+    "twelvelabs.io": "/logos/twelve-labs.png",
+    "lumeo.com": "/logos/lumeo.svg",
+    "ultralytics.com": "/logos/ultralytics.png"
   },
   "byName": {
     "briefcam": "/logos/briefcam.png",
@@ -147,6 +158,17 @@
     "irisity": "/logos/irisity.png",
     "sighthound": "/logos/sighthound.png",
     "paravision": "/logos/paravision.png",
-    "vaidio (formerly ironyun)": "/logos/vaidio.png"
+    "vaidio (formerly ironyun)": "/logos/vaidio.png",
+    "blickfeld": "/logos/blickfeld.png",
+    "opsys": "/logos/opsys.png",
+    "rbtec (pointshield / pulsevi)": "/logos/rbtec.png",
+    "zeroeyes": "/logos/zeroeyes.png",
+    "omnilert": "/logos/omnilert.png",
+    "scylla": "/logos/scylla.png",
+    "openeye (alarm.com)": "/logos/openeye.png",
+    "hayden ai": "/logos/hayden-ai.png",
+    "twelvelabs": "/logos/twelve-labs.png",
+    "lumeo": "/logos/lumeo.svg",
+    "ultralytics": "/logos/ultralytics.png"
   }
 }
