@@ -11,7 +11,7 @@
     "directory:fallback": "node scripts/build-directory-fallback.mjs",
     "directory:migrate": "node scripts/apply-providers-migration.mjs",
     "directory:seed": "node scripts/seed-providers.mjs",
-    "directory:seed-batch": "node scripts/seed-providers.mjs data/directory-batches/2026-12-09-batch-02.json",
+    "directory:seed-batch": "node scripts/seed-providers.mjs data/directory-batches/2026-12-10-batch-03.json",
     "directory:logos": "node scripts/sync-provider-logos.mjs",
     "articles:backfill-images": "node scripts/backfill-article-images.mjs",
     "articles:backfill-images:dry-run": "node scripts/backfill-article-images.mjs --dry-run"
