@@ -1,0 +1,92 @@
+{
+  "providers": [
+    {
+      "name": "Blickfeld",
+      "category": "3D / LiDAR Sensing, Object Recognition",
+      "description": "Munich-based maker of 3D LiDAR sensors with on-device perception, founded in 2017. QbProtect is a smart 3D LiDAR for perimeter and outdoor security that detects by true object size, assigns geocoordinates to objects and zones, and generates ONVIF-compatible alarm events for leading VMS platforms. Qb2 handles people-flow and traffic analytics.",
+      "website": "https://www.blickfeld.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Opsys",
+      "category": "3D / LiDAR Sensing, Object Recognition",
+      "description": "Solid-state LiDAR maker. ALTOS sensors capture 3D scenes day or night. ALTOS-TRACK adds detection, tracking and events at the edge, and ALTOS-WAY, OVIS and IDIS (intrusion detection) are complete application solutions in a single device.",
+      "website": "https://www.opsys-tech.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "RBtec (PointShield / PulseVi)",
+      "category": "3D / LiDAR Sensing, Object Recognition",
+      "description": "LiDAR perimeter security: PulseVi sensors (the XL covers 120°×45° and detects from 3 to 450 m) run by PointShield, perception software built for perimeter intrusion. The live 3D view streams as an RTSP/ONVIF camera, alarms can drive PTZ cameras, and it integrates with Genetec, Milestone, Avigilon, Hikvision, Dahua and Immix monitoring.",
+      "website": "https://www.rbtec.com/products/pointshield",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "ZeroEyes",
+      "category": "Object Recognition",
+      "description": "AI visual gun detection on existing security cameras. It detects visible firearms, knives and intruders and dispatches human-verified alerts, often within seconds. Founded in 2018 by former Navy SEALs and technologists.",
+      "website": "https://zeroeyes.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Omnilert",
+      "category": "Object Recognition",
+      "description": "AI gun detection with automated emergency response, running on existing cameras. It holds the DHS SAFETY Act designation for its AI gun detection, reports more than 50 major commercial integrations, and was founded in 2004 as a campus emergency-communications company.",
+      "website": "https://www.omnilert.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Scylla",
+      "category": "Object Recognition, Facial Recognition",
+      "description": "AI video analytics for surveillance. It analyzes camera streams for objects, activities and identities, verifies suspicious events in real time with its 'Charon' decision algorithm, and sends alerts with snapshots to web and mobile. Headquartered in Austin, Texas, with an engineering office in Yerevan, Armenia.",
+      "website": "https://www.scylla.ai",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "OpenEye (Alarm.com)",
+      "category": "VMS, Object Recognition",
+      "description": "Cloud video platform (OpenEye Web Services) with AI-powered video events and search for investigations and false-alarm reduction. Headquartered in Liberty Lake, Washington, and a subsidiary of Alarm.com (Nasdaq: ALRM). vintra.io now redirects to OpenEye.",
+      "website": "https://www.openeye.net",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Hayden AI",
+      "category": "LPR/OCR, Object Recognition",
+      "description": "Mobile vision AI on purpose-built hardware mounted on vehicles, for automated bus lane enforcement plus detection of bike-lane parking violations, potholes, construction zones and faded lane markings. Headquartered in San Francisco.",
+      "website": "https://hayden.ai",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "TwelveLabs",
+      "category": "Object Recognition",
+      "description": "Video understanding platform. The Marengo embedding model finds moments across large video libraries from text, image or sound queries, the Pegasus video language model describes footage, and the Jockey agent acts on it. Serves government and physical-AI use cases alongside media.",
+      "website": "https://www.twelvelabs.io",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Lumeo",
+      "category": "Object Recognition",
+      "description": "No-code video analytics platform that adds custom AI analytics to existing cameras and VMS. It is aimed at integrators building recurring-revenue offerings, with solutions for perimeters, gates and airports. Based in Oakland, California.",
+      "website": "https://lumeo.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Ultralytics",
+      "category": "Object Recognition",
+      "description": "Creator of the Ultralytics YOLO real-time computer vision models (open source, with an Enterprise License for commercial use), plus a platform to annotate, train and deploy. Many edge video analytics products are built on it.",
+      "website": "https://www.ultralytics.com",
+      "logo_url": null,
+      "status": "active"
+    }
+  ]
+}
