@@ -1,5 +1,19 @@
-import { parseStoredHorizon, type NewsHorizon } from "./news-horizons";
-import { parseStoredTopic, type NewsTopic } from "./news-topics";
+import {
+  classifyNewsHorizon,
+  newsHorizonQueryValue,
+  parseNewsHorizonParam,
+  parseStoredHorizon,
+  type NewsHorizon,
+  type NewsHorizonFilter,
+} from "./news-horizons";
+import {
+  classifyNewsTopic,
+  newsTopicQueryValue,
+  parseNewsTopicParam,
+  parseStoredTopic,
+  type NewsTopic,
+  type NewsTopicFilter,
+} from "./news-topics";
 import { getSupabaseServerClient } from "./supabase/server";
 
 export type IvsBriefSource = {
@@ -421,6 +435,110 @@ export function briefItemHorizon(item: IvsBriefItem): NewsHorizon | null {
   return parseStoredHorizon(
     typeof item.horizon === "string" ? item.horizon : null,
   );
+}
+
+export type BriefItemFacet = {
+  topic: NewsTopic;
+  horizon: NewsHorizon;
+};
+
+export type BriefArchiveSearchParams = {
+  topic?: string | string[];
+  horizon?: string | string[];
+};
+
+/** A signal the brief page lists: a title or a key point. */
+function isBriefSignalItem(item: IvsBriefItem): boolean {
+  const title = typeof item.title === "string" ? item.title.trim() : "";
+  return Boolean(title || briefItemKeyPoint(item));
+}
+
+function briefItemEntityTags(item: IvsBriefItem): string[] {
+  if (!Array.isArray(item.entities)) return [];
+  return item.entities.filter((entry): entry is string => typeof entry === "string");
+}
+
+/**
+ * Stored `item.topic` / `item.horizon` win. Otherwise classify the title and
+ * key point with the same helpers /news uses, including entity tags when the
+ * column is empty. Horizon defaults to Now.
+ */
+function resolveBriefItemFacet(item: IvsBriefItem): BriefItemFacet {
+  const title = typeof item.title === "string" ? item.title : "";
+  const keyPoint = briefItemKeyPoint(item);
+  const entities = briefItemEntityTags(item);
+  return {
+    topic: briefItemTopic(item) ?? classifyNewsTopic(title, keyPoint, ...entities),
+    horizon:
+      briefItemHorizon(item) ?? classifyNewsHorizon(title, keyPoint, ...entities),
+  };
+}
+
+/** Topic/horizon pair for each signal in the brief. */
+export function briefFacets(brief: { items?: unknown }): BriefItemFacet[] {
+  return normalizeBriefItems(brief.items)
+    .filter(isBriefSignalItem)
+    .map(resolveBriefItemFacet);
+}
+
+export function briefItemFacetMatches(
+  facet: BriefItemFacet,
+  topic: NewsTopicFilter,
+  horizon: NewsHorizonFilter,
+): boolean {
+  if (topic !== "All" && facet.topic !== topic) return false;
+  if (horizon === "Now" && facet.horizon !== "now") return false;
+  if (horizon === "On deck" && facet.horizon !== "on_deck") return false;
+  return true;
+}
+
+/** True when this signal matches both the topic and the horizon. */
+export function itemMatches(
+  item: IvsBriefItem,
+  topic: NewsTopicFilter,
+  horizon: NewsHorizonFilter,
+): boolean {
+  return briefItemFacetMatches(resolveBriefItemFacet(item), topic, horizon);
+}
+
+export function briefMatchesFilters(
+  brief: { items?: unknown },
+  topic: NewsTopicFilter,
+  horizon: NewsHorizonFilter,
+): boolean {
+  if (topic === "All" && horizon === "All") return true;
+  return briefFacets(brief).some((facet) =>
+    briefItemFacetMatches(facet, topic, horizon),
+  );
+}
+
+export function briefFiltersFromSearchParams(params: BriefArchiveSearchParams): {
+  topic: NewsTopicFilter;
+  horizon: NewsHorizonFilter;
+} {
+  const topic = Array.isArray(params.topic) ? params.topic[0] : params.topic;
+  const horizon = Array.isArray(params.horizon)
+    ? params.horizon[0]
+    : params.horizon;
+  return {
+    topic: parseNewsTopicParam(topic),
+    horizon: parseNewsHorizonParam(horizon),
+  };
+}
+
+/** Filter query for archive links. All/All omits the query string. */
+export function briefArchiveHref(
+  path: string,
+  topic: NewsTopicFilter,
+  horizon: NewsHorizonFilter,
+): string {
+  const params = new URLSearchParams();
+  const topicValue = newsTopicQueryValue(topic);
+  const horizonValue = newsHorizonQueryValue(horizon);
+  if (topicValue) params.set("topic", topicValue);
+  if (horizonValue) params.set("horizon", horizonValue);
+  const query = params.toString();
+  return query ? `${path}?${query}` : path;
 }
 
 export function briefItemSiliconNote(item: IvsBriefItem): string | null {

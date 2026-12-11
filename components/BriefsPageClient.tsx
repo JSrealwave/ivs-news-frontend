@@ -5,15 +5,19 @@ import Link from "next/link";
 
 import BriefContinueRow from "./BriefContinueRow";
 import {
+  briefArchiveHref,
+  briefItemFacetMatches,
   briefItemKeyPoint,
   briefItemPrimaryUrl,
   briefItemSiliconNote,
   briefSignalPillClass,
   formatBriefDate,
+  itemMatches,
   normalizeBriefItems,
   parseAssessmentMd,
   splitNumberedAssessmentPoints,
   stripBriefMarkdown,
+  type BriefItemFacet,
   type IvsBriefRow,
 } from "../lib/briefs";
 import {
@@ -25,14 +29,40 @@ import { buildBriefContinue } from "../lib/brief-continue";
 import { briefPageUrl, briefShareText } from "../lib/brief-share";
 import BriefShare from "./BriefShare";
 import { BriefText } from "./BriefText";
+import { newsTopicChipClass } from "./NewsChips";
 import { PageContainer } from "./PageContainer";
+import {
+  NEWS_HORIZON_FILTERS,
+  type NewsHorizonFilter,
+} from "../lib/news-horizons";
+import {
+  NEWS_TOPIC_FILTERS,
+  type NewsTopicFilter,
+} from "../lib/news-topics";
 
 export type BriefSidebarItem = {
   id: string;
   brief_date: string;
   title: string;
   signal_level: string | null;
+  facets: BriefItemFacet[];
 };
+
+const FILTER_CHIP_CLASS =
+  "rounded-full px-3 py-1.5 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400";
+const FILTER_CHIP_SELECTED = "bg-white text-zinc-950";
+const FILTER_CHIP_IDLE =
+  "border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-600 hover:text-white";
+
+function topicChipClass(filter: NewsTopicFilter, selected: boolean): string {
+  if (selected) return `${FILTER_CHIP_CLASS} ${FILTER_CHIP_SELECTED}`;
+  if (filter === "All") return `${FILTER_CHIP_CLASS} ${FILTER_CHIP_IDLE}`;
+  return `${FILTER_CHIP_CLASS} border ${newsTopicChipClass(filter)} hover:opacity-90`;
+}
+
+function horizonChipClass(selected: boolean): string {
+  return `${FILTER_CHIP_CLASS} ${selected ? FILTER_CHIP_SELECTED : FILTER_CHIP_IDLE}`;
+}
 
 function formatBriefDateShort(briefDate: string): string {
   const date = new Date(`${briefDate}T12:00:00`);
@@ -76,9 +106,13 @@ function AssessmentBlock({
 function BriefDetail({
   brief,
   showContinue = false,
+  topic,
+  horizon,
 }: {
   brief: IvsBriefRow;
   showContinue?: boolean;
+  topic: NewsTopicFilter;
+  horizon: NewsHorizonFilter;
 }) {
   const items = normalizeBriefItems(brief.items).filter((item) => {
     const title = typeof item.title === "string" ? item.title.trim() : "";
@@ -117,6 +151,10 @@ function BriefDetail({
   }
 
   const continueModel = showContinue ? buildBriefContinue(brief) : null;
+  const filterActive = topic !== "All" || horizon !== "All";
+  const matchCount = filterActive
+    ? items.filter((item) => itemMatches(item, topic, horizon)).length
+    : items.length;
 
   return (
     <article className="overflow-hidden rounded-2xl border border-zinc-700/80 bg-zinc-900/70">
@@ -174,6 +212,11 @@ function BriefDetail({
           <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
             Signals ({items.length})
           </h2>
+          {filterActive ? (
+            <p className="mt-2 text-sm text-zinc-400">
+              {matchCount} of {items.length} signals match {topic} · {horizon}
+            </p>
+          ) : null}
 
           {items.length === 0 ? (
             <p className="mt-4 text-base text-zinc-400">
@@ -192,9 +235,16 @@ function BriefDetail({
                     : "";
                 const silicon = briefItemSiliconNote(item);
                 const url = briefItemPrimaryUrl(item);
+                const matches =
+                  !filterActive || itemMatches(item, topic, horizon);
 
                 return (
-                  <li key={`${title}-${index}`} className="py-5 first:pt-5">
+                  <li
+                    key={`${title}-${index}`}
+                    className={
+                      matches ? "py-5 first:pt-5" : "py-5 first:pt-5 opacity-40"
+                    }
+                  >
                     <div className="flex items-start gap-3 sm:gap-4">
                       <span className="w-6 shrink-0 pt-0.5 font-mono text-sm text-zinc-500">
                         {index + 1}
@@ -272,13 +322,30 @@ export default function BriefsPageClient({
   selectedBrief,
   loadError = null,
   showContinue = false,
+  topic = "All",
+  horizon = "All",
+  archivePath = "/briefs",
 }: {
   briefs: BriefSidebarItem[];
   selectedBrief: IvsBriefRow | null;
   loadError?: string | null;
   showContinue?: boolean;
+  topic?: NewsTopicFilter;
+  horizon?: NewsHorizonFilter;
+  archivePath?: string;
 }) {
   const selectedDate = selectedBrief?.brief_date ?? null;
+  const filterActive = topic !== "All" || horizon !== "All";
+  const visibleBriefs = filterActive
+    ? briefs.filter((brief) =>
+        brief.facets.some((facet) =>
+          briefItemFacetMatches(facet, topic, horizon),
+        ),
+      )
+    : briefs;
+  const briefCountLabel = `${visibleBriefs.length} ${
+    visibleBriefs.length === 1 ? "brief" : "briefs"
+  }`;
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-200">
@@ -306,45 +373,104 @@ export default function BriefsPageClient({
               className="w-full min-w-0 overflow-hidden lg:w-64 lg:shrink-0"
               aria-label="Brief archive"
             >
+              <div className="mb-4 flex flex-col gap-2">
+                <div
+                  role="group"
+                  aria-label="Topic"
+                  className="flex flex-wrap gap-2"
+                >
+                  {NEWS_TOPIC_FILTERS.map((filter) => {
+                    const selected = topic === filter;
+                    return (
+                      <Link
+                        key={filter}
+                        href={briefArchiveHref(archivePath, filter, horizon)}
+                        scroll={false}
+                        aria-current={selected ? "page" : undefined}
+                        className={topicChipClass(filter, selected)}
+                      >
+                        {filter}
+                      </Link>
+                    );
+                  })}
+                </div>
+                <div
+                  role="group"
+                  aria-label="Horizon"
+                  className="flex flex-wrap gap-2"
+                >
+                  {NEWS_HORIZON_FILTERS.map((filter) => {
+                    const selected = horizon === filter;
+                    return (
+                      <Link
+                        key={filter}
+                        href={briefArchiveHref(archivePath, topic, filter)}
+                        scroll={false}
+                        aria-current={selected ? "page" : undefined}
+                        className={horizonChipClass(selected)}
+                      >
+                        {filter}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+              <p className="mb-3 text-xs text-zinc-500">{briefCountLabel}</p>
               <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-500">
                 Archive
               </h2>
-              <nav
-                aria-label="Prior briefs"
-                className="flex w-full min-w-0 flex-wrap gap-2 lg:flex-col lg:gap-1"
-              >
-                {briefs.map((brief) => {
-                  const selected = brief.brief_date === selectedDate;
-                  return (
-                    <Link
-                      key={brief.id}
-                      href={`/briefs/${brief.brief_date}`}
-                      aria-current={selected ? "page" : undefined}
-                      className={[
-                        "block w-full min-w-0 max-w-full overflow-hidden rounded-lg px-3 py-2 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400",
-                        selected
-                          ? "bg-white text-zinc-950"
-                          : "text-zinc-300 hover:bg-zinc-800 hover:text-white",
-                      ].join(" ")}
-                    >
-                      <span
+              {visibleBriefs.length === 0 ? (
+                <p className="text-sm leading-relaxed text-zinc-400">
+                  No briefs match this topic and horizon.{" "}
+                  <Link
+                    href={archivePath}
+                    className="font-medium text-zinc-100 underline decoration-zinc-600 underline-offset-2 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                  >
+                    Clear filters
+                  </Link>
+                </p>
+              ) : (
+                <nav
+                  aria-label="Prior briefs"
+                  className="flex w-full min-w-0 flex-wrap gap-2 lg:flex-col lg:gap-1"
+                >
+                  {visibleBriefs.map((brief) => {
+                    const selected = brief.brief_date === selectedDate;
+                    return (
+                      <Link
+                        key={brief.id}
+                        href={briefArchiveHref(
+                          `/briefs/${brief.brief_date}`,
+                          topic,
+                          horizon,
+                        )}
+                        aria-current={selected ? "page" : undefined}
                         className={[
-                          "block font-mono text-xs",
-                          selected ? "text-zinc-600" : "text-zinc-500",
+                          "block w-full min-w-0 max-w-full overflow-hidden rounded-lg px-3 py-2 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400",
+                          selected
+                            ? "bg-white text-zinc-950"
+                            : "text-zinc-300 hover:bg-zinc-800 hover:text-white",
                         ].join(" ")}
                       >
-                        {formatBriefDateShort(brief.brief_date)}
-                      </span>
-                      <span
-                        className="mt-0.5 block truncate text-sm font-medium"
-                        title={brief.title}
-                      >
-                        {brief.title}
-                      </span>
-                    </Link>
-                  );
-                })}
-              </nav>
+                        <span
+                          className={[
+                            "block font-mono text-xs",
+                            selected ? "text-zinc-600" : "text-zinc-500",
+                          ].join(" ")}
+                        >
+                          {formatBriefDateShort(brief.brief_date)}
+                        </span>
+                        <span
+                          className="mt-0.5 block truncate text-sm font-medium"
+                          title={brief.title}
+                        >
+                          {brief.title}
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </nav>
+              )}
             </aside>
 
             <main className="min-w-0 flex-1">
@@ -352,7 +478,19 @@ export default function BriefsPageClient({
                 <BriefDetail
                   brief={selectedBrief}
                   showContinue={showContinue}
+                  topic={topic}
+                  horizon={horizon}
                 />
+              ) : filterActive ? (
+                <p className="text-base text-zinc-400">
+                  No briefs match this topic and horizon.{" "}
+                  <Link
+                    href={archivePath}
+                    className="font-medium text-zinc-100 underline decoration-zinc-600 underline-offset-2 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                  >
+                    Clear filters
+                  </Link>
+                </p>
               ) : (
                 <p className="text-base text-zinc-400">
                   Select a brief from the archive.

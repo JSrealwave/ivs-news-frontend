@@ -10,6 +10,10 @@ const TOPIC_CHIP_CLASS: Record<NewsTopic, string> = {
   Other: "border-zinc-700 bg-zinc-900 text-zinc-300",
 };
 
+export function newsTopicChipClass(topic: NewsTopic): string {
+  return TOPIC_CHIP_CLASS[topic];
+}
+
 export function NewsTopicChip({ topic }: { topic: NewsTopic }) {
   return (
     <span
