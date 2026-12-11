@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 
 import BriefsPageClient from "../../components/BriefsPageClient";
 import { briefArchiveLabel } from "../../lib/brief-share";
-import { getPublishedBriefs } from "../../lib/briefs";
+import {
+  briefFacets,
+  briefFiltersFromSearchParams,
+  briefMatchesFilters,
+  getPublishedBriefs,
+  type BriefArchiveSearchParams,
+  type IvsBriefRow,
+} from "../../lib/briefs";
 import { pageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -14,20 +21,40 @@ export const metadata: Metadata = pageMetadata({
 
 export const revalidate = 3600;
 
-export default async function BriefsIndexPage() {
-  const { briefs, error } = await getPublishedBriefs();
-  const selectedBrief = briefs[0] ?? null;
+function sidebarBrief(brief: IvsBriefRow) {
+  return {
+    id: brief.id,
+    brief_date: brief.brief_date,
+    title: briefArchiveLabel(brief),
+    signal_level: brief.signal_level,
+    facets: briefFacets(brief),
+  };
+}
+
+export default async function BriefsIndexPage({
+  searchParams,
+}: {
+  searchParams: Promise<BriefArchiveSearchParams>;
+}) {
+  const [{ briefs, error }, params] = await Promise.all([
+    getPublishedBriefs(),
+    searchParams,
+  ]);
+  const { topic, horizon } = briefFiltersFromSearchParams(params);
+  const selectedBrief =
+    topic === "All" && horizon === "All"
+      ? (briefs[0] ?? null)
+      : (briefs.find((brief) => briefMatchesFilters(brief, topic, horizon)) ??
+        null);
 
   return (
     <BriefsPageClient
-      briefs={briefs.map((brief) => ({
-        id: brief.id,
-        brief_date: brief.brief_date,
-        title: briefArchiveLabel(brief),
-        signal_level: brief.signal_level,
-      }))}
+      briefs={briefs.map(sidebarBrief)}
       selectedBrief={selectedBrief}
       loadError={error}
+      topic={topic}
+      horizon={horizon}
+      archivePath="/briefs"
     />
   );
 }

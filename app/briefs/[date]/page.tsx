@@ -8,7 +8,14 @@ import {
   briefDocumentTitle,
   briefMetaDescription,
 } from "../../../lib/brief-share";
-import { getBriefByDate, getPublishedBriefs } from "../../../lib/briefs";
+import {
+  briefFacets,
+  briefFiltersFromSearchParams,
+  getBriefByDate,
+  getPublishedBriefs,
+  type BriefArchiveSearchParams,
+  type IvsBriefRow,
+} from "../../../lib/briefs";
 import { pageMetadata } from "../../../lib/seo";
 import { briefNewsArticleJsonLd } from "../../../lib/structured-data";
 
@@ -19,6 +26,20 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 type BriefPageProps = {
   params: Promise<{ date: string }>;
 };
+
+type BriefFilterPageProps = BriefPageProps & {
+  searchParams: Promise<BriefArchiveSearchParams>;
+};
+
+function sidebarBrief(brief: IvsBriefRow) {
+  return {
+    id: brief.id,
+    brief_date: brief.brief_date,
+    title: briefArchiveLabel(brief),
+    signal_level: brief.signal_level,
+    facets: briefFacets(brief),
+  };
+}
 
 export async function generateMetadata({
   params,
@@ -51,8 +72,11 @@ export async function generateMetadata({
   });
 }
 
-export default async function BriefDetailPage({ params }: BriefPageProps) {
-  const { date } = await params;
+export default async function BriefDetailPage({
+  params,
+  searchParams,
+}: BriefFilterPageProps) {
+  const [{ date }, query] = await Promise.all([params, searchParams]);
   if (!DATE_RE.test(date)) {
     notFound();
   }
@@ -66,19 +90,19 @@ export default async function BriefDetailPage({ params }: BriefPageProps) {
     notFound();
   }
 
+  const { topic, horizon } = briefFiltersFromSearchParams(query);
+
   return (
     <>
       <JsonLd data={briefNewsArticleJsonLd(brief)} />
       <BriefsPageClient
-        briefs={briefs.map((row) => ({
-          id: row.id,
-          brief_date: row.brief_date,
-          title: briefArchiveLabel(row),
-          signal_level: row.signal_level,
-        }))}
+        briefs={briefs.map(sidebarBrief)}
         selectedBrief={brief}
         loadError={error}
         showContinue
+        topic={topic}
+        horizon={horizon}
+        archivePath={`/briefs/${date}`}
       />
     </>
   );
