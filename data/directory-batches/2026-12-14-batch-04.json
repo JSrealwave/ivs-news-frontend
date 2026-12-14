@@ -1,0 +1,140 @@
+{
+  "providers": [
+    {
+      "name": "EyePop.ai",
+      "category": "Object Recognition",
+      "description": "San Diego-based AI vision platform that turns existing cameras and video into detections of people, objects and actions, with pre-trained and custom models and VLM-based \"Abilities\" on live video. Announced a verified Milestone XProtect integration via Milestone AI Bridge on Dec 9, 2026: what each camera looks for is set inside XProtect, with on-premises or cloud processing.",
+      "website": "https://www.eyepop.ai",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Conntour",
+      "category": "Object Recognition",
+      "description": "AI video intelligence platform that lets operators query any security camera in natural language, without predefined rules, for historical search and live alerts at scale. Raised a $7M seed round from General Catalyst, Y Combinator, SV Angel and Liquid 2 Ventures (March 2026).",
+      "website": "https://www.conntour.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Iveda",
+      "category": "Object Recognition",
+      "description": "Nasdaq-listed (IVDA) provider of cloud-based video AI surveillance and smart-city technology, developing and delivering cloud video AI since 2005.",
+      "website": "https://iveda.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "HiveWatch",
+      "category": "VMS",
+      "description": "El Segundo, Calif.-based maker of the HiveWatch GSOC Operating System, an AI-driven command-center platform that unifies physical security systems, flags false alarms and automates alarm response for corporate security operations centers.",
+      "website": "https://www.hivewatch.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Milesight",
+      "category": "LPR/OCR, Object Recognition",
+      "description": "Maker of AI security cameras, intelligent traffic cameras and IoT sensors, serving 120+ countries with 1,000+ employees. Line includes on-edge AI ANPR cameras (including 4G solar-powered models), entrance and exit LPR cameras and 12MP fisheye cameras.",
+      "website": "https://www.milesight.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Uniview (Zhejiang Uniview Technologies)",
+      "category": "VMS, Object Recognition",
+      "description": "Hangzhou, China-headquartered maker of IP cameras, NVRs and video management, with smart features such as face detection, Smart Intrusion Prevention and SeekFree text-based video search across its Easy, Prime and Pro series.",
+      "website": "https://www.uniview.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Dallmeier",
+      "category": "VMS, Object Recognition",
+      "description": "Regensburg, Germany-based family-run video technology maker since 1984. Develops and produces cameras, recording systems and core software in Germany, including the patented Panomera multifocal sensor cameras for wide-area coverage such as airports and city spaces.",
+      "website": "https://www.dallmeier.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "SAFR (RealNetworks)",
+      "category": "Facial Recognition",
+      "description": "Seattle-based RealNetworks company offering face recognition for video surveillance and face-based access control (SAFR SCAN), with anti-spoofing. Integrates with Genetec Security Center and Synergis.",
+      "website": "https://safr.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Herta",
+      "category": "Facial Recognition",
+      "description": "Facial recognition software company focused on security deployments in challenging, real-world scenarios, with software built on years of in-house R&D.",
+      "website": "https://hertasecurity.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Adaptive Recognition",
+      "category": "LPR/OCR",
+      "description": "Image capture and recognition company founded in 1991 (formerly ARH). Makes vehicle recognition cameras, speed cameras and recognition software (OCR/ANPR) for access control, parking, traffic management and public safety, plus container code recognition.",
+      "website": "https://adaptiverecognition.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Neural Labs",
+      "category": "LPR/OCR",
+      "description": "Barcelona, Spain-based developer of license plate recognition and video analytics software with 20+ years of experience. Neural Server, Neural Edge (in-camera LPR) and Neural Ghost serve traffic enforcement, tolls, parking, access control and mobility.",
+      "website": "https://www.neurallabs.net/en/",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Vaxtor",
+      "category": "LPR/OCR",
+      "description": "License plate recognition specialist claiming 99%+ accuracy across 150+ countries, running on-camera, on PC/server or in the cloud. Products include VaxALPR, VaxLPR-X (make, model and color recognition when plates are missing or hidden), VaxCONTAINER and VaxGENESIS (ISO container, USDOT and tailfin recognition).",
+      "website": "https://www.vaxtor.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Blaize",
+      "category": "Edge AI Hardware",
+      "description": "Nasdaq-listed (BZAI), El Dorado Hills, Calif.-based edge AI computing company. Its programmable, low-power Graph Streaming Processor (GSP) is built for vision and multimodal AI and ships in cards, modules and servers. Announced the \"Blaize Shift\" restructuring program on Dec 8, 2026.",
+      "website": "https://www.blaize.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "iENSO",
+      "category": "Edge AI Hardware",
+      "description": "Ontario, Canada-based provider of embedded vision camera modules, custom camera design and manufacturing, and edge AI enablement through its EVPaaS platform. Macnica (Yokohama) signed an agreement to acquire shares in iENSO on Dec 1, 2026; iENSO is to keep operating independently.",
+      "website": "https://www.ienso.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "AI-Blox",
+      "category": "Edge AI Hardware",
+      "description": "Maker of modular, NVIDIA Jetson-based edge AI computers (NVIDIA Preferred Partner) and the blox_os fleet management software for physical AI. Picked Axelera Metis for its own motherboards for camera and edge systems (Axelera cites up to 64 video streams per chip), with a CES 2027 demo.",
+      "website": "https://www.ai-blox.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "OpenMV",
+      "category": "Edge AI Hardware",
+      "description": "Maker of low-cost, Python-programmable machine vision cameras. The OpenMV N6 runs on the STMicroelectronics STM32N6 (Arm Cortex-M55 at 800 MHz with an NPU), suited to embedded sensing such as occupancy and door-zone detection.",
+      "website": "https://openmv.io",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "e-con Systems",
+      "category": "Edge AI Hardware",
+      "description": "OEM and ODM embedded vision company established in 2003, with 350+ product solutions and 2M+ cameras shipped. Makes MIPI and GMSL camera modules for NVIDIA Jetson, Qualcomm, NXP and Raspberry Pi, and is an NVIDIA Elite partner for Jetson.",
+      "website": "https://www.e-consystems.com",
+      "logo_url": null,
+      "status": "active"
+    }
+  ]
+}
