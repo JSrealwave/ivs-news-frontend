@@ -78,6 +78,11 @@ export async function GET() {
       priority: 0.6,
     },
     {
+      loc: `${SITE_URL}/directory/suggest`,
+      changefreq: "monthly",
+      priority: 0.4,
+    },
+    {
       loc: `${SITE_URL}/about`,
       changefreq: "monthly",
       priority: 0.5,
