@@ -98,6 +98,20 @@ export function briefNewsArticleJsonLd(brief: IvsBriefRow) {
   };
 }
 
+/** Home → section → page. `path` is a site path; `/` is the bare origin. */
+export function breadcrumbListJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.path === "/" ? SITE_URL : `${SITE_URL}${item.path}`,
+    })),
+  };
+}
+
 export function directoryItemListJsonLd(providers: DirectoryProvider[]) {
   return {
     "@context": "https://schema.org",
