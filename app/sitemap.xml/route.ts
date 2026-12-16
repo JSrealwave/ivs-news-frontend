@@ -5,6 +5,7 @@ import {
   type BriefSitemapEntry,
 } from "../../lib/briefs";
 import { SITE_URL } from "../../lib/site";
+import { TOPIC_LANDINGS } from "../../lib/topic-pages";
 
 // app/sitemap.ts is prerendered at build time. Production kept serving the
 // October 16, 2026 snapshot after later briefs were ingested. This route
@@ -72,6 +73,20 @@ export async function GET() {
       changefreq: "daily",
       priority: 0.7,
     },
+    {
+      loc: `${SITE_URL}/topics`,
+      lastmod: newest,
+      changefreq: "daily",
+      priority: 0.7,
+    },
+    ...TOPIC_LANDINGS.map(
+      (page): SitemapUrl => ({
+        loc: `${SITE_URL}/topics/${page.slug}`,
+        lastmod: newest,
+        changefreq: "daily",
+        priority: 0.7,
+      }),
+    ),
     {
       loc: `${SITE_URL}/directory`,
       changefreq: "weekly",

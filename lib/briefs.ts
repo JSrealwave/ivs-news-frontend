@@ -448,7 +448,7 @@ export type BriefArchiveSearchParams = {
 };
 
 /** A signal the brief page lists: a title or a key point. */
-function isBriefSignalItem(item: IvsBriefItem): boolean {
+export function isBriefSignalItem(item: IvsBriefItem): boolean {
   const title = typeof item.title === "string" ? item.title.trim() : "";
   return Boolean(title || briefItemKeyPoint(item));
 }
@@ -463,7 +463,7 @@ function briefItemEntityTags(item: IvsBriefItem): string[] {
  * key point with the same helpers /news uses, including entity tags when the
  * column is empty. Horizon defaults to Now.
  */
-function resolveBriefItemFacet(item: IvsBriefItem): BriefItemFacet {
+export function briefItemFacet(item: IvsBriefItem): BriefItemFacet {
   const title = typeof item.title === "string" ? item.title : "";
   const keyPoint = briefItemKeyPoint(item);
   const entities = briefItemEntityTags(item);
@@ -478,7 +478,7 @@ function resolveBriefItemFacet(item: IvsBriefItem): BriefItemFacet {
 export function briefFacets(brief: { items?: unknown }): BriefItemFacet[] {
   return normalizeBriefItems(brief.items)
     .filter(isBriefSignalItem)
-    .map(resolveBriefItemFacet);
+    .map(briefItemFacet);
 }
 
 export function briefItemFacetMatches(
@@ -498,7 +498,7 @@ export function itemMatches(
   topic: NewsTopicFilter,
   horizon: NewsHorizonFilter,
 ): boolean {
-  return briefItemFacetMatches(resolveBriefItemFacet(item), topic, horizon);
+  return briefItemFacetMatches(briefItemFacet(item), topic, horizon);
 }
 
 export function briefMatchesFilters(
