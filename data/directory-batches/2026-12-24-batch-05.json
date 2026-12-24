@@ -5,7 +5,7 @@
       "category": "Object Recognition, Edge AI Hardware",
       "description": "Irish-founded Physical AI security provider offering HoundLight, a solar 4G pole/fence-mount AI micro tower with active lights, spoken warnings, and sub-second alerts, plus Scopis AI software that adds real-time analytics to existing IP cameras.",
       "website": "https://www.imagedeep.com",
-      "logo_url": null,
+      "logo_url": "/logos/imagedeep.png",
       "status": "active"
     },
     {
@@ -13,7 +13,7 @@
       "category": "3D / LiDAR Sensing, Edge AI Hardware",
       "description": "3D LiDAR and physical AI perception hardware maker building solid-state and digital LiDAR sensors—including the TÜV Rheinland-certified Safety Airy 3D safety LiDAR for industrial workspace safeguarding—alongside full-stack perception platforms.",
       "website": "https://www.robosense.ai/en",
-      "logo_url": null,
+      "logo_url": "/logos/robosense.png",
       "status": "active"
     },
     {
@@ -21,7 +21,7 @@
       "category": "LPR/OCR, Object Recognition, Edge AI Hardware",
       "description": "Privacy-first urban AI and traffic analytics provider whose edge-processed VistaPRO platform builds live 3D movement models across roads and cities, tested against UK Home Office speed measurement requirements.",
       "website": "https://www.hazen.ai",
-      "logo_url": null,
+      "logo_url": "/logos/hazen-ai.png",
       "status": "active"
     },
     {
@@ -29,7 +29,7 @@
       "category": "Object Recognition, Edge AI Hardware",
       "description": "Korean on-device AI optimization and computer-vision company whose Nota Vision Agent pairs CV and VLM on existing CCTV infrastructure to auto-steer PTZ cameras and draft incident reports for roadway and traffic operations.",
       "website": "https://www.nota.ai",
-      "logo_url": null,
+      "logo_url": "/logos/nota-ai.png",
       "status": "active"
     },
     {
@@ -37,7 +37,7 @@
       "category": "Object Recognition",
       "description": "Computer-vision and intelligent video analytics platform that turns existing CCTV camera infrastructure into real-time event detection and risk alerting without requiring camera replacement.",
       "website": "https://deepobserve.ai",
-      "logo_url": null,
+      "logo_url": "/logos/deepobserve-ai.png",
       "status": "active"
     },
     {
@@ -45,7 +45,7 @@
       "category": "Edge AI Hardware",
       "description": "Taiwanese industrial computing and AIoT hardware manufacturer delivering edge computing platforms for video surveillance, ITS, and smart-city deployments, including the NVAiS 8108 4U multi-GPU AI workstation NVR.",
       "website": "https://www.nexcom.com",
-      "logo_url": null,
+      "logo_url": "/logos/nexcom.png",
       "status": "active"
     },
     {
@@ -53,7 +53,7 @@
       "category": "Edge AI Hardware",
       "description": "IoT and edge AI hardware manufacturer producing industrial NVIDIA Jetson edge computers, including the reComputer J6015 powered by Jetson Thor T5000 for multi-camera edge vision workloads.",
       "website": "https://www.seeedstudio.com",
-      "logo_url": null,
+      "logo_url": "/logos/seeed-studio.png",
       "status": "active"
     },
     {
@@ -61,7 +61,7 @@
       "category": "Edge AI Hardware",
       "description": "Turnkey edge AI systems provider with 30+ years in audio-video engineering, building NVIDIA Jetson Orin / Super Mode carrier boards and application-ready systems for smart-city and video analytics deployments.",
       "website": "https://www.avermedia.com/professional",
-      "logo_url": null,
+      "logo_url": "/logos/avermedia-averai.png",
       "status": "active"
     },
     {
@@ -69,7 +69,7 @@
       "category": "VMS, Object Recognition",
       "description": "Developer of Axxon One VMS, Axxon PSIM, and cloud VSaaS software with integrated AI video analytics for cities, transportation, and enterprise physical security deployments.",
       "website": "https://www.axxonsoft.com",
-      "logo_url": null,
+      "logo_url": "/logos/axxonsoft.png",
       "status": "active"
     },
     {
@@ -77,7 +77,7 @@
       "category": "Object Recognition, Edge AI Hardware",
       "description": "Critical-infrastructure thermal and visible perimeter security camera manufacturer combining on-device geospatial filtering, thermal AI intrusion detection, and automated PTZ tracking (SightTracker).",
       "website": "https://www.sightlogix.com",
-      "logo_url": null,
+      "logo_url": "/logos/sightlogix.png",
       "status": "active"
     },
     {
@@ -85,7 +85,7 @@
       "category": "VMS",
       "description": "Open-architecture enterprise video management system (CompleteView VMS) with hybrid cloud services designed to run on existing cameras, servers, and networks.",
       "website": "https://www.salientsys.com",
-      "logo_url": null,
+      "logo_url": "/logos/salient-systems.png",
       "status": "active"
     },
     {
@@ -93,7 +93,7 @@
       "category": "3D / LiDAR Sensing, Edge AI Hardware",
       "description": "Programmable optics semiconductor company building Light Control Metasurface (LCM) solid-state beam-steering chips for long-range, software-defined 3D LiDAR sensing across smart infrastructure, robotics, defense, and industrial safety.",
       "website": "https://www.lumotive.com",
-      "logo_url": null,
+      "logo_url": "/logos/lumotive.png",
       "status": "active"
     },
     {
@@ -101,7 +101,7 @@
       "category": "Object Recognition",
       "description": "Retail store digitization platform combining autonomous aisle-scanning robotics with AI computer vision to build live store digital twins for shelf availability, pricing accuracy, and inventory analytics.",
       "website": "https://www.zippedi.com",
-      "logo_url": null,
+      "logo_url": "/logos/zippedi.png",
       "status": "active"
     },
     {
@@ -109,7 +109,7 @@
       "category": "Edge AI Hardware, 3D / LiDAR Sensing",
       "description": "Fremont, CA-based OEM/ODM designer and manufacturer of embedded AI vision cameras and GMSL2 / 3D perception modules tuned for NVIDIA Jetson, Qualcomm, NXP, Intel, Ambarella, and Kneron edge platforms.",
       "website": "https://www.leopardimaging.com",
-      "logo_url": null,
+      "logo_url": "/logos/leopard-imaging.png",
       "status": "active"
     }
   ]

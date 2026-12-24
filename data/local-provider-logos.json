@@ -102,7 +102,21 @@
     "ienso.com": "/logos/ienso.png",
     "ai-blox.com": "/logos/ai-blox.svg",
     "openmv.io": "/logos/openmv.png",
-    "e-consystems.com": "/logos/e-con-systems.svg"
+    "e-consystems.com": "/logos/e-con-systems.svg",
+    "imagedeep.com": "/logos/imagedeep.png",
+    "robosense.ai": "/logos/robosense.png",
+    "hazen.ai": "/logos/hazen-ai.png",
+    "nota.ai": "/logos/nota-ai.png",
+    "deepobserve.ai": "/logos/deepobserve-ai.png",
+    "nexcom.com": "/logos/nexcom.png",
+    "seeedstudio.com": "/logos/seeed-studio.png",
+    "avermedia.com": "/logos/avermedia-averai.png",
+    "axxonsoft.com": "/logos/axxonsoft.png",
+    "sightlogix.com": "/logos/sightlogix.png",
+    "salientsys.com": "/logos/salient-systems.png",
+    "lumotive.com": "/logos/lumotive.png",
+    "zippedi.com": "/logos/zippedi.png",
+    "leopardimaging.com": "/logos/leopard-imaging.png"
   },
   "byName": {
     "briefcam": "/logos/briefcam.png",
@@ -205,6 +219,20 @@
     "ienso": "/logos/ienso.png",
     "ai-blox": "/logos/ai-blox.svg",
     "openmv": "/logos/openmv.png",
-    "e-con systems": "/logos/e-con-systems.svg"
+    "e-con systems": "/logos/e-con-systems.svg",
+    "imagedeep": "/logos/imagedeep.png",
+    "robosense": "/logos/robosense.png",
+    "hazen.ai": "/logos/hazen-ai.png",
+    "nota ai": "/logos/nota-ai.png",
+    "deepobserve.ai": "/logos/deepobserve-ai.png",
+    "nexcom": "/logos/nexcom.png",
+    "seeed studio": "/logos/seeed-studio.png",
+    "avermedia (averai)": "/logos/avermedia-averai.png",
+    "axxonsoft": "/logos/axxonsoft.png",
+    "sightlogix": "/logos/sightlogix.png",
+    "salient systems": "/logos/salient-systems.png",
+    "lumotive": "/logos/lumotive.png",
+    "zippedi": "/logos/zippedi.png",
+    "leopard imaging": "/logos/leopard-imaging.png"
   }
 }
