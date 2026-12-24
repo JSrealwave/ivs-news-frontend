@@ -19,6 +19,7 @@ const navLinks = [
       height: 16,
     },
   },
+  { href: "/topics", label: "Topics" },
   { href: "/directory", label: "Directory" },
 ];
 
@@ -27,13 +28,22 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-sm">
-      <SiteContainer className="flex items-center justify-between gap-3 py-4">
-        <SiteLogo />
+      <SiteContainer className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:py-4">
+        <div className="flex items-center justify-between gap-3 sm:contents">
+          <SiteLogo />
+          <a
+            href={SUBSCRIBE_URL}
+            data-ivs-entity="subscribe"
+            className="shrink-0 rounded-full bg-white px-3 py-2 text-sm font-medium text-zinc-950 transition hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:hidden"
+          >
+            Subscribe
+          </a>
+        </div>
 
         <div className="flex min-w-0 items-center gap-2">
           <nav
             aria-label="Main navigation"
-            className="flex items-center gap-1 overflow-x-auto sm:gap-2"
+            className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto sm:flex-none sm:gap-2"
           >
             {navLinks.map((link) => {
               const isActive = pathname.startsWith(link.href);
@@ -44,7 +54,7 @@ export default function SiteHeader() {
                   href={link.href}
                   aria-current={isActive ? "page" : undefined}
                   className={[
-                    "inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:px-4",
+                    "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:px-4",
                     isActive
                       ? "bg-white text-black"
                       : "text-zinc-300 hover:bg-zinc-800 hover:text-white",
@@ -70,7 +80,7 @@ export default function SiteHeader() {
           <a
             href={SUBSCRIBE_URL}
             data-ivs-entity="subscribe"
-            className="shrink-0 rounded-full bg-white px-3 py-2 text-sm font-medium text-zinc-950 transition hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:px-4"
+            className="hidden shrink-0 rounded-full bg-white px-3 py-2 text-sm font-medium text-zinc-950 transition hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:inline-flex sm:px-4"
           >
             Subscribe
           </a>
