@@ -28,6 +28,12 @@ export default function SiteFooter() {
           >
             About
           </Link>
+          <Link
+            href="/directory/suggest"
+            className="transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+          >
+            Suggest a listing
+          </Link>
           <a
             href="/feed.xml"
             className="transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"

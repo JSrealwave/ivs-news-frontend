@@ -1,6 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
+import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 
 import {
@@ -49,6 +50,14 @@ export default function DirectoryPageClient({
             Curated providers across facial recognition, LPR, object analytics,
             VMS, edge AI hardware, and 3D / LiDAR sensing for the intelligent
             video surveillance ecosystem.
+          </p>
+          <p className="mt-4">
+            <Link
+              href="/directory/suggest"
+              className="text-sm font-medium text-zinc-200 underline decoration-zinc-600 underline-offset-4 transition hover:text-white hover:decoration-zinc-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+            >
+              Missing a provider or see an error? Suggest or claim a listing →
+            </Link>
           </p>
           <p className="mt-2 text-xs text-zinc-500">
             Last updated{" "}
