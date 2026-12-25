@@ -102,6 +102,11 @@ export async function GET() {
       changefreq: "monthly",
       priority: 0.5,
     },
+    {
+      loc: `${SITE_URL}/privacy`,
+      changefreq: "monthly",
+      priority: 0.3,
+    },
   ];
 
   const briefUrls: SitemapUrl[] = briefs.map((brief) => ({
