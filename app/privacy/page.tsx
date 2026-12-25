@@ -48,8 +48,9 @@ export default function PrivacyPage() {
               Site analytics
             </h2>
             <p>
-              {SITE_NAME} uses first-party analytics. A random session id is
-              stored in the browser tab&apos;s session storage under the key{" "}
+              {SITE_NAME}{" "}
+              uses first-party analytics. A random session id is stored in the
+              browser tab&apos;s session storage under the key{" "}
               <code className="text-zinc-100">ivs-session-id</code>. That id
               stays for the life of the tab and is cleared when the tab closes.
               If the browser blocks session storage, events use a shared
