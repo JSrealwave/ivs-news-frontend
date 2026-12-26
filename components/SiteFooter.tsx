@@ -29,6 +29,12 @@ export default function SiteFooter() {
             About
           </Link>
           <Link
+            href="/privacy"
+            className="transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+          >
+            Privacy
+          </Link>
+          <Link
             href="/directory/suggest"
             className="transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
           >

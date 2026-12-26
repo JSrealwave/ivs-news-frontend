@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { PageContainer } from "../../../components/PageContainer";
 import SuggestListingForm from "../../../components/SuggestListingForm";
@@ -63,6 +64,17 @@ export default function SuggestListingPage() {
                 {CONTACT_EMAIL}
               </a>
               . This page does not store the form.
+            </p>
+            <p>
+              Contact details sent via email are used only to verify and review
+              the submission. See the{" "}
+              <Link
+                href="/privacy"
+                className="text-zinc-100 underline decoration-zinc-600 underline-offset-4 hover:decoration-zinc-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+              >
+                Privacy Policy
+              </Link>
+              .
             </p>
             <SuggestListingForm />
           </section>
