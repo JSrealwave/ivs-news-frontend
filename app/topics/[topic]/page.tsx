@@ -205,6 +205,11 @@ export default async function TopicSignalsPage({
                 {page.directoryCategory} directory
               </Link>
             ) : null}
+            {page.slug === "policy" ? (
+              <Link href="/policy/alpr" className={TEXT_LINK_CLASS}>
+                State ALPR tracker
+              </Link>
+            ) : null}
           </p>
 
           <div className="mt-6">

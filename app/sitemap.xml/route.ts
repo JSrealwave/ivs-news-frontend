@@ -4,6 +4,7 @@ import {
   listPublishedBriefSitemapEntries,
   type BriefSitemapEntry,
 } from "../../lib/briefs";
+import { alprTrackerLastVerified } from "../../lib/alpr-tracker";
 import { SITE_URL } from "../../lib/site";
 import { TOPIC_LANDINGS } from "../../lib/topic-pages";
 
@@ -87,6 +88,12 @@ export async function GET() {
         priority: 0.7,
       }),
     ),
+    {
+      loc: `${SITE_URL}/policy/alpr`,
+      lastmod: `${alprTrackerLastVerified()}T00:00:00.000Z`,
+      changefreq: "weekly",
+      priority: 0.6,
+    },
     {
       loc: `${SITE_URL}/directory`,
       changefreq: "weekly",
