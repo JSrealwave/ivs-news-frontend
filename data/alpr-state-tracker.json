@@ -1,0 +1,175 @@
+{
+  "entries": [
+    {
+      "state": "Kentucky",
+      "stateCode": "KY",
+      "measure": "HB 58 (2026 Regular Session)",
+      "title": "HB 58",
+      "type": "Enacted law",
+      "status": "Enacted; in effect since July 2026; applicant-notice requirement effective Jan 1, 2027.",
+      "keyDates": [
+        "In effect since July 2026",
+        "Applicant-notice requirement effective Jan 1, 2027"
+      ],
+      "whatItDoes": [
+        "Creates a new section of KRS Chapter 189 restricting ALPR use and limiting use and sale of captured data.",
+        "Generally limits ALPR data retention to 90 days, with exceptions (e.g., criminal or insurance-claim evidence).",
+        "Requires law enforcement agencies to adopt and publish written ALPR policies.",
+        "Allows sharing with listed groups including law enforcement, insurers and lenders.",
+        "Applies to anyone operating ALPRs, not just police.",
+        "Penalties up to $2,000 fine or up to one year in jail.",
+        "From Jan 1, 2027 car-insurance and car-loan applicants must be told ALPR data may be used."
+      ],
+      "whyItMatters": "Private-sector and police ALPR deployments in KY need retention settings, written policies and data-sharing controls that comply.",
+      "primarySource": {
+        "label": "Kentucky Legislature HB 58 record",
+        "url": "https://apps.legislature.ky.gov/record/26rs/hb58.html"
+      },
+      "additionalSources": [
+        {
+          "label": "WKYT, \"License plate camera data notice starts Jan. 1\"",
+          "url": "https://www.wkyt.com/2026/12/21/license-plate-camera-data-notice-starts-jan-1"
+        }
+      ],
+      "lastVerified": "2026-12-28"
+    },
+    {
+      "state": "New York",
+      "stateCode": "NY",
+      "measure": "LETECH grant conditions + MPTC ALPR model policy review",
+      "title": "LETECH grant conditions and MPTC ALPR model policy review",
+      "type": "State policy action",
+      "status": "Announced Dec 21, 2026; grant contracts Jan 1, 2027–Dec 31, 2028; model policy action expected at March 2027 MPTC meeting.",
+      "keyDates": [
+        "Announced Dec 21, 2026",
+        "Grant contracts Jan 1, 2027–Dec 31, 2028",
+        "Model policy action expected at March 2027 MPTC meeting"
+      ],
+      "whatItDoes": [
+        "$72.4M second-round Law Enforcement Technology grants to 268 agencies outside NYC ($199.4M total LETECH).",
+        "Agencies buying ALPRs with LETECH funds must first get municipal or county approval.",
+        "The state ordered an expert review of the Municipal Police Training Council's ALPR model policy.",
+        "Agencies in the voluntary Law Enforcement Agency Accreditation program will be required to adopt an ALPR policy that meets or exceeds the model."
+      ],
+      "whyItMatters": "Grant-funded ALPR projects in NY need a local approval step and a policy that holds up to accreditation, which affects proposal timelines.",
+      "primarySource": {
+        "label": "Governor Hochul announcement",
+        "url": "https://www.governor.ny.gov/news/governor-hochul-announces-new-724-million-state-investment-allow-local-law-enforcement"
+      },
+      "lastVerified": "2026-12-28"
+    },
+    {
+      "state": "Florida",
+      "stateCode": "FL",
+      "measure": "HB 69 (2027)",
+      "title": "Automated License Plate Recognition Systems on Private Property",
+      "type": "Bill",
+      "status": "Filed for the 2027 session; proposed effective date July 1, 2027.",
+      "keyDates": [
+        "Filed for the 2027 session",
+        "Proposed effective date July 1, 2027"
+      ],
+      "whatItDoes": [
+        "Applies to private businesses, HOAs, condo associations and private landowners operating ALPRs.",
+        "Requires conspicuous signs at each entrance, with minimum sign specs.",
+        "Prohibits capturing vehicles on public rights-of-way.",
+        "Requires encryption in transit and at rest with access audit trails.",
+        "Requires 30-day data deletion, with carve-outs such as subpoenas and parking disputes.",
+        "Bans data sales and vendor revenue-sharing."
+      ],
+      "whyItMatters": "Commercial and HOA ALPR installs in FL would need signage, camera aiming and retention/encryption settings designed in.",
+      "primarySource": {
+        "label": "Florida Senate HB 69",
+        "url": "https://www.flsenate.gov/Session/Bill/2027/69"
+      },
+      "additionalSources": [
+        {
+          "label": "Yahoo News",
+          "url": "https://www.yahoo.com/news/politics/articles/florida-hb-69-hoas-businesses-214400653.html"
+        }
+      ],
+      "lastVerified": "2026-12-28",
+      "sponsor": "Rep. Boyles"
+    },
+    {
+      "state": "Indiana",
+      "stateCode": "IN",
+      "measure": "HB 1054 (2027)",
+      "title": "Automated license plate readers",
+      "type": "Bill",
+      "status": "Filed for the 2027 session.",
+      "keyDates": [
+        "Filed for the 2027 session"
+      ],
+      "whatItDoes": [
+        "Limits law-enforcement ALPR use to listed purposes (criminal investigations with reasonable suspicion, outstanding warrants, missing or endangered people, stolen vehicles).",
+        "Per reporting, it also sets data-retention guardrails, bars vendors from selling data to third parties, and requires agencies to publish transparency portals."
+      ],
+      "whyItMatters": "Indiana agencies and their vendors may need purpose-limited search workflows, audit capability and public transparency portals.",
+      "primarySource": {
+        "label": "Indiana General Assembly HB 1054",
+        "url": "https://iga.in.gov/legislative/2027/bills/house/1054/details"
+      },
+      "additionalSources": [
+        {
+          "label": "IndyStar, Dec 17, 2026",
+          "url": "https://www.indystar.com/story/news/politics/2026/12/17/influential-indiana-lawmaker-files-bill-to-regulate-flock-cameras/93280877007/"
+        }
+      ],
+      "lastVerified": "2026-12-28",
+      "sponsor": "Rep. Jim Pressel"
+    },
+    {
+      "state": "South Carolina",
+      "stateCode": "SC",
+      "measure": "H. 3739",
+      "title": "Protection from Mass Surveillance Act",
+      "type": "Bill",
+      "status": "Prefiled Dec 17, 2026; referred to House Judiciary.",
+      "keyDates": [
+        "Prefiled Dec 17, 2026",
+        "Referred to House Judiciary"
+      ],
+      "whatItDoes": [
+        "Bars state and local government from buying, operating or contracting for ALPR systems, from accessing systems run by others, and from receiving, storing or searching ALPR data.",
+        "Broad ALPR definition (cameras, sensors, software or AI capturing plate or vehicle-characteristic data).",
+        "Illegally collected data is inadmissible.",
+        "Private right of action of at least $5,000 per violation.",
+        "Agencies would have 90 days to stop use, end contracts and destroy data."
+      ],
+      "whyItMatters": "If passed, it would end public-sector ALPR in SC, a major risk for current contracts and pipeline.",
+      "primarySource": {
+        "label": "South Carolina Legislature H. 3739",
+        "url": "https://www.scstatehouse.gov/sess127_2027-2028/prever/3739_20261217"
+      },
+      "lastVerified": "2026-12-28",
+      "sponsor": "Rep. Kilmartin"
+    },
+    {
+      "state": "Maine",
+      "stateCode": "ME",
+      "measure": "ALPR ban bill",
+      "title": "ALPR ban bill",
+      "type": "Bill",
+      "status": "Submitted for the 2027 session; bill number not yet assigned.",
+      "keyDates": [
+        "Submitted for the 2027 session",
+        "Bill number not yet assigned"
+      ],
+      "whatItDoes": [
+        "Would ban any use of ALPR technology, including by law enforcement, and the collection, sale or sharing of ALPR data by any entity.",
+        "Violations would be a crime.",
+        "Illegally collected evidence would be inadmissible.",
+        "Harmed citizens could seek damages."
+      ],
+      "whyItMatters": "A statewide ban would affect the 18+ Maine communities the Portland Press Herald identified as using or having used ALPR.",
+      "primarySource": {
+        "label": "Portland Press Herald",
+        "url": "https://www.pressherald.com/?p=7794457"
+      },
+      "lastVerified": "2026-12-28",
+      "sponsor": "Rep. Lucy Perkins, co-sponsor Rep. Scott Harriman",
+      "primaryTextPending": true
+    }
+  ]
+}
