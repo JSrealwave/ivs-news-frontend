@@ -41,6 +41,12 @@ export default function SiteFooter() {
             State ALPR tracker
           </Link>
           <Link
+            href="/glossary"
+            className="transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+          >
+            Glossary
+          </Link>
+          <Link
             href="/directory/suggest"
             className="transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
           >

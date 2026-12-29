@@ -210,6 +210,12 @@ export default async function TopicSignalsPage({
                 State ALPR tracker
               </Link>
             ) : null}
+            <Link
+              href={`/glossary?topic=${page.slug}`}
+              className={TEXT_LINK_CLASS}
+            >
+              Key terms
+            </Link>
           </p>
 
           <div className="mt-6">

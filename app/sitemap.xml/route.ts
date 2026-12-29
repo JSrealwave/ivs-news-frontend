@@ -95,6 +95,11 @@ export async function GET() {
       priority: 0.6,
     },
     {
+      loc: `${SITE_URL}/glossary`,
+      changefreq: "monthly",
+      priority: 0.6,
+    },
+    {
       loc: `${SITE_URL}/directory`,
       changefreq: "weekly",
       priority: 0.6,

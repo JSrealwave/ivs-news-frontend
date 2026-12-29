@@ -1,6 +1,7 @@
 import { briefDocumentTitle, briefMetaDescription } from "./brief-share";
 import type { IvsBriefRow } from "./briefs";
 import type { DirectoryProvider } from "./directory";
+import type { GlossaryEntry } from "./glossary";
 import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
@@ -108,6 +109,26 @@ export function breadcrumbListJsonLd(items: { name: string; path: string }[]) {
       position: index + 1,
       name: item.name,
       item: item.path === "/" ? SITE_URL : `${SITE_URL}${item.path}`,
+    })),
+  };
+}
+
+/** Glossary DefinedTermSet. Each term URL uses the page anchor (`#id`). */
+export function glossaryDefinedTermSetJsonLd(entries: GlossaryEntry[]) {
+  const url = `${SITE_URL}/glossary`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "DefinedTermSet",
+    name: "IVS & Edge AI Glossary for Specifiers",
+    description:
+      "Plain-language definitions of intelligent video, ALPR, VMS, edge AI and policy terms used in IVSnews briefs, for integrators, specifiers, MSPs and security leads.",
+    url,
+    hasDefinedTerm: entries.map((entry) => ({
+      "@type": "DefinedTerm",
+      name: entry.term,
+      description: entry.definition,
+      url: `${url}#${entry.id}`,
+      inDefinedTermSet: url,
     })),
   };
 }

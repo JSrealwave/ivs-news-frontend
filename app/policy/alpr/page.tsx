@@ -47,9 +47,17 @@ export default function AlprTrackerPage() {
             {PAGE_TITLE}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-zinc-300">
-            State-level automated license plate reader laws, bills, and policy
-            actions in one place. Each entry links to its primary source, for
-            integrators, specifiers, MSPs, and public-sector security leads.
+            State-level{" "}
+            <Link href="/glossary#alpr" className={TEXT_LINK_CLASS}>
+              ALPR
+            </Link>{" "}
+            laws, bills, and policy actions in one place, including rules on
+            data{" "}
+            <Link href="/glossary#alpr-data-retention" className={TEXT_LINK_CLASS}>
+              retention
+            </Link>
+            . Each entry links to its primary source, for integrators,
+            specifiers, MSPs, and public-sector security leads.
           </p>
           <p className="mt-3 text-sm text-zinc-400">
             Last updated {lastUpdated}
