@@ -1,0 +1,300 @@
+[
+  {
+    "id": "alpr",
+    "term": "ALPR / LPR",
+    "aliases": ["ANPR", "automatic number-plate recognition", "license plate recognition"],
+    "topic": "LPR",
+    "definition": "Automated license plate recognition (ALPR), also called license plate recognition (LPR) or automatic number-plate recognition (ANPR), uses cameras and software to detect vehicles and read license plates from images or video. A typical read includes the plate text, time, location, and often a vehicle image.",
+    "whyItMatters": "Plate-reader buys turn on camera placement, read accuracy, retention settings, and who is allowed to search the stored reads.",
+    "related": ["ocr", "hotlist", "alpr-data-retention", "vehicle-attribute-search"],
+    "directoryCategory": "LPR/OCR"
+  },
+  {
+    "id": "ocr",
+    "term": "OCR",
+    "aliases": ["optical character recognition"],
+    "topic": "LPR",
+    "definition": "Optical character recognition (OCR) converts characters in an image into machine-readable text. In a plate-reader pipeline, OCR is the step that turns a detected plate crop into a plate string that can be searched or matched.",
+    "related": ["alpr"]
+  },
+  {
+    "id": "hotlist",
+    "term": "Hotlist",
+    "aliases": ["alert list", "watch list"],
+    "topic": "LPR",
+    "definition": "A hotlist is an alert list of plates or other identifiers that a system compares against live or stored plate reads. A match can notify an operator, but a hit is not by itself proof of identity or wrongdoing and still needs a documented review step.",
+    "whyItMatters": "Hotlist sources, match handling, and false-alert review belong in the operating policy, not only in the camera spec.",
+    "related": ["alpr", "audit-log"]
+  },
+  {
+    "id": "alpr-data-retention",
+    "term": "ALPR data retention",
+    "aliases": ["plate-read retention", "retention period"],
+    "topic": "LPR",
+    "definition": "ALPR data retention is how long plate reads, images, and related metadata are kept before they are deleted. Retention windows are often set by statute, agency policy, or contract.",
+    "whyItMatters": "The retention setting drives storage design, what can still be searched later, and whether the deployment can meet a legal or policy limit.",
+    "related": ["audit-log", "alpr", "public-records-foia"]
+  },
+  {
+    "id": "audit-log",
+    "term": "Audit log",
+    "aliases": ["access log", "query log"],
+    "topic": "LPR",
+    "definition": "An audit log records who searched or exported which records, when, and for what stated purpose. It is the usual evidence trail for policy reviews, public-records questions, and misuse investigations.",
+    "whyItMatters": "Without a usable audit log, an agency or private operator often cannot show that searches stayed within policy.",
+    "related": ["alpr-data-retention", "data-sharing-agreements"]
+  },
+  {
+    "id": "vehicle-attribute-search",
+    "term": "Vehicle attribute search",
+    "aliases": ["vehicle description search", "make model color search"],
+    "topic": "LPR",
+    "definition": "Vehicle attribute search finds vehicles by traits such as make, color, or type without requiring a plate read. It helps when a plate is missing or unreadable, but attribute matches are broader than a plate match and usually need tighter review rules.",
+    "related": ["alpr", "forensic-search"]
+  },
+  {
+    "id": "vms",
+    "term": "VMS",
+    "aliases": ["video management system"],
+    "topic": "VMS",
+    "definition": "A video management system (VMS) is software that records, organizes, displays, and retrieves video from cameras and related devices. Specifiers typically evaluate a VMS on camera compatibility, recording architecture, user permissions, search, and how it shares video with other systems.",
+    "whyItMatters": "The VMS often decides which cameras, analytics, and retention rules a site can actually run.",
+    "related": ["vsaas", "nvr", "onvif", "forensic-search"],
+    "directoryCategory": "VMS"
+  },
+  {
+    "id": "vsaas",
+    "term": "VSaaS",
+    "aliases": ["video surveillance as a service", "cloud VMS"],
+    "topic": "VMS",
+    "definition": "Video surveillance as a service (VSaaS) is a VMS delivered as a hosted or cloud service rather than only as on-premises software. Buying questions usually include where video is stored, who can access it, bandwidth needs, and what happens if the service contract ends.",
+    "related": ["vms", "nvr"]
+  },
+  {
+    "id": "nvr",
+    "term": "NVR",
+    "aliases": ["network video recorder"],
+    "topic": "VMS",
+    "definition": "A network video recorder (NVR) is an appliance or server that records IP camera streams, usually over the local network. NVRs are often specified by channel count, storage capacity, supported codecs, and whether analytics run on the recorder or elsewhere.",
+    "related": ["vms", "rtsp"]
+  },
+  {
+    "id": "rtsp",
+    "term": "RTSP",
+    "aliases": ["Real Time Streaming Protocol"],
+    "topic": "VMS",
+    "definition": "Real Time Streaming Protocol (RTSP) is a network protocol used to request and control live media streams from cameras and recorders. Many integrations still depend on RTSP URLs, authentication, and codec support even when a higher-level interface such as ONVIF is also specified.",
+    "related": ["onvif", "nvr", "vms"]
+  },
+  {
+    "id": "onvif",
+    "term": "ONVIF",
+    "aliases": ["Profile S", "Profile T", "Profile M", "ONVIF profiles"],
+    "topic": "VMS",
+    "definition": "ONVIF is an industry forum and a set of interface specifications for IP-based physical security products. Conformant devices and clients use profiles with a fixed feature set; Profiles S and T cover IP video streaming, and Profile M covers metadata and analytics events.",
+    "whyItMatters": "A shared ONVIF profile is the usual way to check that a camera and a VMS can interoperate without a one-off integration.",
+    "related": ["vms", "rtsp"],
+    "source": {
+      "label": "ONVIF Profiles",
+      "url": "https://www.onvif.org/profiles/"
+    }
+  },
+  {
+    "id": "forensic-search",
+    "term": "Forensic search",
+    "aliases": ["investigative search", "post-event search"],
+    "topic": "VMS",
+    "definition": "Forensic search is the after-the-fact review of recorded video to find people, vehicles, objects, or events that match a description or example. Specifiers should check which attributes can be searched, how long recordings remain searchable, and whether results can be exported with an audit trail.",
+    "related": ["vms", "vlm", "vehicle-attribute-search"]
+  },
+  {
+    "id": "ptz",
+    "term": "PTZ",
+    "aliases": ["pan-tilt-zoom", "pan tilt zoom"],
+    "topic": "VMS",
+    "definition": "Pan-tilt-zoom (PTZ) describes a camera that can rotate horizontally, tilt vertically, and change focal length under operator or automated control. Specs usually cover optical zoom, presets, tracking behavior, and how the camera is controlled from the VMS.",
+    "related": ["vms"]
+  },
+  {
+    "id": "privacy-masking",
+    "term": "Privacy masking & export redaction",
+    "aliases": ["privacy mask", "export redaction", "video redaction"],
+    "topic": "VMS",
+    "definition": "Privacy masking hides selected areas of a live or recorded view, such as windows or neighboring property. Export redaction permanently obscures faces, plates, or other details in a clip that is shared outside the originating system.",
+    "whyItMatters": "Masking and redaction decide whether neighboring property, bystanders, or protected details stay out of live view and out of shared exports.",
+    "related": ["vms", "public-records-foia", "facial-recognition-restrictions"]
+  },
+  {
+    "id": "edge-ai-box",
+    "term": "Edge AI box / edge server",
+    "aliases": ["edge box", "edge server", "on-prem accelerator"],
+    "topic": "Edge",
+    "definition": "An edge AI box or edge server is an on-premises accelerator that runs analytics on video streams from ordinary video-only cameras. It keeps inference near the cameras and can apply models to an existing camera fleet without replacing every camera.",
+    "whyItMatters": "An edge box lets a site add or change analytics on current cameras instead of waiting for a full camera refresh.",
+    "related": ["npu", "soc", "server-side-vs-on-camera-analytics", "nvidia-jetson"],
+    "directoryCategory": "Edge AI Hardware"
+  },
+  {
+    "id": "npu",
+    "term": "NPU",
+    "aliases": ["neural processing unit"],
+    "topic": "Edge",
+    "definition": "A neural processing unit (NPU) is a processor block designed to run neural-network inference efficiently. Edge devices are often compared by NPU capability, supported model formats, power draw, and whether the NPU can handle the required number of camera streams.",
+    "related": ["soc", "edge-ai-box"]
+  },
+  {
+    "id": "soc",
+    "term": "SoC",
+    "aliases": ["system on a chip", "system-on-chip"],
+    "topic": "Edge",
+    "definition": "A system on a chip (SoC) combines CPU, memory interfaces, video encode and decode, and often an NPU or GPU on one integrated circuit. Camera and edge-box specs frequently name the SoC because it constrains codecs, analytics capacity, and software support.",
+    "related": ["npu", "edge-ai-box", "nvidia-jetson"]
+  },
+  {
+    "id": "nvidia-jetson",
+    "term": "NVIDIA Jetson",
+    "aliases": ["Jetson", "Jetson Orin", "Jetson Thor", "Orin", "Thor"],
+    "topic": "Edge",
+    "definition": "NVIDIA Jetson is a family of embedded computing modules and developer kits used for on-device AI, including the Orin and Thor families. In intelligent-video deployments, Jetson-class hardware is typically specified as the compute platform inside an edge box rather than as a camera.",
+    "related": ["edge-ai-box", "soc", "npu"],
+    "directoryCategory": "Edge AI Hardware"
+  },
+  {
+    "id": "gmsl2",
+    "term": "GMSL2",
+    "aliases": ["Gigabit Multimedia Serial Link 2"],
+    "topic": "Edge",
+    "definition": "Gigabit Multimedia Serial Link 2 (GMSL2) is a high-speed serializer and deserializer link used to carry camera video, control, and power over a single cable in embedded systems. It shows up in vehicle and multi-camera edge designs where USB or Ethernet camera cabling is impractical.",
+    "related": ["edge-ai-box", "soc"]
+  },
+  {
+    "id": "server-side-vs-on-camera-analytics",
+    "term": "Server-side vs on-camera analytics",
+    "aliases": ["server-side analytics", "on-camera analytics", "edge analytics vs camera AI"],
+    "topic": "Edge",
+    "definition": "Server-side analytics run models on a recorder, server, or edge box that receives streams from cameras, while on-camera analytics run models inside the camera itself. The choice affects where compute lives, how models are updated, and whether a camera refresh is required to change analytics.",
+    "whyItMatters": "An accelerated box lets models be swapped without a camera refresh, while fixed AI cameras tie models to hardware across a 36-84 month refresh cycle.",
+    "related": ["edge-ai-box", "vca", "vms"]
+  },
+  {
+    "id": "vca",
+    "term": "VCA / video content analytics",
+    "aliases": ["video content analytics", "video analytics"],
+    "topic": "Edge",
+    "definition": "Video content analytics (VCA) is software that detects or classifies events in video, such as people, vehicles, objects, or rule-based behaviors. Specifiers should separate detection claims from the camera, VMS, or edge hardware that will actually run the analytics.",
+    "related": ["server-side-vs-on-camera-analytics", "forensic-search", "vad"],
+    "directoryCategory": "Object Recognition"
+  },
+  {
+    "id": "lidar",
+    "term": "LiDAR / 3D sensing",
+    "aliases": ["LiDAR", "3D sensing", "point cloud"],
+    "topic": "Edge",
+    "definition": "LiDAR and related 3D sensing measure distance and shape, producing depth or point-cloud data rather than a conventional color image alone. In security and site monitoring, 3D sensing is specified for occupancy, volume, or tracking tasks where lighting or privacy limits make video-only analytics a poor fit.",
+    "related": ["physical-ai", "vca"],
+    "directoryCategory": "3D / LiDAR Sensing"
+  },
+  {
+    "id": "ndaa-889",
+    "term": "NDAA Section 889",
+    "aliases": ["Section 889", "FAR 52.204-25"],
+    "topic": "Policy",
+    "definition": "NDAA Section 889 is a U.S. federal procurement restriction, implemented in the FAR, that limits agencies and many contractors from buying or using certain covered telecommunications and video surveillance equipment or services. Specifiers on federal or federally funded projects need to confirm that cameras, recorders, and related components are not covered equipment.",
+    "whyItMatters": "A camera or recorder that is otherwise a technical fit can still be ineligible on a federal or federally funded project.",
+    "related": ["vms", "edge-ai-box"],
+    "source": {
+      "label": "FAR 52.204-25",
+      "url": "https://www.acquisition.gov/far/52.204-25"
+    }
+  },
+  {
+    "id": "facial-recognition-restrictions",
+    "term": "Facial recognition restrictions",
+    "aliases": ["face recognition ban", "biometric restrictions"],
+    "topic": "Policy",
+    "definition": "Facial recognition restrictions are laws, ordinances, or agency policies that limit when biometric face matching may be used, by whom, and under what notice or warrant rules. A deployment can be technically capable of face matching and still be barred or tightly conditioned by local policy.",
+    "whyItMatters": "Face-matching capability on a camera or VMS does not mean the feature is allowed at the site.",
+    "related": ["privacy-masking", "reid"],
+    "directoryCategory": "Facial Recognition"
+  },
+  {
+    "id": "data-sharing-agreements",
+    "term": "Data-sharing agreements",
+    "aliases": ["data sharing agreement", "MOU", "information-sharing agreement"],
+    "topic": "Policy",
+    "definition": "A data-sharing agreement is a written contract that sets which parties may receive surveillance records, for what purpose, and under what security and retention rules. Specifiers should confirm that platform sharing features can enforce the agreement rather than relying on informal access.",
+    "related": ["audit-log", "alpr-data-retention", "public-records-foia"]
+  },
+  {
+    "id": "public-records-foia",
+    "term": "Public records / FOIA requests for surveillance data",
+    "aliases": ["FOIA", "public records request", "Freedom of Information Act"],
+    "topic": "Policy",
+    "definition": "Public records and FOIA requests are formal demands for government-held information, which can include surveillance logs, policies, contracts, or in some cases recorded data. Systems that store ALPR or video records need export, redaction, and audit capabilities that match the agency's records obligations.",
+    "related": ["audit-log", "privacy-masking", "alpr-data-retention"]
+  },
+  {
+    "id": "now",
+    "term": "Now",
+    "aliases": ["Now horizon"],
+    "topic": "Policy",
+    "definition": "Now is a coverage horizon used on IVS News. Now = on the truck / in the RFP / in council this quarter.",
+    "related": ["on-deck"]
+  },
+  {
+    "id": "on-deck",
+    "term": "On deck",
+    "aliases": ["On deck horizon", "on_deck"],
+    "topic": "Policy",
+    "definition": "On deck is a coverage horizon used on IVS News. On deck = announced or R&D, expected to matter inside a 36–84 month refresh (lab + customer “what’s coming”).",
+    "related": ["now"]
+  },
+  {
+    "id": "vlm",
+    "term": "VLM",
+    "aliases": ["vision-language model", "vision language model"],
+    "topic": "Lab",
+    "definition": "A vision-language model (VLM) is a model that jointly processes images or video and text, so a user can describe a scene or ask a question in natural language. In video systems, VLMs are being explored for search and summarization, often still as lab or early-product capabilities rather than a settled procurement category.",
+    "related": ["forensic-search", "vad"]
+  },
+  {
+    "id": "vad",
+    "term": "VAD",
+    "aliases": ["video anomaly detection", "anomaly detection"],
+    "topic": "Lab",
+    "definition": "Video anomaly detection (VAD) flags activity that differs from learned or configured normal patterns, such as unusual motion or events. Specifiers should ask how normal is defined, how false alarms are reviewed, and whether the model is evaluated on the actual site conditions.",
+    "related": ["vca", "vlm"]
+  },
+  {
+    "id": "reid",
+    "term": "ReID",
+    "aliases": ["re-identification", "reidentification", "person re-identification"],
+    "topic": "Lab",
+    "definition": "Person or vehicle re-identification (ReID) matches the same subject across cameras or times using appearance features rather than a name or plate. It is sensitive from a privacy standpoint and is usually specified with strict purpose limits, retention, and audit controls.",
+    "related": ["mot", "facial-recognition-restrictions", "forensic-search"]
+  },
+  {
+    "id": "mot",
+    "term": "MOT",
+    "aliases": ["multi-object tracking", "multiple object tracking"],
+    "topic": "Lab",
+    "definition": "Multi-object tracking (MOT) follows multiple people, vehicles, or other objects through a video sequence and assigns consistent identities over time. Tracking quality affects counting, loitering, and cross-camera workflows that sit on top of detection.",
+    "related": ["reid", "vca"]
+  },
+  {
+    "id": "yolo-family",
+    "term": "YOLO family",
+    "aliases": ["YOLO", "You Only Look Once"],
+    "topic": "Lab",
+    "definition": "The YOLO family is a line of real-time object-detection models widely used in research and applied computer vision. Lab coverage of a new YOLO release is not the same as a shipping camera or VMS feature; procurement still depends on a supported product integration.",
+    "related": ["vca", "mot"]
+  },
+  {
+    "id": "physical-ai",
+    "term": "Physical AI / spatial intelligence",
+    "aliases": ["physical AI", "spatial intelligence"],
+    "topic": "Lab",
+    "definition": "Physical AI and spatial intelligence refer to models and systems that reason about the 3D world, occupancy, and how objects and people move through space. On IVS News this work is tagged Lab when it is research or a model release rather than a shipping product.",
+    "related": ["lidar", "mot"]
+  }
+]
