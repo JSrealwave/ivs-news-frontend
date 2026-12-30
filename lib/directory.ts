@@ -26,6 +26,45 @@ export const DIRECTORY_CATEGORIES = [
 
 export type DirectoryCategoryFilter = (typeof DIRECTORY_CATEGORIES)[number];
 
+const DIRECTORY_CATEGORY_SET = new Set<string>(DIRECTORY_CATEGORIES);
+
+function isDirectoryCategoryFilter(
+  value: string,
+): value is DirectoryCategoryFilter {
+  return DIRECTORY_CATEGORY_SET.has(value);
+}
+
+/**
+ * Parse `?category=` into a sidebar filter.
+ * Exact match first, then case-insensitive, then known aliases
+ * (`lpr`, `lidar`, `vms`, …). Invalid or missing values return `"All"`.
+ */
+export function parseDirectoryCategoryParam(
+  raw: string | null,
+): DirectoryCategoryFilter {
+  if (raw == null) return "All";
+  const value = raw.trim();
+  if (!value) return "All";
+
+  if (isDirectoryCategoryFilter(value)) return value;
+
+  const lower = value.toLowerCase();
+  for (const category of DIRECTORY_CATEGORIES) {
+    if (category.toLowerCase() === lower) return category;
+  }
+
+  const normalized = normalizeDirectoryCategory(value);
+  if (
+    normalized &&
+    isDirectoryCategoryFilter(normalized) &&
+    normalized !== "All"
+  ) {
+    return normalized;
+  }
+
+  return "All";
+}
+
 /**
  * Map a free-text category token onto a directory filter label.
  * LiDAR aliases: "lidar", "3d sensing", "lidar/3d", and the canonical label.
