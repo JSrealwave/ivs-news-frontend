@@ -2,10 +2,18 @@
 
 import { Search } from "lucide-react";
 import Link from "next/link";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import {
+  Suspense,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
 
 import {
   DIRECTORY_CATEGORIES,
+  parseDirectoryCategoryParam,
   type DirectoryCategoryFilter,
   type DirectoryProvider,
   providerMatchesCategory,
@@ -13,6 +21,73 @@ import {
 } from "../lib/directory";
 import { PageContainer } from "./PageContainer";
 import ProviderCard from "./ProviderCard";
+
+const filterListeners = new Set<() => void>();
+
+function emitDirectoryFiltersChange() {
+  filterListeners.forEach((listener) => listener());
+}
+
+function subscribeDirectoryFilters(onStoreChange: () => void) {
+  filterListeners.add(onStoreChange);
+  window.addEventListener("popstate", onStoreChange);
+  return () => {
+    filterListeners.delete(onStoreChange);
+    window.removeEventListener("popstate", onStoreChange);
+  };
+}
+
+function getDirectorySearchSnapshot(): string {
+  return window.location.search;
+}
+
+function getDirectorySearchServerSnapshot(): string {
+  return "";
+}
+
+function readDirectoryFilters(locationSearch: string): {
+  category: DirectoryCategoryFilter;
+  search: string;
+} {
+  const params = new URLSearchParams(
+    locationSearch.startsWith("?") ? locationSearch.slice(1) : locationSearch,
+  );
+  return {
+    category: parseDirectoryCategoryParam(params.get("category")),
+    search: params.get("q") ?? "",
+  };
+}
+
+function writeDirectoryFiltersToLocation(
+  category: DirectoryCategoryFilter,
+  search: string,
+) {
+  const url = new URL(window.location.href);
+  if (category === "All") url.searchParams.delete("category");
+  else url.searchParams.set("category", category);
+
+  if (search) url.searchParams.set("q", search);
+  else url.searchParams.delete("q");
+
+  window.history.replaceState(
+    null,
+    "",
+    `${url.pathname}${url.search}${url.hash}`,
+  );
+  emitDirectoryFiltersChange();
+}
+
+/** Notify the filter store after App Router client navigations. */
+function DirectorySearchParamsSync() {
+  const searchParams = useSearchParams();
+  const serialized = searchParams.toString();
+
+  useEffect(() => {
+    emitDirectoryFiltersChange();
+  }, [serialized]);
+
+  return null;
+}
 
 export default function DirectoryPageClient({
   providers,
@@ -25,8 +100,12 @@ export default function DirectoryPageClient({
   dataSource?: "supabase" | "static";
   loadError?: string | null;
 }) {
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState<DirectoryCategoryFilter>("All");
+  const locationSearch = useSyncExternalStore(
+    subscribeDirectoryFilters,
+    getDirectorySearchSnapshot,
+    getDirectorySearchServerSnapshot,
+  );
+  const { category, search } = readDirectoryFilters(locationSearch);
   const deferredSearch = useDeferredValue(search);
 
   const filtered = useMemo(() => {
@@ -38,9 +117,25 @@ export default function DirectoryPageClient({
   }, [providers, category, deferredSearch]);
 
   const isFiltering = deferredSearch !== search;
+  const hasActiveFilters = category !== "All" || search !== "";
+
+  function selectCategory(next: DirectoryCategoryFilter) {
+    writeDirectoryFiltersToLocation(next, search);
+  }
+
+  function updateSearch(next: string) {
+    writeDirectoryFiltersToLocation(category, next);
+  }
+
+  function clearFilters() {
+    writeDirectoryFiltersToLocation("All", "");
+  }
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-200">
+      <Suspense fallback={null}>
+        <DirectorySearchParamsSync />
+      </Suspense>
       <PageContainer>
         <div className="mb-10 max-w-3xl sm:mb-12 lg:mb-14">
           <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -102,7 +197,7 @@ export default function DirectoryPageClient({
                     type="search"
                     placeholder="Search providers…"
                     value={search}
-                    onChange={(event) => setSearch(event.target.value)}
+                    onChange={(event) => updateSearch(event.target.value)}
                     className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-3 pl-11 pr-4 text-sm text-zinc-100 placeholder:text-zinc-500 focus-visible:border-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-blue-500/40"
                   />
                 </div>
@@ -123,7 +218,7 @@ export default function DirectoryPageClient({
                       <button
                         key={cat}
                         type="button"
-                        onClick={() => setCategory(cat)}
+                        onClick={() => selectCategory(cat)}
                         aria-pressed={selected}
                         className={[
                           "rounded-lg px-3 py-2 text-left text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400",
@@ -138,6 +233,18 @@ export default function DirectoryPageClient({
                   })}
                 </div>
               </div>
+
+              {hasActiveFilters ? (
+                <p>
+                  <button
+                    type="button"
+                    onClick={clearFilters}
+                    className="text-sm font-medium text-zinc-200 underline decoration-zinc-600 underline-offset-4 transition hover:text-white hover:decoration-zinc-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                  >
+                    Clear filters
+                  </button>
+                </p>
+              ) : null}
             </div>
           </aside>
 
@@ -161,10 +268,7 @@ export default function DirectoryPageClient({
                 </p>
                 <button
                   type="button"
-                  onClick={() => {
-                    setSearch("");
-                    setCategory("All");
-                  }}
+                  onClick={clearFilters}
                   className="mt-6 rounded-lg border border-zinc-600 px-4 py-2 text-sm font-medium text-zinc-200 transition hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
                 >
                   Clear filters
