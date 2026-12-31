@@ -7,7 +7,7 @@ import {
   CONTACT_EMAIL,
   SITE_DESCRIPTION,
   SITE_NAME,
-  SUBSCRIBE_URL,
+  SUBSCRIBE_PATH,
 } from "../../lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -70,12 +70,12 @@ export default function AboutPage() {
               . Suggest a provider or a source the same way.
             </p>
             <p className="flex flex-wrap gap-3 pt-2">
-              <a
-                href={SUBSCRIBE_URL}
+              <Link
+                href={SUBSCRIBE_PATH}
                 className="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-medium text-zinc-950 transition hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
               >
                 Get the weekday brief
-              </a>
+              </Link>
               <Link
                 href="/briefs"
                 className="inline-flex items-center rounded-full border border-zinc-600 px-4 py-2 text-sm font-medium text-zinc-200 transition hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"

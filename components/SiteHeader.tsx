@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 
 import { SiteContainer } from "./PageContainer";
 import SiteLogo from "./SiteLogo";
-import { SUBSCRIBE_URL } from "../lib/site";
+import { SUBSCRIBE_PATH } from "../lib/site";
 
 const navLinks = [
   { href: "/news", label: "News" },
@@ -31,13 +31,13 @@ export default function SiteHeader() {
       <SiteContainer className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:py-4">
         <div className="flex items-center justify-between gap-3 sm:contents">
           <SiteLogo />
-          <a
-            href={SUBSCRIBE_URL}
+          <Link
+            href={SUBSCRIBE_PATH}
             data-ivs-entity="subscribe"
             className="shrink-0 rounded-full bg-white px-3 py-2 text-sm font-medium text-zinc-950 transition hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:hidden"
           >
             Subscribe
-          </a>
+          </Link>
         </div>
 
         <div className="flex min-w-0 items-center gap-2">
@@ -77,13 +77,13 @@ export default function SiteHeader() {
               );
             })}
           </nav>
-          <a
-            href={SUBSCRIBE_URL}
+          <Link
+            href={SUBSCRIBE_PATH}
             data-ivs-entity="subscribe"
             className="hidden shrink-0 rounded-full bg-white px-3 py-2 text-sm font-medium text-zinc-950 transition hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:inline-flex sm:px-4"
           >
             Subscribe
-          </a>
+          </Link>
         </div>
       </SiteContainer>
     </header>

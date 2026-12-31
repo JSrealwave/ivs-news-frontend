@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { SiteContainer } from "./PageContainer";
 import SiteLogo from "./SiteLogo";
-import { CONTACT_EMAIL, SITE_TAGLINE, SUBSCRIBE_URL } from "../lib/site";
+import { CONTACT_EMAIL, SITE_TAGLINE, SUBSCRIBE_PATH } from "../lib/site";
 
 export default function SiteFooter() {
   return (
@@ -16,12 +16,12 @@ export default function SiteFooter() {
           aria-label="Footer"
           className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-zinc-400"
         >
-          <a
-            href={SUBSCRIBE_URL}
+          <Link
+            href={SUBSCRIBE_PATH}
             className="transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
           >
             Subscribe
-          </a>
+          </Link>
           <Link
             href="/about"
             className="transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
