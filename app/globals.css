@@ -21,6 +21,57 @@ body {
     sans-serif;
 }
 
+/* Directory deep links: hide the unfiltered static list until client filters apply. */
+[data-directory-results-pending],
+[data-directory-search-prefill] {
+  display: none;
+}
+
+html[data-dir-filtering="1"] [data-directory-results] {
+  display: none;
+}
+
+html[data-dir-filtering="1"] [data-directory-results-pending] {
+  display: block;
+}
+
+html[data-dir-filtering="1"][data-dir-q] #directory-search {
+  color: transparent;
+  caret-color: transparent;
+}
+
+html[data-dir-filtering="1"][data-dir-q] #directory-search::placeholder {
+  color: transparent;
+}
+
+html[data-dir-filtering="1"][data-dir-q] [data-directory-search-prefill] {
+  display: block;
+}
+
+html[data-dir-filtering="1"][data-dir-q] [data-directory-search-prefill]::before {
+  content: var(--dir-q);
+}
+
+html[data-dir-filtering="1"][data-dir-category="Facial Recognition"] [data-directory-category="All"],
+html[data-dir-filtering="1"][data-dir-category="LPR/OCR"] [data-directory-category="All"],
+html[data-dir-filtering="1"][data-dir-category="Object Recognition"] [data-directory-category="All"],
+html[data-dir-filtering="1"][data-dir-category="VMS"] [data-directory-category="All"],
+html[data-dir-filtering="1"][data-dir-category="Edge AI Hardware"] [data-directory-category="All"],
+html[data-dir-filtering="1"][data-dir-category="3D / LiDAR Sensing"] [data-directory-category="All"] {
+  background-color: transparent;
+  color: #d4d4d8;
+}
+
+html[data-dir-filtering="1"][data-dir-category="Facial Recognition"] [data-directory-category="Facial Recognition"],
+html[data-dir-filtering="1"][data-dir-category="LPR/OCR"] [data-directory-category="LPR/OCR"],
+html[data-dir-filtering="1"][data-dir-category="Object Recognition"] [data-directory-category="Object Recognition"],
+html[data-dir-filtering="1"][data-dir-category="VMS"] [data-directory-category="VMS"],
+html[data-dir-filtering="1"][data-dir-category="Edge AI Hardware"] [data-directory-category="Edge AI Hardware"],
+html[data-dir-filtering="1"][data-dir-category="3D / LiDAR Sensing"] [data-directory-category="3D / LiDAR Sensing"] {
+  background-color: #fff;
+  color: #09090b;
+}
+
 @layer components {
   /* Directory: 2 / 3 / 4 columns — avoids skinny auto-fill columns on wide screens */
   .directory-grid {
