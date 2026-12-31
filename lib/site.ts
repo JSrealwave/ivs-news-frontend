@@ -1,6 +1,6 @@
 export const SITE_URL = "https://www.ivsnews.com";
 export const SITE_NAME = "IVS News";
-export const SUBSCRIBE_URL = "https://subscribe.ivsnews.com";
+export const SUBSCRIBE_PATH = "/subscribe";
 export const CONTACT_EMAIL = "hello@ivsnews.com";
 export const EDITOR_EMAIL = "editor@ivsnews.com";
 

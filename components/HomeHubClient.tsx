@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import type { IvsBriefRow } from "../lib/briefs";
-import { SITE_TAGLINE, SUBSCRIBE_URL } from "../lib/site";
+import { SITE_TAGLINE, SUBSCRIBE_PATH } from "../lib/site";
 import { PageContainer } from "./PageContainer";
 import TodaysBrief from "./TodaysBrief";
 
@@ -21,13 +21,13 @@ export default function HomeHubClient({
             Free, source-linked, not a lab.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <a
-              href={SUBSCRIBE_URL}
+            <Link
+              href={SUBSCRIBE_PATH}
               data-ivs-entity="subscribe"
               className="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-medium text-zinc-950 transition hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
             >
               Get the weekday brief
-            </a>
+            </Link>
             <Link
               href="/news"
               className="text-sm font-medium text-zinc-400 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"

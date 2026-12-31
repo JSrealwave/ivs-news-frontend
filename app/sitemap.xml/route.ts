@@ -110,6 +110,11 @@ export async function GET() {
       priority: 0.4,
     },
     {
+      loc: `${SITE_URL}/subscribe`,
+      changefreq: "monthly",
+      priority: 0.6,
+    },
+    {
       loc: `${SITE_URL}/about`,
       changefreq: "monthly",
       priority: 0.5,

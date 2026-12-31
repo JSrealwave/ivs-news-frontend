@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { PageContainer } from "../../components/PageContainer";
 import { pageMetadata } from "../../lib/seo";
-import { CONTACT_EMAIL, SITE_NAME, SUBSCRIBE_URL } from "../../lib/site";
+import { CONTACT_EMAIL, SITE_NAME, SUBSCRIBE_PATH } from "../../lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy",
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
             How {SITE_NAME} collects and uses information to run the site,
             understand readership, and review directory submissions.
           </p>
-          <p className="mt-3 text-sm text-zinc-400">Last updated: December 25, 2026</p>
+          <p className="mt-3 text-sm text-zinc-400">Last updated: December 31, 2026</p>
 
           <section className="mt-10 space-y-4 text-base leading-relaxed text-zinc-300">
             <h2 className="text-xl font-semibold tracking-tight text-white">
@@ -105,12 +105,15 @@ export default function PrivacyPage() {
               Newsletter
             </h2>
             <p>
-              Subscribe links go to the external signup page at{" "}
-              <a href={SUBSCRIBE_URL} className={linkClass}>
-                {SUBSCRIBE_URL.replace("https://", "")}
-              </a>
-              . Email addresses given there are handled under that newsletter
-              platform&apos;s privacy practices and are used only to deliver the
+              Signup happens at{" "}
+              <Link href={SUBSCRIBE_PATH} className={linkClass}>
+                ivsnews.com/subscribe
+              </Link>
+              . The newsletter is sent with{" "}
+              <a href="https://buttondown.com" className={linkClass}>
+                Buttondown
+              </a>{" "}
+              (buttondown.com). Email addresses are used only to deliver the
               brief. You can unsubscribe at any time from any issue.
             </p>
           </section>
