@@ -7,6 +7,7 @@ import {
   Suspense,
   useDeferredValue,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useSyncExternalStore,
 } from "react";
@@ -43,6 +44,14 @@ function getDirectorySearchSnapshot(): string {
 
 function getDirectorySearchServerSnapshot(): string {
   return "";
+}
+
+function clearDirectoryFilterBootState() {
+  const root = document.documentElement;
+  delete root.dataset.dirFiltering;
+  delete root.dataset.dirCategory;
+  delete root.dataset.dirQ;
+  root.style.removeProperty("--dir-q");
 }
 
 function readDirectoryFilters(locationSearch: string): {
@@ -118,6 +127,21 @@ export default function DirectoryPageClient({
 
   const isFiltering = deferredSearch !== search;
   const hasActiveFilters = category !== "All" || search !== "";
+
+  // Unhide only after the client URL snapshot is applied. Clearing during the
+  // hydration pass would flash the unfiltered server HTML. Search uses
+  // useDeferredValue, so wait until the deferred query matches too.
+  useLayoutEffect(() => {
+    if (locationSearch !== window.location.search) return;
+    if (deferredSearch !== search) return;
+    clearDirectoryFilterBootState();
+  }, [deferredSearch, locationSearch, search]);
+
+  useLayoutEffect(() => {
+    return () => {
+      clearDirectoryFilterBootState();
+    };
+  }, []);
 
   function selectCategory(next: DirectoryCategoryFilter) {
     writeDirectoryFiltersToLocation(next, search);
@@ -200,6 +224,11 @@ export default function DirectoryPageClient({
                     onChange={(event) => updateSearch(event.target.value)}
                     className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-3 pl-11 pr-4 text-sm text-zinc-100 placeholder:text-zinc-500 focus-visible:border-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-blue-500/40"
                   />
+                  <span
+                    data-directory-search-prefill=""
+                    className="pointer-events-none absolute left-11 top-1/2 -translate-y-1/2 text-sm text-zinc-100"
+                    aria-hidden
+                  />
                 </div>
               </div>
 
@@ -220,6 +249,7 @@ export default function DirectoryPageClient({
                         type="button"
                         onClick={() => selectCategory(cat)}
                         aria-pressed={selected}
+                        data-directory-category={cat}
                         className={[
                           "rounded-lg px-3 py-2 text-left text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400",
                           selected
@@ -249,45 +279,55 @@ export default function DirectoryPageClient({
           </aside>
 
           <main className="min-w-0 flex-1">
-            {isFiltering && (
-              <p className="mb-4 text-sm text-zinc-500" role="status">
-                Updating results…
-              </p>
-            )}
+            <p
+              data-directory-results-pending=""
+              className="mb-4 text-sm text-zinc-500"
+              role="status"
+            >
+              Applying filters…
+            </p>
 
-            {filtered.length === 0 ? (
-              <div
-                className="rounded-2xl border border-dashed border-zinc-700 bg-zinc-900/40 px-6 py-16 text-left"
-                role="status"
-              >
-                <p className="text-lg font-medium text-zinc-200">
-                  No providers match your filters
+            <div data-directory-results="">
+              {isFiltering && (
+                <p className="mb-4 text-sm text-zinc-500" role="status">
+                  Updating results…
                 </p>
-                <p className="mt-2 text-sm text-zinc-500">
-                  Try a different search term or category.
-                </p>
-                <button
-                  type="button"
-                  onClick={clearFilters}
-                  className="mt-6 rounded-lg border border-zinc-600 px-4 py-2 text-sm font-medium text-zinc-200 transition hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+              )}
+
+              {filtered.length === 0 ? (
+                <div
+                  className="rounded-2xl border border-dashed border-zinc-700 bg-zinc-900/40 px-6 py-16 text-left"
+                  role="status"
                 >
-                  Clear filters
-                </button>
-              </div>
-            ) : (
-              <>
-                <p className="mb-4 text-sm text-zinc-500">
-                  Showing {filtered.length} of {providers.length} providers
-                </p>
-                <ul className="directory-grid">
-                  {filtered.map((provider) => (
-                    <li key={provider.id}>
-                      <ProviderCard provider={provider} />
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
+                  <p className="text-lg font-medium text-zinc-200">
+                    No providers match your filters
+                  </p>
+                  <p className="mt-2 text-sm text-zinc-500">
+                    Try a different search term or category.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={clearFilters}
+                    className="mt-6 rounded-lg border border-zinc-600 px-4 py-2 text-sm font-medium text-zinc-200 transition hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                  >
+                    Clear filters
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <p className="mb-4 text-sm text-zinc-500">
+                    Showing {filtered.length} of {providers.length} providers
+                  </p>
+                  <ul className="directory-grid">
+                    {filtered.map((provider) => (
+                      <li key={provider.id}>
+                        <ProviderCard provider={provider} />
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
           </main>
         </div>
       </PageContainer>
