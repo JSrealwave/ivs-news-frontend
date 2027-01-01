@@ -19,6 +19,7 @@ export const DIRECTORY_FILTER_BOOT_SCRIPT = `(function(){
     function normalize(raw) {
       var value = String(raw).trim();
       if (!value) return null;
+      if (/^ai video intelligence$/i.test(value)) return "AI Video Intelligence";
       if (/vms|video management/i.test(value)) return "VMS";
       if (/facial/i.test(value)) return "Facial Recognition";
       if (/lpr|ocr/i.test(value)) return "LPR/OCR";

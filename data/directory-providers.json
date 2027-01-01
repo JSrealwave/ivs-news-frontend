@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2027-01-01",
   "providers": [
     {
       "id": "briefcam",
@@ -150,7 +150,8 @@
       "id": "ambient-ai",
       "name": "Ambient.ai",
       "categories": [
-        "Object Recognition"
+        "Object Recognition",
+        "AI Video Intelligence"
       ],
       "description": "AI computer vision platform for physical security that identifies objects, behaviors, and threats in real time.",
       "website": "https://www.ambient.ai",
@@ -574,7 +575,8 @@
       "name": "Spot AI",
       "categories": [
         "VMS",
-        "Object Recognition"
+        "Object Recognition",
+        "AI Video Intelligence"
       ],
       "description": "Cloud-managed video platform that works with existing or Spot AI cameras. It adds AI agents, search and alerts for security, safety and operations.",
       "website": "https://www.spot.ai",
@@ -627,7 +629,8 @@
       "name": "Lumana",
       "categories": [
         "VMS",
-        "Object Recognition"
+        "Object Recognition",
+        "AI Video Intelligence"
       ],
       "description": "Hybrid-cloud video security platform that adds AI detection, alerting and search to existing cameras. Its Core appliance runs analytics on-site and can replace or work alongside an NVR, with cloud management, investigation tools and a proprietary video model (VIA-1).",
       "website": "https://www.lumana.ai",
@@ -853,7 +856,8 @@
       "id": "twelve-labs",
       "name": "TwelveLabs",
       "categories": [
-        "Object Recognition"
+        "Object Recognition",
+        "AI Video Intelligence"
       ],
       "description": "Video understanding platform. The Marengo embedding model finds moments across large video libraries from text, image or sound queries, the Pegasus video language model describes footage, and the Jockey agent acts on it. Serves government and physical-AI use cases alongside media.",
       "website": "https://www.twelvelabs.io",
@@ -1200,6 +1204,17 @@
       "description": "Fremont, CA-based OEM/ODM designer and manufacturer of embedded AI vision cameras and GMSL2 / 3D perception modules tuned for NVIDIA Jetson, Qualcomm, NXP, Intel, Ambarella, and Kneron edge platforms.",
       "website": "https://www.leopardimaging.com",
       "logoUrl": "/logos/leopard-imaging.png"
+    },
+    {
+      "id": "airis-labs",
+      "name": "Airis Labs",
+      "categories": [
+        "AI Video Intelligence",
+        "VMS"
+      ],
+      "description": "AI video intelligence platform for defense, public safety and disaster response that fuses user-generated video with CCTV, drone and bodycam footage, using AI agents to match people and objects, investigate events and write reports; supports self-hosted and air-gapped deployments.",
+      "website": "https://www.airis-labs.com",
+      "logoUrl": null
     }
   ]
 }

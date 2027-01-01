@@ -22,6 +22,7 @@ export const DIRECTORY_CATEGORIES = [
   "VMS",
   "Edge AI Hardware",
   "3D / LiDAR Sensing",
+  "AI Video Intelligence",
 ] as const;
 
 export type DirectoryCategoryFilter = (typeof DIRECTORY_CATEGORIES)[number];
@@ -67,12 +68,18 @@ export function parseDirectoryCategoryParam(
 
 /**
  * Map a free-text category token onto a directory filter label.
+ * AI Video Intelligence: canonical label only (checked first so later rules
+ * cannot remap it). Definition: Software built around foundation models,
+ * including vision-language models, that understands video together with other
+ * inputs and uses AI agents to investigate, answer questions about, or act on
+ * events. Intelligence, not recording, is the core product.
  * LiDAR aliases: "lidar", "3d sensing", "lidar/3d", and the canonical label.
- * Seed and fallback scripts apply the same LiDAR rule before upsert or JSON build.
+ * Seed and fallback scripts apply the same rules before upsert or JSON build.
  */
 export function normalizeDirectoryCategory(raw: string): string | null {
   const value = raw.trim();
   if (!value) return null;
+  if (/^ai video intelligence$/i.test(value)) return "AI Video Intelligence";
   if (/vms|video management/i.test(value)) return "VMS";
   if (/facial/i.test(value)) return "Facial Recognition";
   if (/lpr|ocr/i.test(value)) return "LPR/OCR";

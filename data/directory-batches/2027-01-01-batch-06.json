@@ -1,0 +1,44 @@
+{
+  "providers": [
+    {
+      "name": "Airis Labs",
+      "category": "AI Video Intelligence, VMS",
+      "description": "AI video intelligence platform for defense, public safety and disaster response that fuses user-generated video with CCTV, drone and bodycam footage, using AI agents to match people and objects, investigate events and write reports; supports self-hosted and air-gapped deployments.",
+      "website": "https://www.airis-labs.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Spot AI",
+      "category": "VMS, Object Recognition, AI Video Intelligence",
+      "description": "Cloud-managed video platform that works with existing or Spot AI cameras. It adds AI agents, search and alerts for security, safety and operations.",
+      "website": "https://www.spot.ai",
+      "logo_url": "/logos/spot-ai.png",
+      "status": "active"
+    },
+    {
+      "name": "TwelveLabs",
+      "category": "Object Recognition, AI Video Intelligence",
+      "description": "Video understanding platform. The Marengo embedding model finds moments across large video libraries from text, image or sound queries, the Pegasus video language model describes footage, and the Jockey agent acts on it. Serves government and physical-AI use cases alongside media.",
+      "website": "https://www.twelvelabs.io",
+      "logo_url": "/logos/twelve-labs.png",
+      "status": "active"
+    },
+    {
+      "name": "Ambient.ai",
+      "category": "Object Recognition, AI Video Intelligence",
+      "description": "AI computer vision platform for physical security that identifies objects, behaviors, and threats in real time.",
+      "website": "https://www.ambient.ai",
+      "logo_url": "/logos/ambient.jpeg",
+      "status": "active"
+    },
+    {
+      "name": "Lumana",
+      "category": "VMS, Object Recognition, AI Video Intelligence",
+      "description": "Hybrid-cloud video security platform that adds AI detection, alerting and search to existing cameras. Its Core appliance runs analytics on-site and can replace or work alongside an NVR, with cloud management, investigation tools and a proprietary video model (VIA-1).",
+      "website": "https://www.lumana.ai",
+      "logo_url": "/logos/lumana.svg",
+      "status": "active"
+    }
+  ]
+}

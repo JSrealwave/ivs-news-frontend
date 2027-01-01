@@ -44,9 +44,9 @@ export default function SuggestListingPage() {
             </h2>
             <p>
               A company that builds or sells video analytics, VMS, LPR/OCR,
-              facial recognition, edge AI hardware, or 3D/LiDAR sensing for
-              security use, with a working public website and a primary source
-              for its claims.
+              facial recognition, edge AI hardware, 3D/LiDAR sensing, or AI
+              video intelligence for security use, with a working public website
+              and a primary source for its claims.
             </p>
           </section>
 
