@@ -28,7 +28,7 @@ function enrichProviderLogo(provider: DirectoryProvider): DirectoryProvider {
 export const metadata: Metadata = pageMetadata({
   title: "Directory",
   description:
-    "Browse video analytics, VMS, facial recognition, LPR, edge AI, and 3D / LiDAR providers in the intelligent video surveillance ecosystem.",
+    "Browse video analytics, VMS, facial recognition, LPR, edge AI, 3D / LiDAR, and AI video intelligence providers in the intelligent video surveillance ecosystem.",
   path: "/directory",
 });
 

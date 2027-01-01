@@ -30,6 +30,7 @@ const defaultInput = join(__dirname, "../../ivs_news/providers.json");
 function normalizeCategory(raw) {
   const value = raw.trim();
   if (!value) return null;
+  if (/^ai video intelligence$/i.test(value)) return "AI Video Intelligence";
   if (/vms|video management/i.test(value)) return "VMS";
   if (/facial/i.test(value)) return "Facial Recognition";
   if (/lpr|ocr/i.test(value)) return "LPR/OCR";

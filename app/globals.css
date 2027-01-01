@@ -57,7 +57,8 @@ html[data-dir-filtering="1"][data-dir-category="LPR/OCR"] [data-directory-catego
 html[data-dir-filtering="1"][data-dir-category="Object Recognition"] [data-directory-category="All"],
 html[data-dir-filtering="1"][data-dir-category="VMS"] [data-directory-category="All"],
 html[data-dir-filtering="1"][data-dir-category="Edge AI Hardware"] [data-directory-category="All"],
-html[data-dir-filtering="1"][data-dir-category="3D / LiDAR Sensing"] [data-directory-category="All"] {
+html[data-dir-filtering="1"][data-dir-category="3D / LiDAR Sensing"] [data-directory-category="All"],
+html[data-dir-filtering="1"][data-dir-category="AI Video Intelligence"] [data-directory-category="All"] {
   background-color: transparent;
   color: #d4d4d8;
 }
@@ -67,7 +68,8 @@ html[data-dir-filtering="1"][data-dir-category="LPR/OCR"] [data-directory-catego
 html[data-dir-filtering="1"][data-dir-category="Object Recognition"] [data-directory-category="Object Recognition"],
 html[data-dir-filtering="1"][data-dir-category="VMS"] [data-directory-category="VMS"],
 html[data-dir-filtering="1"][data-dir-category="Edge AI Hardware"] [data-directory-category="Edge AI Hardware"],
-html[data-dir-filtering="1"][data-dir-category="3D / LiDAR Sensing"] [data-directory-category="3D / LiDAR Sensing"] {
+html[data-dir-filtering="1"][data-dir-category="3D / LiDAR Sensing"] [data-directory-category="3D / LiDAR Sensing"],
+html[data-dir-filtering="1"][data-dir-category="AI Video Intelligence"] [data-directory-category="AI Video Intelligence"] {
   background-color: #fff;
   color: #09090b;
 }

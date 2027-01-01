@@ -167,8 +167,8 @@ export default function DirectoryPageClient({
           </h1>
           <p className="mt-3 text-base text-zinc-400 sm:text-lg">
             Curated providers across facial recognition, LPR, object analytics,
-            VMS, edge AI hardware, and 3D / LiDAR sensing for the intelligent
-            video surveillance ecosystem.
+            VMS, edge AI hardware, 3D / LiDAR sensing, and AI video intelligence
+            for the intelligent video surveillance ecosystem.
           </p>
           <p className="mt-4">
             <Link
