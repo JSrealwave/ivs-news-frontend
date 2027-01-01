@@ -1,0 +1,100 @@
+{
+  "providers": [
+    {
+      "name": "Frigate",
+      "category": "VMS, Object Recognition",
+      "description": "Open-source NVR built around real-time AI object detection. All processing runs locally on the owner's hardware by offloading detection to a supported AI accelerator, with optional Frigate+ custom models. Code at github.com/blakeblackshear/frigate.",
+      "website": "https://frigate.video",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Seyond",
+      "category": "3D / LiDAR Sensing",
+      "description": "Image-grade directional LiDAR maker (Falcon K, Robin E1X, Robin W, Hummingbird D1) for ADAS, ITS, robotics, stationary and off-road applications, with four manufacturing facilities in the US and China and BABA-compliant, US-made sensors.",
+      "website": "https://seyond.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "OpenNVR",
+      "category": "VMS, LPR/OCR, Object Recognition",
+      "description": "Open-source (AGPL) recorder that adds AI to cameras a site already has: plate reading, intrusion alerts, occupancy and footage search install as administrator-approved apps on a box the site owns. Free to self-run, with paid support subscriptions and a free 90-day pilot of up to 32 cameras.",
+      "website": "https://opennvr.org/business",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "IBASE Technology",
+      "category": "Edge AI Hardware",
+      "description": "Taiwanese manufacturer of robust embedded computing platforms, including compact edge AI systems that pair high-end processors with GPU, FPGA or AI modules, plus intelligent transportation systems and network appliances.",
+      "website": "https://www.ibase.com.tw",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "PHYTEC",
+      "category": "Edge AI Hardware",
+      "description": "Embedded system-on-module maker (phyCORE, phyFLEX) on NXP i.MX 8M Plus, i.MX 93/95 and TI AM67x processors built for AI and machine vision, with software and engineering support from concept to production.",
+      "website": "https://www.phytec.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Wowza",
+      "category": "AI Video Intelligence, Object Recognition",
+      "description": "Mission-critical video streaming server that runs on-premises, in the cloud, at the edge or air-gapped. Its Video Intelligence Framework adds object detection, event logging and bring-your-own-model AI with real-time alerts into existing systems for security, public safety, government and smart-city monitoring.",
+      "website": "https://www.wowza.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Ubicquia",
+      "category": "Object Recognition",
+      "description": "Smart-city and utility platform whose UbiVu AI core turns existing streetlights into camera sites for safety, security, traffic and curb management without new poles or trenching, alongside grid monitoring and a 24/7 NOC.",
+      "website": "https://ubicquia.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Axiomtek",
+      "category": "Edge AI Hardware",
+      "description": "Taiwan-based industrial embedded computer maker offering edge AI solutions for real-time analytics, IoT and automation, including edge AI for heavy-duty vehicle operations.",
+      "website": "https://www.axiomtek.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Maris-Tech",
+      "category": "Edge AI Hardware, Object Recognition",
+      "description": "Edge AI computing and ultra-low-latency video streaming systems for defense and security, with multi-stream video, on-device AI acceleration and multi-sensor 360° 3D situational awareness.",
+      "website": "https://www.maris-tech.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Kneron",
+      "category": "Edge AI Hardware",
+      "description": "Edge AI chipmaker with reconfigurable NPUs for CNN and transformer models, targeting smart security, smart vehicles, home devices and edge servers, with a focus on performance per watt.",
+      "website": "https://www.kneron.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Hesai Technology",
+      "category": "3D / LiDAR Sensing",
+      "description": "LiDAR maker for robotics, autonomous driving and physical AI, with in-house manufacturing in China and Thailand, offices in Shanghai, Palo Alto and Stuttgart, and customers in more than 40 countries.",
+      "website": "https://www.hesaitech.com",
+      "logo_url": null,
+      "status": "active"
+    },
+    {
+      "name": "Blue Iris",
+      "category": "VMS",
+      "description": "Windows video security and webcam software from Perspective Software. Version 6 supports up to 128 cameras with HTTPS, H.265 and GPU integration, remote live and recorded viewing, and configurable alert action sets.",
+      "website": "https://blueirissoftware.com",
+      "logo_url": null,
+      "status": "active"
+    }
+  ]
+}
